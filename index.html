@@ -1,74 +1,243 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hızlı Araçlar - Ücretsiz Mini Araçlar</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-<meta name="google-site-verification" content="Iblyzz8wE6HYO4okb4USTJP0V0Sqth2qYwMJyh_sk50" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pratik Araçlar Kutusu — Ücretsiz ve Hızlı Online Araçlar</title>
+  <meta name="description" content="QR kod oluşturma, şifre üretme, kelime sayacı ve günlük işlerinizi hızlandıran pratik online araçlar." />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background-color: #0f172a;
+      color: #f8fafc;
+      margin: 0;
+      padding: 24px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+    header {
+      text-align: center;
+      max-width: 680px;
+      margin-bottom: 28px;
+    }
+    h1 {
+      font-size: 2rem;
+      margin: 0 0 8px 0;
+    }
+    .subtitle {
+      color: #94a3b8;
+      font-size: 1rem;
+      margin: 0;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+      width: 100%;
+      max-width: 1050px;
+    }
+    .card {
+      background-color: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    }
+    .card h2 {
+      margin: 0 0 14px 0;
+      font-size: 1.2rem;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #334155;
+    }
+    textarea,
+    input[type="text"] {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #475569;
+      background-color: #0f172a;
+      color: #f8fafc;
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+    }
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+    .stats {
+      display: flex;
+      gap: 16px;
+      color: #cbd5e1;
+      font-size: 0.9rem;
+    }
+    .pass-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      color: #cbd5e1;
+      font-size: 0.9rem;
+    }
+    .pass-output {
+      background-color: #0f172a;
+      border: 1px solid #475569;
+      border-radius: 8px;
+      padding: 11px 12px;
+      margin-bottom: 12px;
+      font-family: monospace;
+      font-size: 1rem;
+      word-break: break-all;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+    }
+    button {
+      width: 100%;
+      padding: 11px 14px;
+      border: none;
+      border-radius: 8px;
+      background-color: #3b82f6;
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #2563eb;
+    }
+    .secondary-btn {
+      margin-top: 8px;
+      background-color: #475569;
+    }
+    .secondary-btn:hover {
+      background-color: #334155;
+    }
+    #qr-box {
+      margin-top: 18px;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    #qrcode {
+      background-color: #ffffff;
+      padding: 12px;
+      border-radius: 10px;
+    }
+    #download-btn {
+      background-color: #10b981;
+    }
+    #download-btn:hover {
+      background-color: #059669;
+    }
+  </style>
 </head>
+<body>
+  <header>
+    <h1>Pratik Araçlar Kutusu</h1>
+    <p class="subtitle">Günlük işleri kolaylaştıran ücretsiz online araçlar</p>
+  </header>
 
-<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col justify-between font-sans">
-<p class="text-slate-400 text-sm mt-1">Bu sitede kelime sayacı ve güvenli şifre üretici gibi en çok ihtiyaç duyduğun pratik araçları ücretsiz olarak kullanabilirsin.</p>
+  <main class="grid">
+    <!-- 1. Kelime ve Karakter Sayacı -->
+    <section class="card">
+      <h2>Kelime ve Karakter Sayacı</h2>
+      <textarea id="text-input" placeholder="Metnini buraya yaz veya yapıştır..." oninput="countText()"></textarea>
+      <div class="stats">
+        <span>Kelime: <strong id="word-count">0</strong></span>
+        <span>Karakter: <strong id="char-count">0</strong></span>
+      </div>
+    </section>
 
-    <!-- Header -->
-    <header class="py-6 text-center border-b border-slate-800">
-        <h1 class="text-3xl font-extrabold text-cyan-400">PratikAraclar.com</h1>
-        <p class="text-slate-400 text-sm mt-1">İhtiyacın olan pratik araçlar, anında elinin altında.</p>
-    </header>
+    <!-- 2. Şifre Oluşturucu -->
+    <section class="card">
+      <h2>Şifre Oluşturucu</h2>
+      <div class="pass-controls">
+        <label for="pass-len">Uzunluk: <strong id="len-val">14</strong></label>
+        <input id="pass-len" type="range" min="6" max="32" value="14" oninput="document.getElementById('len-val').textContent = this.value" />
+      </div>
+      <div class="pass-output" id="pass-result">Şifre oluşturmak için butona bas</div>
+      <button onclick="makePassword()">Güçlü Şifre Üret</button>
+      <button class="secondary-btn" onclick="copyPassword()">Kopyala</button>
+    </section>
 
-    <!-- Main Grid -->
-    <main class="container mx-auto px-4 py-8 max-w-4xl grid grid-cols-1 md:grid-cols-2 gap-8">
-        
-        <!-- Araç 1: Kelime ve Karakter Sayacı -->
-        <div class="bg-slate-900 p-6 rounded-2xl shadow-xl border border-slate-800 flex flex-col justify-between">
-            <div>
-                <h2 class="text-xl font-bold mb-3 text-cyan-300">Kelime ve Karakter Sayacı</h2>
-                <textarea id="textInput" oninput="countText()" placeholder="Metninizi buraya yazın veya yapıştırın..." class="w-full h-32 bg-slate-950 border border-slate-700 rounded-lg p-3 text-white focus:outline-none focus:border-cyan-500 resize-none"></textarea>
-            </div>
-            <div class="flex justify-between mt-4 text-sm text-slate-400 bg-slate-950 p-3 rounded-lg border border-slate-800">
-                <span>Kelime: <strong id="wordCount" class="text-cyan-400">0</strong></span>
-                <span>Karakter: <strong id="charCount" class="text-cyan-400">0</strong></span>
-            </div>
-        </div>
+    <!-- 3. QR Kod Oluşturucu -->
+    <section class="card">
+      <h2>QR Kod Oluşturucu</h2>
+      <input type="text" id="qr-input" placeholder="Link veya metin yaz (ör: https://...)" />
+      <button onclick="makeQR()">QR Kod Oluştur</button>
 
-        <!-- Araç 2: Güçlü Şifre Üretici -->
-        <div class="bg-slate-900 p-6 rounded-2xl shadow-xl border border-slate-800 flex flex-col justify-between">
-            <div>
-                <h2 class="text-xl font-bold mb-3 text-cyan-300">Güvenli Şifre Üretici</h2>
-                <div class="bg-slate-950 border border-slate-700 rounded-lg p-4 mb-4 text-center text-xl font-mono tracking-wider text-emerald-400 break-all" id="passwordOutput">Şifreniz burada belirir</div>
-            </div>
-            <button onclick="generatePassword()" class="w-full bg-cyan-600 hover:bg-cyan-500 text-white font-semibold py-3 rounded-lg transition shadow-lg shadow-cyan-900/50">Şifre Üret</button>
-        </div>
+      <div id="qr-box">
+        <div id="qrcode"></div>
+        <button id="download-btn" onclick="saveQR()">PNG Olarak İndir</button>
+      </div>
+    </section>
+  </main>
 
-    </main>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script>
+    function countText() {
+      const val = document.getElementById("text-input").value.trim();
+      const words = val ? val.split(/\s+/).length : 0;
+      const chars = document.getElementById("text-input").value.length;
+      document.getElementById("word-count").textContent = words;
+      document.getElementById("char-count").textContent = chars;
+    }
 
-    <!-- Footer -->
-    <footer class="py-4 text-center text-xs text-slate-600 border-t border-slate-800">
-        &copy; 2026 Pratik Araçlar. Tüm hakları saklıdır. Hiçbir bakım gerektirmez.
-    </footer>
+    function makePassword() {
+      const len = parseInt(document.getElementById("pass-len").value, 10);
+      const chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%&*";
+      let pass = "";
+      for (let i = 0; i < len; i++) {
+        pass += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      document.getElementById("pass-result").textContent = pass;
+    }
 
-    <!-- JavaScript Mantığı -->
-    <script>
-        // Kelime Sayacı Mantığı
-        function countText() {
-            const text = document.getElementById("textInput").value;
-            const charCount = text.length;
-            const words = text.trim() === "" ? 0 : text.trim().split(/\s+/).length;
-            
-            document.getElementById("charCount").innerText = charCount;
-            document.getElementById("wordCount").innerText = words;
-        }
+    function copyPassword() {
+      const text = document.getElementById("pass-result").textContent;
+      if (!text || text.startsWith("Şifre oluşturmak")) return;
+      navigator.clipboard.writeText(text);
+    }
 
-        // Şifre Üretici Mantığı
-        function generatePassword() {
-            const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()_+";
-            let password = "";
-            for (let i = 0; i < 14; i++) {
-                password += chars.charAt(Math.floor(Math.random() * chars.length));
-            }
-            document.getElementById("passwordOutput").innerText = password;
-        }
-    </script>
+    function makeQR() {
+      const input = document.getElementById("qr-input").value.trim();
+      const qrDiv = document.getElementById("qrcode");
+      const box = document.getElementById("qr-box");
+
+      if (!input) {
+        alert("Önce bir metin veya link gir.");
+        return;
+      }
+
+      qrDiv.innerHTML = "";
+      new QRCode(qrDiv, {
+        text: input,
+        width: 190,
+        height: 190,
+        colorDark: "#000000",
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.H
+      });
+
+      box.style.display = "flex";
+    }
+
+    function saveQR() {
+      const img = document.querySelector("#qrcode img");
+      if (img && img.src) {
+        const a = document.createElement("a");
+        a.href = img.src;
+        a.download = "qr-kod.png";
+        a.click();
+      }
+    }
+  </script>
 </body>
 </html>
