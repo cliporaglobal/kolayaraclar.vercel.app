@@ -3,310 +3,483 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pratik Araçlar Kutusu — Ücretsiz ve Sürekli Büyüyen Online Araç Merkezi</title>
-  <meta name="description" content="Pratik Araçlar Kutusu; günlük dijital işleri hızlandıran, sürekli yeni araçlarla büyüyen ücretsiz online araç merkezidir. Hesap açmadan, tek yerden hızlı ve pratik çözümlere ulaşın." />
-  <meta name="robots" content="index, follow" />
-
-  <!-- Tarayıcı ve Google Arama Sonuçları İçin Özel Site İkonu (Favicon) -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%233b82f6'/%3E%3Cpath d='M20 22h24v6H20zm0 11h16v6H20zm0 11h24v6H20z' fill='%23ffffff'/%3E%3C/svg%3E" />
-
+  <title>Kolay Araçlar — Hızlı ve Ücretsiz Günlük Web Araçları</title>
+  <meta name="description" content="Kolay Araçlar: Kelime sayacı, şifre oluşturucu, QR kod üretici, büyük/küçük harf dönüştürücü, yüzde hesaplayıcı ve yaş hesaplayıcı tek sayfada." />
   <style>
+    :root {
+      --bg: #0b0f17;
+      --card: #131926;
+      --card-border: #222b3d;
+      --input-bg: #0d121c;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --success: #10b981;
+      --danger: #ef4444;
+    }
+
     * {
       box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
+
     body {
-      font-family: system-ui, -apple-system, sans-serif;
-      background-color: #0f172a;
-      color: #f8fafc;
-      margin: 0;
-      padding: 28px 16px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      min-height: 100vh;
-    }
-    header {
-      text-align: center;
-      max-width: 720px;
-      margin-bottom: 30px;
-    }
-    h1 {
-      font-size: 2rem;
-      margin: 0 0 10px 0;
-    }
-    .subtitle {
-      color: #cbd5e1;
-      font-size: 1.02rem;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
       line-height: 1.5;
-      margin: 0;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 20px;
-      width: 100%;
-      max-width: 1050px;
-    }
-    .card {
-      background-color: #1e293b;
-      border: 1px solid #334155;
-      border-radius: 14px;
-      padding: 22px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      min-height: 100vh;
       display: flex;
       flex-direction: column;
     }
-    .card h2 {
-      margin: 0 0 14px 0;
-      font-size: 1.2rem;
-      padding-bottom: 10px;
-      border-bottom: 1px solid #334155;
+
+    header {
+      border-bottom: 1px solid var(--card-border);
+      background: rgba(19, 25, 38, 0.85);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
     }
-    textarea,
-    input[type="text"],
-    input[type="number"] {
+
+    .container {
       width: 100%;
-      padding: 12px;
-      border-radius: 8px;
-      border: 1px solid #475569;
-      background-color: #0f172a;
-      color: #f8fafc;
-      font-size: 0.95rem;
-      margin-bottom: 12px;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
     }
-    textarea {
-      min-height: 115px;
-      resize: vertical;
-    }
-    .stats {
-      display: flex;
-      gap: 16px;
-      color: #cbd5e1;
-      font-size: 0.9rem;
-    }
-    .pass-controls {
+
+    .header-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 12px;
-      color: #cbd5e1;
-      font-size: 0.9rem;
+      height: 64px;
     }
-    .pass-output,
-    .result-box {
-      background-color: #0f172a;
-      border: 1px solid #475569;
-      border-radius: 8px;
-      padding: 11px 12px;
-      margin-bottom: 12px;
-      font-family: monospace;
-      font-size: 1rem;
-      word-break: break-all;
-      min-height: 44px;
+
+    .logo {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #fff;
+      text-decoration: none;
       display: flex;
       align-items: center;
-    }
-    .btn-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
       gap: 8px;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.15);
+      color: #93c5fd;
+      border: 1px solid rgba(59, 130, 246, 0.3);
+    }
+
+    .hero {
+      padding: 36px 0 20px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 2rem;
+      font-weight: 800;
       margin-bottom: 8px;
     }
-    .input-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
+
+    .hero p {
+      color: var(--muted);
+      max-width: 560px;
+      margin: 0 auto;
+      font-size: 0.98rem;
     }
-    button {
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+      padding: 20px 0 48px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .card-num {
+      font-size: 0.75rem;
+      color: var(--muted);
+      background: var(--input-bg);
+      border: 1px solid var(--card-border);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    textarea, input[type="text"], input[type="number"], input[type="date"], select {
       width: 100%;
-      padding: 11px 14px;
+      background: var(--input-bg);
+      border: 1px solid var(--card-border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      outline: none;
+    }
+
+    textarea:focus, input:focus, select:focus {
+      border-color: var(--accent);
+    }
+
+    textarea {
+      min-height: 96px;
+      resize: vertical;
+    }
+
+    .row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .row > * {
+      flex: 1;
+    }
+
+    button {
+      background: var(--accent);
+      color: #fff;
       border: none;
       border-radius: 8px;
-      background-color: #3b82f6;
-      color: #ffffff;
+      padding: 10px 14px;
+      font-size: 0.9rem;
       font-weight: 600;
-      font-size: 0.93rem;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    button:hover {
+      background: var(--accent-hover);
+    }
+
+    button.secondary {
+      background: #1e2638;
+      border: 1px solid var(--card-border);
+      color: var(--text);
+    }
+
+    button.secondary:hover {
+      background: #28324a;
+    }
+
+    .result-box {
+      background: var(--input-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 0.92rem;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      text-align: center;
+    }
+
+    .stat-item {
+      background: var(--input-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 8px;
+    }
+
+    .stat-val {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .stat-lbl {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .checkbox-group {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .checkbox-group label {
+      display: flex;
+      align-items: center;
+      gap: 5px;
       cursor: pointer;
     }
-    button:hover {
-      background-color: #2563eb;
-    }
-    .secondary-btn {
-      background-color: #475569;
-    }
-    .secondary-btn:hover {
-      background-color: #334155;
-    }
-    .mt-8 {
-      margin-top: 8px;
-    }
-    #qr-box {
-      margin-top: 18px;
-      display: none;
-      flex-direction: column;
+
+    .qr-preview {
+      display: flex;
+      justify-content: center;
       align-items: center;
-      gap: 12px;
-    }
-    #qrcode {
-      background-color: #ffffff;
+      min-height: 150px;
+      background: var(--input-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
       padding: 12px;
-      border-radius: 10px;
     }
-    #download-btn {
-      background-color: #10b981;
+
+    .qr-preview img {
+      max-width: 140px;
+      border-radius: 6px;
+      background: #fff;
+      padding: 6px;
     }
-    #download-btn:hover {
-      background-color: #059669;
-    }
+
     footer {
-      max-width: 850px;
-      margin-top: 40px;
-      padding-top: 18px;
-      border-top: 1px solid #1e293b;
+      margin-top: auto;
+      border-top: 1px solid var(--card-border);
+      padding: 20px 0;
       text-align: center;
-      color: #94a3b8;
-      font-size: 0.88rem;
-      line-height: 1.6;
+      color: var(--muted);
+      font-size: 0.85rem;
     }
   </style>
 </head>
 <body>
+
   <header>
-    <h1>Pratik Araçlar Kutusu</h1>
-    <p class="subtitle">Günlük işleri kolaylaştıran, sürekli gelişen ve her geçen gün yeni araçlar eklenen ücretsiz online araçlar kutusu. Hesap açmadan, tek yerden hızlı ve pratik çözümlere ulaşın.</p>
+    <div class="container header-inner">
+      <a href="#" class="logo">Kolay<span>Araçlar</span></a>
+      <span class="badge">6 Ücretsiz Araç</span>
+    </div>
   </header>
 
-  <main class="grid">
-    <!-- 1. Kelime ve Karakter Sayacı -->
-    <section class="card">
-      <h2>Kelime ve Karakter Sayacı</h2>
-      <textarea id="text-input" placeholder="Metnini buraya yaz veya yapıştır..." oninput="countText()"></textarea>
-      <div class="stats">
-        <span>Kelime: <strong id="word-count">0</strong></span>
-        <span>Karakter: <strong id="char-count">0</strong></span>
-      </div>
+  <main class="container">
+    <section class="hero">
+      <h1>Kolay Araçlar</h1>
+      <p>Günlük işlerini hızlandıran sade, reklamsız ve tarayıcında anında çalışan pratik araç kutusu.</p>
     </section>
 
-    <!-- 2. Şifre Oluşturucu -->
-    <section class="card">
-      <h2>Şifre Oluşturucu</h2>
-      <div class="pass-controls">
-        <label for="pass-len">Uzunluk: <strong id="len-val">14</strong></label>
-        <input id="pass-len" type="range" min="6" max="32" value="14" oninput="document.getElementById('len-val').textContent = this.value" />
-      </div>
-      <div class="pass-output" id="pass-result">Şifre oluşturmak için butona bas</div>
-      <button onclick="makePassword()">Güçlü Şifre Üret</button>
-      <button class="secondary-btn mt-8" onclick="copyPassword()">Kopyala</button>
-    </section>
+    <section class="grid">
 
-    <!-- 3. QR Kod Oluşturucu -->
-    <section class="card">
-      <h2>QR Kod Oluşturucu</h2>
-      <input type="text" id="qr-input" placeholder="Link veya metin yaz (ör: https://...)" />
-      <button onclick="makeQR()">QR Kod Oluştur</button>
+      <!-- 1. KELİME SAYACI -->
+      <article class="card">
+        <div class="card-header">
+          <h2 class="card-title">Kelime & Karakter Sayacı</h2>
+          <span class="card-num">#1</span>
+        </div>
+        <textarea id="wc-input" placeholder="Metnini buraya yaz veya yapıştır..."></textarea>
+        <div class="stats">
+          <div class="stat-item">
+            <div class="stat-val" id="wc-words">0</div>
+            <div class="stat-lbl">Kelime</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-val" id="wc-chars">0</div>
+            <div class="stat-lbl">Karakter</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-val" id="wc-lines">0</div>
+            <div class="stat-lbl">Satır</div>
+          </div>
+        </div>
+        <button class="secondary" type="button" onclick="clearWordCounter()">Temizle</button>
+      </article>
 
-      <div id="qr-box">
-        <div id="qrcode"></div>
-        <button id="download-btn" onclick="saveQR()">PNG Olarak İndir</button>
-      </div>
-    </section>
+      <!-- 2. ŞİFRE OLUŞTURUCU -->
+      <article class="card">
+        <div class="card-header">
+          <h2 class="card-title">Güçlü Şifre Oluşturucu</h2>
+          <span class="card-num">#2</span>
+        </div>
+        <div class="row">
+          <label style="font-size:0.88rem; color:var(--muted);">Uzunluk: <strong id="pw-len-val" style="color:#fff;">14</strong></label>
+          <input type="range" id="pw-length" min="6" max="32" value="14" oninput="document.getElementById('pw-len-val').textContent=this.value" />
+        </div>
+        <div class="checkbox-group">
+          <label><input type="checkbox" id="pw-upper" checked /> Büyük Harf</label>
+          <label><input type="checkbox" id="pw-lower" checked /> Küçük Harf</label>
+          <label><input type="checkbox" id="pw-num" checked /> Rakam</label>
+          <label><input type="checkbox" id="pw-sym" checked /> Sembol</label>
+        </div>
+        <div class="result-box" id="pw-output">Şifre oluşturmak için butona bas</div>
+        <div class="row">
+          <button type="button" onclick="generatePassword()">Oluştur</button>
+          <button class="secondary" type="button" onclick="copyText('pw-output', this)">Kopyala</button>
+        </div>
+      </article>
 
-    <!-- 4. Büyük / Küçük Harf Dönüştürücü -->
-    <section class="card">
-      <h2>Büyük / Küçük Harf Dönüştürücü</h2>
-      <textarea id="case-input" placeholder="Dönüştürülecek metni buraya yaz..."></textarea>
-      <div class="btn-row">
-        <button onclick="convertCase('upper')">BÜYÜK HARF</button>
-        <button onclick="convertCase('lower')">küçük harf</button>
-        <button class="secondary-btn" onclick="convertCase('title')">Baş Harfler Büyük</button>
-        <button class="secondary-btn" onclick="copyCaseText()">Kopyala</button>
-      </div>
-    </section>
+      <!-- 3. QR KOD OLUŞTURUCU -->
+      <article class="card">
+        <div class="card-header">
+          <h2 class="card-title">QR Kod Oluşturucu</h2>
+          <span class="card-num">#3</span>
+        </div>
+        <input type="text" id="qr-input" placeholder="Link veya metin gir (ör: https://kolayaraclar.vercel.app)" />
+        <button type="button" onclick="generateQR()">QR Kod Üret</button>
+        <div class="qr-preview" id="qr-box">
+          <span style="color:var(--muted); font-size:0.85rem;">QR kod burada görünecek</span>
+        </div>
+      </article>
 
-    <!-- 5. Yüzde Hesaplayıcı -->
-    <section class="card">
-      <h2>Yüzde Hesaplayıcı</h2>
-      <div class="input-row">
-        <input type="number" id="perc-rate" placeholder="Yüzde (%)" oninput="calcPercent()" />
-        <input type="number" id="perc-num" placeholder="Sayı" oninput="calcPercent()" />
-      </div>
-      <div class="result-box" id="perc-result">Sonuç: 0</div>
-      <div class="stats">
-        <span>+ Ekle: <strong id="perc-add">0</strong></span>
-        <span>- Çıkar: <strong id="perc-sub">0</strong></span>
-      </div>
+      <!-- 4. BÜYÜK / KÜÇÜK HARF DÖNÜŞTÜRÜCÜ -->
+      <article class="card">
+        <div class="card-header">
+          <h2 class="card-title">Metin Harf Dönüştürücü</h2>
+          <span class="card-num">#4</span>
+        </div>
+        <textarea id="case-input" placeholder="Dönüştürülecek metni gir..."></textarea>
+        <div class="row">
+          <button class="secondary" type="button" onclick="convertCase('upper')">BÜYÜK</button>
+          <button class="secondary" type="button" onclick="convertCase('lower')">küçük</button>
+          <button class="secondary" type="button" onclick="convertCase('title')">Başlık Düzeni</button>
+        </div>
+        <button type="button" onclick="copyTextarea('case-input', this)">Sonucu Kopyala</button>
+      </article>
+
+      <!-- 5. YÜZDE HESAPLAYICI -->
+      <article class="card">
+        <div class="card-header">
+          <h2 class="card-title">Yüzde Hesaplayıcı</h2>
+          <span class="card-num">#5</span>
+        </div>
+        <div class="row">
+          <input type="number" id="pct-base" placeholder="Sayı (ör: 500)" />
+          <input type="number" id="pct-rate" placeholder="Yüzde % (ör: 20)" />
+        </div>
+        <div class="row">
+          <button type="button" onclick="calcPercent('of')">% Kaçı?</button>
+          <button class="secondary" type="button" onclick="calcPercent('plus')">+% Ekle</button>
+          <button class="secondary" type="button" onclick="calcPercent('minus')">-% Çıkar</button>
+        </div>
+        <div class="result-box" id="pct-output">Sonuç burada görünecek</div>
+      </article>
+
+      <!-- 6. YAŞ HESAPLAYICI (YENİ) -->
+      <article class="card">
+        <div class="card-header">
+          <h2 class="card-title">Yaş Hesaplayıcı</h2>
+          <span class="card-num">#6</span>
+        </div>
+        <p style="font-size:0.88rem; color:var(--muted);">Doğum tarihini seç; net yaşını, toplam günü ve sıradaki doğum gününe kalan süreyi öğren.</p>
+        <div class="row">
+          <input type="date" id="age-dob" />
+          <button type="button" onclick="calculateAge()" style="flex:0 0 auto;">Hesapla</button>
+        </div>
+        <div class="result-box" id="age-output">Doğum tarihi seçip Hesapla'ya bas</div>
+      </article>
+
     </section>
   </main>
 
   <footer>
-    <p><strong>Pratik Araçlar Kutusu</strong> tüm işlemleri doğrudan tarayıcınızda çalıştırır, verileriniz sunucuya kaydedilmez. Platform düzenli olarak yeni pratik araçlarla genişletilmeye devam etmektedir.</p>
+    <div class="container">
+      © 2026 Kolay Araçlar • kolayaraclar.vercel.app
+    </div>
   </footer>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script>
-    function countText() {
-      const val = document.getElementById("text-input").value.trim();
-      const words = val ? val.split(/\s+/).length : 0;
-      const chars = document.getElementById("text-input").value.length;
-      document.getElementById("word-count").textContent = words;
-      document.getElementById("char-count").textContent = chars;
+    // 1. Kelime Sayacı
+    const wcInput = document.getElementById("wc-input");
+    wcInput.addEventListener("input", () => {
+      const text = wcInput.value;
+      const trimmed = text.trim();
+      const words = trimmed ? trimmed.split(/\s+/).length : 0;
+      const chars = text.length;
+      const lines = text ? text.split(/\r\n|\r|\n/).length : 0;
+
+      document.getElementById("wc-words").textContent = words;
+      document.getElementById("wc-chars").textContent = chars;
+      document.getElementById("wc-lines").textContent = lines;
+    });
+
+    function clearWordCounter() {
+      wcInput.value = "";
+      wcInput.dispatchEvent(new Event("input"));
     }
 
-    function makePassword() {
-      const len = parseInt(document.getElementById("pass-len").value, 10);
-      const chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%&*";
-      let pass = "";
-      for (let i = 0; i < len; i++) {
-        pass += chars.charAt(Math.floor(Math.random() * chars.length));
-      }
-      document.getElementById("pass-result").textContent = pass;
-    }
+    // 2. Şifre Oluşturucu
+    function generatePassword() {
+      const len = parseInt(document.getElementById("pw-length").value, 10);
+      const upper = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+      const lower = "abcdefghijklmnopqrstuvwxyz";
+      const num = "0123456789";
+      const sym = "!@#$%^&*()_+-=[]{}|;:,.<>?";
 
-    function copyPassword() {
-      const text = document.getElementById("pass-result").textContent;
-      if (!text || text.startsWith("Şifre oluşturmak")) return;
-      navigator.clipboard.writeText(text);
-    }
+      let pool = "";
+      if (document.getElementById("pw-upper").checked) pool += upper;
+      if (document.getElementById("pw-lower").checked) pool += lower;
+      if (document.getElementById("pw-num").checked) pool += num;
+      if (document.getElementById("pw-sym").checked) pool += sym;
 
-    function makeQR() {
-      const input = document.getElementById("qr-input").value.trim();
-      const qrDiv = document.getElementById("qrcode");
-      const box = document.getElementById("qr-box");
-
-      if (!input) {
-        alert("Önce bir metin veya link gir.");
+      const out = document.getElementById("pw-output");
+      if (!pool) {
+        out.textContent = "En az bir karakter türü seçmelisin.";
         return;
       }
 
-      qrDiv.innerHTML = "";
-      new QRCode(qrDiv, {
-        text: input,
-        width: 190,
-        height: 190,
-        colorDark: "#000000",
-        colorLight: "#ffffff",
-        correctLevel: QRCode.CorrectLevel.H
-      });
-
-      box.style.display = "flex";
-    }
-
-    function saveQR() {
-      const img = document.querySelector("#qrcode img");
-      if (img && img.src) {
-        const a = document.createElement("a");
-        a.href = img.src;
-        a.download = "qr-kod.png";
-        a.click();
+      let pass = "";
+      const array = new Uint32Array(len);
+      window.crypto.getRandomValues(array);
+      for (let i = 0; i < len; i++) {
+        pass += pool[array[i] % pool.length];
       }
+      out.textContent = pass;
     }
 
+    function copyText(elementId, btn) {
+      const text = document.getElementById(elementId).textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        const old = btn.textContent;
+        btn.textContent = "Kopyalandı!";
+        setTimeout(() => (btn.textContent = old), 1400);
+      });
+    }
+
+    // 3. QR Kod Oluşturucu
+    function generateQR() {
+      const val = document.getElementById("qr-input").value.trim();
+      const box = document.getElementById("qr-box");
+      if (!val) {
+        box.innerHTML = "<span style='color:#f87171; font-size:0.85rem;'>Lütfen bir metin veya bağlantı gir.</span>";
+        return;
+      }
+      const url = "https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=" + encodeURIComponent(val);
+      box.innerHTML = <img src="${url}" alt="QR Kod" />;
+    }
+
+    // 4. Metin Harf Dönüştürücü
     function convertCase(type) {
       const el = document.getElementById("case-input");
       const val = el.value;
-      if (!val) return;
-
       if (type === "upper") {
         el.value = val.toLocaleUpperCase("tr-TR");
       } else if (type === "lower") {
@@ -314,33 +487,90 @@
       } else if (type === "title") {
         el.value = val
           .toLocaleLowerCase("tr-TR")
-          .replace(/(^|\s)(\S)/g, (m, space, char) => space + char.toLocaleUpperCase("tr-TR"));
+          .replace(/(^|\s)\S/g, (harf) => harf.toLocaleUpperCase("tr-TR"));
       }
     }
 
-    function copyCaseText() {
-      const val = document.getElementById("case-input").value;
-      if (!val) return;
-      navigator.clipboard.writeText(val);
+    function copyTextarea(elementId, btn) {
+      const val = document.getElementById(elementId).value;
+      navigator.clipboard.writeText(val).then(() => {
+        const old = btn.textContent;
+        btn.textContent = "Kopyalandı!";
+        setTimeout(() => (btn.textContent = old), 1400);
+      });
     }
 
-    function calcPercent() {
-      const rate = parseFloat(document.getElementById("perc-rate").value);
-      const num = parseFloat(document.getElementById("perc-num").value);
+    // 5. Yüzde Hesaplayıcı
+    function calcPercent(mode) {
+      const base = parseFloat(document.getElementById("pct-base").value);
+      const rate = parseFloat(document.getElementById("pct-rate").value);
+      const out = document.getElementById("pct-output");
 
-      if (isNaN(rate) || isNaN(num)) {
-        document.getElementById("perc-result").textContent = "Sonuç: 0";
-        document.getElementById("perc-add").textContent = "0";
-        document.getElementById("perc-sub").textContent = "0";
+      if (isNaN(base) || isNaN(rate)) {
+        out.textContent = "Lütfen sayı ve yüzde değerlerini gir.";
         return;
       }
 
-      const part = (num * rate) / 100;
-      const formatNum = (n) => Number(n.toFixed(2));
+      const part = (base * rate) / 100;
+      if (mode === "of") {
+        out.innerHTML = <strong>${base}</strong> sayısının <strong>%${rate}</strong> oranı: <strong>${part.toLocaleString("tr-TR")}</strong>;
+      } else if (mode === "plus") {
+        out.innerHTML = <strong>${base}</strong> + %${rate} (${part.toLocaleString("tr-TR")}) = <strong>${(base + part).toLocaleString("tr-TR")}</strong>;
+      } else if (mode === "minus") {
+        out.innerHTML = <strong>${base}</strong> - %${rate} (${part.toLocaleString("tr-TR")}) = <strong>${(base - part).toLocaleString("tr-TR")}</strong>;
+      }
+    }
 
-      document.getElementById("perc-result").textContent = "Sonuç: " + formatNum(part);
-      document.getElementById("perc-add").textContent = formatNum(num + part);
-      document.getElementById("perc-sub").textContent = formatNum(num - part);
+    // 6. Yaş Hesaplayıcı
+    const dobInput = document.getElementById("age-dob");
+    dobInput.max = new Date().toISOString().split("T")[0];
+
+    function calculateAge() {
+      const val = dobInput.value;
+      const out = document.getElementById("age-output");
+
+      if (!val) {
+        out.innerHTML = "<span style='color:#f87171;'>Lütfen geçerli bir doğum tarihi seç.</span>";
+        return;
+      }
+
+      const [y, m, d] = val.split("-").map(Number);
+      const dob = new Date(y, m - 1, d);
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+
+      if (dob > today) {
+        out.innerHTML = "<span style='color:#f87171;'>Doğum tarihi bugünden ileri olamaz.</span>";
+        return;
+      }
+
+      let years = today.getFullYear() - dob.getFullYear();
+      let months = today.getMonth() - dob.getMonth();
+      let days = today.getDate() - dob.getDate();
+
+      if (days < 0) {
+        const prevMonthDays = new Date(today.getFullYear(), today.getMonth(), 0).getDate();
+        days += prevMonthDays;
+        months--;
+      }
+      if (months < 0) {
+        months += 12;
+        years--;
+      }
+
+      const totalDays = Math.floor((today - dob) / (1000 * 60 * 60 * 24));
+      let nextBday = new Date(today.getFullYear(), dob.getMonth(), dob.getDate());
+      if (nextBday < today) {
+        nextBday.setFullYear(today.getFullYear() + 1);
+      }
+      const daysLeft = Math.ceil((nextBday - today) / (1000 * 60 * 60 * 24));
+      const bdayMsg = daysLeft === 0 ? "Bugün doğum günün!" : ${daysLeft} gün kaldı;
+
+      out.innerHTML = `
+        <div><strong>Yaşın:</strong> ${years} yıl, ${months} ay, ${days} gün</div>
+        <div><strong>Toplam Gün:</strong> ${totalDays.toLocaleString("tr-TR")} gün</div>
+        <div><strong>Sonraki Doğum Günü:</strong> ${bdayMsg}</div>
+      `;
     }
   </script>
 </body>
