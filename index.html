@@ -63,7 +63,8 @@
       border-bottom: 1px solid #334155;
     }
     textarea,
-    input[type="text"] {
+    input[type="text"],
+    input[type="number"] {
       width: 100%;
       padding: 12px;
       border-radius: 8px;
@@ -74,7 +75,7 @@
       margin-bottom: 12px;
     }
     textarea {
-      min-height: 120px;
+      min-height: 115px;
       resize: vertical;
     }
     .stats {
@@ -92,7 +93,8 @@
       color: #cbd5e1;
       font-size: 0.9rem;
     }
-    .pass-output {
+    .pass-output,
+    .result-box {
       background-color: #0f172a;
       border: 1px solid #475569;
       border-radius: 8px;
@@ -105,6 +107,17 @@
       display: flex;
       align-items: center;
     }
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .input-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
     button {
       width: 100%;
       padding: 11px 14px;
@@ -113,18 +126,20 @@
       background-color: #3b82f6;
       color: #ffffff;
       font-weight: 600;
-      font-size: 0.95rem;
+      font-size: 0.93rem;
       cursor: pointer;
     }
     button:hover {
       background-color: #2563eb;
     }
     .secondary-btn {
-      margin-top: 8px;
       background-color: #475569;
     }
     .secondary-btn:hover {
       background-color: #334155;
+    }
+    .mt-8 {
+      margin-top: 8px;
     }
     #qr-box {
       margin-top: 18px;
@@ -182,7 +197,7 @@
       </div>
       <div class="pass-output" id="pass-result">Şifre oluşturmak için butona bas</div>
       <button onclick="makePassword()">Güçlü Şifre Üret</button>
-      <button class="secondary-btn" onclick="copyPassword()">Kopyala</button>
+      <button class="secondary-btn mt-8" onclick="copyPassword()">Kopyala</button>
     </section>
 
     <!-- 3. QR Kod Oluşturucu -->
@@ -194,6 +209,32 @@
       <div id="qr-box">
         <div id="qrcode"></div>
         <button id="download-btn" onclick="saveQR()">PNG Olarak İndir</button>
+      </div>
+    </section>
+
+    <!-- 4. Büyük / Küçük Harf Dönüştürücü -->
+    <section class="card">
+      <h2>Büyük / Küçük Harf Dönüştürücü</h2>
+      <textarea id="case-input" placeholder="Dönüştürülecek metni buraya yaz..."></textarea>
+      <div class="btn-row">
+        <button onclick="convertCase('upper')">BÜYÜK HARF</button>
+        <button onclick="convertCase('lower')">küçük harf</button>
+        <button class="secondary-btn" onclick="convertCase('title')">Baş Harfler Büyük</button>
+        <button class="secondary-btn" onclick="copyCaseText()">Kopyala</button>
+      </div>
+    </section>
+
+    <!-- 5. Yüzde Hesaplayıcı -->
+    <section class="card">
+      <h2>Yüzde Hesaplayıcı</h2>
+      <div class="input-row">
+        <input type="number" id="perc-rate" placeholder="Yüzde (%)" oninput="calcPercent()" />
+        <input type="number" id="perc-num" placeholder="Sayı" oninput="calcPercent()" />
+      </div>
+      <div class="result-box" id="perc-result">Sonuç: 0</div>
+      <div class="stats">
+        <span>+ Ekle: <strong id="perc-add">0</strong></span>
+        <span>- Çıkar: <strong id="perc-sub">0</strong></span>
       </div>
     </section>
   </main>
@@ -259,6 +300,47 @@
         a.download = "qr-kod.png";
         a.click();
       }
+    }
+
+    function convertCase(type) {
+      const el = document.getElementById("case-input");
+      const val = el.value;
+      if (!val) return;
+
+      if (type === "upper") {
+        el.value = val.toLocaleUpperCase("tr-TR");
+      } else if (type === "lower") {
+        el.value = val.toLocaleLowerCase("tr-TR");
+      } else if (type === "title") {
+        el.value = val
+          .toLocaleLowerCase("tr-TR")
+          .replace(/(^|\s)(\S)/g, (m, space, char) => space + char.toLocaleUpperCase("tr-TR"));
+      }
+    }
+
+    function copyCaseText() {
+      const val = document.getElementById("case-input").value;
+      if (!val) return;
+      navigator.clipboard.writeText(val);
+    }
+
+    function calcPercent() {
+      const rate = parseFloat(document.getElementById("perc-rate").value);
+      const num = parseFloat(document.getElementById("perc-num").value);
+
+      if (isNaN(rate) || isNaN(num)) {
+        document.getElementById("perc-result").textContent = "Sonuç: 0";
+        document.getElementById("perc-add").textContent = "0";
+        document.getElementById("perc-sub").textContent = "0";
+        return;
+      }
+
+      const part = (num * rate) / 100;
+      const formatNum = (n) => Number(n.toFixed(2));
+
+      document.getElementById("perc-result").textContent = "Sonuç: " + formatNum(part);
+      document.getElementById("perc-add").textContent = formatNum(num + part);
+      document.getElementById("perc-sub").textContent = formatNum(num - part);
     }
   </script>
 </body>
