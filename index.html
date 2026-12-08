@@ -65,6 +65,7 @@
     .chat-input-row { display: flex; gap: 10px; }
     .chat-input-row input { flex: 1; }
     .reflex-pad { height: 200px; border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 1.3rem; font-weight: 800; cursor: pointer; user-select: none; text-align: center; padding: 20px; background: var(--surface-2); border: 2px solid var(--border); }
+    .cps-timer-bar { margin-top: 10px; padding: 12px 16px; border-radius: 10px; background: var(--bg); border: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; font-size: 1rem; font-weight: 700; }
     footer { text-align: center; padding: 18px; color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--border); margin-top: 24px; }
   </style>
 </head>
@@ -203,6 +204,10 @@
       <section class="view-section" id="tool-cps">
         <div class="panel-header"><h1>🖱️ CPS (Tıklama Hızı) Testi</h1><p>5 saniye içinde saniyede kaç kez tıklayabildiğinizi test edin.</p></div>
         <div class="reflex-pad" id="cps-box">CPS Testini Başlatmak İçin Tıkla (5 Saniye)</div>
+        <div class="cps-timer-bar">
+          <span id="cps-countdown" style="color:var(--accent);">Kalan Süre: 5.0 sn</span>
+          <span id="cps-status" style="color:var(--muted);font-size:0.9rem;">Hazır</span>
+        </div>
         <div class="tool-seo-desc"><h3>CPS Testi - Saniyede Tıklama Hızı Ölçme Oyunu</h3><p>5 saniyelik süre içinde farenize veya telefon ekranınıza saniyede ortalama kaç kez tıkladığınızı ölçün.</p></div>
       </section>
 
@@ -595,22 +600,54 @@ Ev Yemeği</textarea></div>
       }
     });
 
-    var cpsClicks = 0, cpsActive = false, cpsEnded = false;
+    /* CPS Testi: 5 saniye geri sayım + süre bitince 1.5 saniye duraksama */
+    var cpsClicks = 0, cpsPhase = 'idle', cpsCountdownInt = null;
     document.getElementById('cps-box').addEventListener('click', function() {
-      if (cpsEnded) { cpsEnded = false; cpsClicks = 0; }
       var box = this;
-      if (!cpsActive) {
-        cpsActive = true;
+      var cdEl = document.getElementById('cps-countdown');
+      var stEl = document.getElementById('cps-status');
+
+      if (cpsPhase === 'cooldown') {
+        return;
+      }
+
+      if (cpsPhase === 'idle') {
+        cpsPhase = 'running';
         cpsClicks = 1;
+        var remaining = 5.0;
         box.style.borderColor = 'var(--accent)';
         box.innerText = 'HIZLI TIKLA! Tıklama: 1';
-        setTimeout(function() {
-          cpsActive = false;
-          cpsEnded = true;
-          var cps = (cpsClicks / 5).toFixed(2);
-          box.innerHTML = '🏆 Süre Doldu! Toplam: ' + cpsClicks + ' Tıklama<span style="color:var(--accent);margin-top:6px;">Hızın: ' + cps + ' CPS (Tekrar için tıkla)</span>';
-        }, 5000);
-      } else {
+        cdEl.innerText = 'Kalan Süre: 5.0 sn';
+        cdEl.style.color = 'var(--accent)';
+        stEl.innerText = 'Süre işliyor...';
+        stEl.style.color = '#22c55e';
+
+        clearInterval(cpsCountdownInt);
+        cpsCountdownInt = setInterval(function() {
+          remaining = Math.max(0, +(remaining - 0.1).toFixed(1));
+          cdEl.innerText = 'Kalan Süre: ' + remaining.toFixed(1) + ' sn';
+
+          if (remaining <= 0) {
+            clearInterval(cpsCountdownInt);
+            cpsCountdownInt = null;
+            cpsPhase = 'cooldown';
+            var cps = (cpsClicks / 5).toFixed(2);
+            box.style.borderColor = 'var(--border)';
+            box.innerHTML = '🏆 Süre Doldu! Toplam: ' + cpsClicks + ' Tıklama<span style="color:var(--accent);margin-top:6px;">Hızın: ' + cps + ' CPS</span>';
+            stEl.innerText = '1.5 sn bekleniyor...';
+            stEl.style.color = '#f59e0b';
+
+            setTimeout(function() {
+              cpsPhase = 'idle';
+              cpsClicks = 0;
+              cdEl.innerText = 'Kalan Süre: 5.0 sn';
+              cdEl.style.color = 'var(--accent)';
+              stEl.innerText = 'Yeni tur için tıklayabilirsin';
+              stEl.style.color = 'var(--muted)';
+            }, 1500);
+          }
+        }, 100);
+      } else if (cpsPhase === 'running') {
         cpsClicks++;
         box.innerText = 'HIZLI TIKLA! Tıklama: ' + cpsClicks;
       }
@@ -770,3 +807,4 @@ Ev Yemeği</textarea></div>
     });
   </script>
 </body>
+</html>
