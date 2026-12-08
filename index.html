@@ -1,1801 +1,772 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#151326">
-  <meta name="description" content="Kolay Araçlar; yaş hesaplama, kelime sayma, şifre üretme, renk seçme ve daha birçok ücretsiz çevrim içi aracı tek yerde sunar. Hızlı, eğlenceli ve kullanımı kolay araçları keşfet.">
-  <title>Kolay Araçlar — Pratik ve Eğlenceli Araçlar</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kolay Araçlar | Yaş Hesaplama, Şifre Oluşturucu, Refleks Testi ve 22 Araç</title>
+  <meta name="description" content="Kolay Araçlar ile yaş hesaplama, güçlü şifre oluşturma, VKİ hesaplama, refleks testi, karar çarkı, QR kod üretici, Pomodoro sayacı ve 22 farklı ücretsiz online aracı tek tıkla kullanın." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://kolayaraclar.vercel.app/" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f172a'/%3E%3Ccircle cx='44' cy='20' r='10' stroke='%2338bdf8' stroke-width='3.5' stroke-dasharray='4 2'/%3E%3Cpath d='M18 14V50M18 32L36 14M25 25L40 50' stroke='%23f8fafc' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+
   <style>
     :root {
-      --bg: #151326;
-      --panel: #201e36;
-      --panel2: #292643;
-      --text: #f8f7ff;
-      --muted: #c1bdd4;
-      --purple: #a796ff;
-      --pink: #ff91c8;
-      --cyan: #8cebe4;
-      --line: rgba(255,255,255,.12);
-      --shadow: 0 18px 55px rgba(0,0,0,.25);
-    }
-
-    * { box-sizing: border-box; }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      margin: 0;
-      color: var(--text);
-      background:
-        radial-gradient(ellipse at 8% 0%, rgba(118,91,224,.24), transparent 38%),
-        radial-gradient(ellipse at 100% 27%, rgba(255,101,177,.12), transparent 34%),
-        var(--bg);
-      font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
-      line-height: 1.6;
-    }
-
-    button, input, textarea, select { font: inherit; }
-    button { cursor: pointer; }
-    a { color: inherit; text-decoration: none; }
-    .wrap { width: min(1120px, calc(100% - 36px)); margin: auto; }
-
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(21,19,38,.9);
-      border-bottom: 1px solid var(--line);
-      backdrop-filter: blur(16px);
-    }
-
-    .nav {
-      min-height: 72px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-    }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 900;
-      letter-spacing: -.04em;
-      font-size: 1.12rem;
-    }
-
-    .brand-mark {
-      width: 40px;
-      height: 40px;
-      display: grid;
-      place-items: center;
-      border-radius: 14px;
-      color: #17142b;
-      font-size: 21px;
-      font-weight: 950;
-      background: linear-gradient(135deg,var(--cyan),var(--purple),var(--pink));
-      box-shadow: 0 7px 24px rgba(167,150,255,.3);
-      transform: rotate(-4deg);
-    }
-
-    .nav-links { display: flex; align-items: center; gap: 6px; }
-
-    .nav-link, .drop-button {
-      color: var(--text);
-      background: transparent;
-      border: 0;
-      padding: 10px 13px;
-      border-radius: 12px;
-      font-weight: 750;
-    }
-
-    .nav-link:hover, .drop-button:hover {
-      background: rgba(255,255,255,.08);
-    }
-
-    .dropdown { position: relative; }
-    .drop-button .arrow { display: inline-block; transition: transform .2s; }
-    .dropdown.open .arrow { transform: rotate(180deg); }
-
-    .dropdown-menu {
-      display: none;
-      position: absolute;
-      top: calc(100% + 8px);
-      right: 0;
-      min-width: 205px;
-      padding: 8px;
-      background: #211e38;
-      border: 1px solid var(--line);
-      border-radius: 15px;
-      box-shadow: var(--shadow);
-    }
-
-    .dropdown.open .dropdown-menu { display: block; }
-
-    .dropdown-menu a {
-      display: block;
-      padding: 9px 11px;
-      border-radius: 9px;
-    }
-
-    .dropdown-menu a:hover { background: rgba(255,255,255,.08); }
-
-    .mobile-toggle {
-      display: none;
-      color: var(--text);
-      background: var(--panel);
-      border: 1px solid var(--line);
-      padding: 8px 11px;
-      border-radius: 11px;
-    }
-
-    .hero { padding: 68px 0 38px; }
-
-    .hero-layout {
-      display: grid;
-      grid-template-columns: 1.35fr .65fr;
-      align-items: center;
-      gap: 35px;
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      color: #e4ddff;
-      background: rgba(167,150,255,.12);
-      border: 1px solid rgba(167,150,255,.25);
-      padding: 7px 12px;
-      border-radius: 99px;
-      font-size: .88rem;
-      font-weight: 750;
-    }
-
-    h1 {
-      margin: 18px 0 14px;
-      font-size: clamp(2.55rem,6vw,4.5rem);
-      line-height: 1.05;
-      letter-spacing: -.065em;
-    }
-
-    .gradient-text {
-      color: transparent;
-      background: linear-gradient(90deg,var(--cyan),var(--purple),var(--pink));
-      background-clip: text;
-      -webkit-background-clip: text;
-    }
-
-    .hero-copy {
-      max-width: 700px;
-      color: var(--muted);
-      font-size: 1.08rem;
-    }
-
-    .hero-buttons { display: flex; flex-wrap: wrap; gap: 11px; margin-top: 23px; }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 11px 16px;
-      color: #17142b;
-      font-weight: 850;
-      background: linear-gradient(120deg,var(--cyan),var(--purple),var(--pink));
-      border: 0;
-      border-radius: 12px;
-      box-shadow: 0 9px 25px rgba(167,150,255,.2);
-      transition: transform .18s, filter .18s;
-    }
-
-    .btn:hover { transform: translateY(-2px); filter: brightness(1.06); }
-
-    .btn.secondary {
-      color: var(--text);
-      background: rgba(255,255,255,.07);
-      border: 1px solid var(--line);
-      box-shadow: none;
-    }
-
-    .hero-art {
-      min-height: 270px;
-      position: relative;
-      display: grid;
-      place-items: center;
-      overflow: hidden;
-      border: 1px solid var(--line);
-      border-radius: 30px;
-      background: linear-gradient(145deg,rgba(167,150,255,.17),rgba(140,235,228,.07),rgba(255,145,200,.13));
-      box-shadow: var(--shadow);
-    }
-
-    .orbit {
-      position: absolute;
-      width: 220px;
-      height: 220px;
-      border: 1px solid rgba(255,255,255,.18);
-      border-radius: 50%;
-      animation: spin 18s linear infinite;
-    }
-
-    .orbit::before, .orbit::after {
-      content: "";
-      position: absolute;
-      width: 15px;
-      height: 15px;
-      border-radius: 50%;
-      background: var(--cyan);
-      box-shadow: 0 0 22px var(--cyan);
-    }
-
-    .orbit::before { top: 21px; left: 30px; }
-    .orbit::after { right: 15px; bottom: 49px; background: var(--pink); box-shadow: 0 0 22px var(--pink); }
-
-    .hero-mascot {
-      position: relative;
-      z-index: 1;
-      width: 112px;
-      height: 112px;
-      display: grid;
-      place-items: center;
-      border-radius: 34px;
-      color: #201b3a;
-      font-size: 52px;
-      background: linear-gradient(135deg,var(--cyan),var(--purple),var(--pink));
-      box-shadow: 0 20px 55px rgba(167,150,255,.35);
-      transform: rotate(-7deg);
-    }
-
-    .hero-bubble {
-      position: absolute;
-      padding: 8px 12px;
-      color: var(--text);
-      background: rgba(32,30,54,.88);
-      border: 1px solid var(--line);
-      border-radius: 13px;
-      box-shadow: var(--shadow);
-      font-size: .85rem;
-      font-weight: 750;
-    }
-
-    .bubble-one { top: 31px; left: 20px; }
-    .bubble-two { right: 14px; bottom: 31px; }
-
-    @keyframes spin { to { transform: rotate(360deg); } }
-
-    .search-row {
-      display: flex;
-      gap: 10px;
-      margin: 24px 0 0;
-      max-width: 650px;
-    }
-
-    .search-row input {
-      min-width: 0;
-      flex: 1;
-      padding: 13px 15px;
-      color: var(--text);
-      background: rgba(255,255,255,.07);
-      border: 1px solid var(--line);
-      border-radius: 13px;
-      outline: none;
-    }
-
-    .search-row input:focus, .tool-input:focus, textarea:focus, select:focus {
-      border-color: var(--purple);
-      box-shadow: 0 0 0 3px rgba(167,150,255,.14);
-    }
-
-    .section { padding: 38px 0; }
-
-    .section-head {
-      display: flex;
-      align-items: end;
-      justify-content: space-between;
-      gap: 18px;
-      margin-bottom: 20px;
-    }
-
-    .section-head h2 {
-      margin: 0;
-      font-size: clamp(1.65rem,4vw,2.25rem);
-      letter-spacing: -.04em;
-    }
-
-    .section-head p { margin: 5px 0 0; color: var(--muted); }
-
-    .category-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 17px; }
-
-    .category-tab {
-      color: var(--muted);
-      background: rgba(255,255,255,.05);
-      border: 1px solid var(--line);
-      border-radius: 99px;
-      padding: 8px 13px;
-      font-weight: 750;
-    }
-
-    .category-tab.active, .category-tab:hover {
-      color: var(--text);
-      background: rgba(167,150,255,.19);
-      border-color: rgba(167,150,255,.4);
-    }
-
-    .tool-grid {
-      display: grid;
-      grid-template-columns: repeat(3,1fr);
-      gap: 14px;
-    }
-
-    .tool-card {
-      min-height: 180px;
-      display: flex;
-      flex-direction: column;
-      padding: 18px;
-      background: linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.025));
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      transition: transform .18s,border-color .18s,background .18s;
-    }
-
-    .tool-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(167,150,255,.5);
-      background: linear-gradient(145deg,rgba(167,150,255,.12),rgba(255,255,255,.035));
-    }
-
-    .tool-card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .tool-icon { font-size: 27px; }
-    .tool-tag { color: #d8d1ff; font-size: .76rem; font-weight: 800; }
-    .tool-card h3 { margin: 9px 0 4px; font-size: 1.08rem; }
-    .tool-card p { margin: 0; color: var(--muted); font-size: .91rem; }
-    .tool-card .open-label { margin-top: auto; padding-top: 13px; color: var(--cyan); font-size: .86rem; font-weight: 800; }
-    .no-results { display: none; padding: 22px; text-align: center; color: var(--muted); border: 1px dashed var(--line); border-radius: 16px; }
-
-    .tool-panel {
-      display: none;
-      margin-top: 18px;
-      padding: 22px;
-      border: 1px solid rgba(167,150,255,.35);
-      border-radius: 20px;
-      background: linear-gradient(145deg,rgba(167,150,255,.10),rgba(255,255,255,.035));
-    }
-
-    .tool-panel.open { display: block; }
-    .tool-panel-head { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
-    .tool-panel h3 { margin: 0; font-size: 1.35rem; }
-    .tool-panel p { color: var(--muted); }
-    .close-panel { color: var(--text); background: rgba(255,255,255,.08); border: 1px solid var(--line); border-radius: 10px; padding: 6px 10px; }
-    .tool-content { margin-top: 15px; }
-    .tool-input, textarea, select {
-      width: 100%;
-      padding: 11px 13px;
-      color: var(--text);
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 11px;
-      outline: none;
-    }
-    textarea { min-height: 125px; resize: vertical; }
-    select option { background: var(--panel); }
-    .field-row { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
-    .field-label { display: block; margin: 0 0 6px; color: var(--muted); font-size: .89rem; font-weight: 700; }
-    .tool-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 12px; }
-    .result-box {
-      min-height: 43px;
-      margin-top: 12px;
-      padding: 10px 12px;
-      color: var(--text);
-      background: rgba(0,0,0,.18);
-      border: 1px solid var(--line);
-      border-radius: 11px;
-      overflow-wrap: anywhere;
-    }
-    .color-preview { min-height: 90px; margin-top: 12px; border: 1px solid var(--line); border-radius: 13px; }
-    .timer-display { margin: 13px 0; text-align: center; font-size: clamp(2rem,8vw,3.6rem); font-weight: 900; letter-spacing: .04em; }
-
-    .assistant-layout { display: grid; grid-template-columns: .8fr 1.2fr; gap: 20px; align-items: stretch; }
-    .assistant-intro, .chat { border: 1px solid var(--line); border-radius: 20px; background: rgba(255,255,255,.045); }
-    .assistant-intro { padding: 22px; }
-    .assistant-avatar {
-      width: 59px;
-      height: 59px;
-      display: grid;
-      place-items: center;
-      margin-bottom: 13px;
-      border-radius: 20px;
-      color: #1c1832;
-      background: linear-gradient(135deg,var(--cyan),var(--purple),var(--pink));
-      font-size: 27px;
-      font-weight: 950;
-      box-shadow: 0 8px 22px rgba(167,150,255,.24);
-    }
-    .assistant-intro p { color: var(--muted); }
-    .chat { min-height: 330px; display: flex; flex-direction: column; overflow: hidden; }
-    .chat-top { padding: 12px 15px; border-bottom: 1px solid var(--line); font-weight: 800; }
-    .chat-messages { flex: 1; max-height: 270px; overflow-y: auto; padding: 15px; }
-    .message { max-width: 88%; margin: 0 0 11px; padding: 10px 13px; border-radius: 14px; font-size: .93rem; white-space: pre-wrap; }
-    .message.bot { background: var(--panel2); border-top-left-radius: 4px; }
-    .message.user { margin-left: auto; background: rgba(167,150,255,.24); border-top-right-radius: 4px; }
-    .chat-form { display: flex; gap: 8px; padding: 11px; border-top: 1px solid var(--line); }
-    .chat-form input { min-width: 0; flex: 1; padding: 11px 13px; color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: 12px; outline: none; }
-    .quick-questions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
-    .quick-questions button { color: #e3ddff; background: rgba(255,255,255,.06); border: 1px solid var(--line); border-radius: 99px; padding: 6px 10box-shadow: none;
-    }
-
-    .hero-art {
-      min-height: 270px;
-      position: relative;
-      display: grid;
-      place-items: center;
-      overflow: hidden;
-      border: 1px solid var(--line);
-      border-radius: 30px;
-      background: linear-gradient(145deg,rgba(167,150,255,.17),rgba(140,235,228,.07),rgba(255,145,200,.13));
-      box-shadow: var(--shadow);
-    }
-
-    .orbit {
-      position: absolute;
-      width: 220px;
-      height: 220px;
-      border: 1px solid rgba(255,255,255,.18);
-      border-radius: 50%;
-    }
-
-    .orbit::before, .orbit::after {
-      content: "";
-      position: absolute;
-      inset: 23px;
-      border: 1px solid rgba(255,255,255,.13);
-      border-radius: 50%;
-    }
-
-    .orbit::after { inset: 48px; }
-
-    .hero-emoji {
-      position: relative;
-      z-index: 1;
-      font-size: 92px;
-      filter: drop-shadow(0 15px 22px rgba(0,0,0,.25));
-      animation: float 3s ease-in-out infinite;
-    }
-
-    .spark {
-      position: absolute;
-      color: var(--cyan);
-      font-size: 26px;
-      animation: pulse 2s ease-in-out infinite;
-    }
-
-    .spark.one { top: 19%; left: 22%; }
-    .spark.two { right: 19%; bottom: 23%; color: var(--pink); animation-delay: .6s; }
-
-    @keyframes float {
-      0%,100% { transform: translateY(0) rotate(-5deg); }
-      50% { transform: translateY(-12px) rotate(5deg); }
-    }
-
-    @keyframes pulse {
-      0%,100% { opacity: .55; transform: scale(.8); }
-      50% { opacity: 1; transform: scale(1.15); }
-    }
-
-    .stats {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 25px;
-    }
-
-    .stat {
-      padding: 9px 13px;
-      color: var(--muted);
-      background: rgba(255,255,255,.045);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      font-size: .9rem;
-    }
-
-    .stat strong { color: var(--text); }
-
-    .section { padding: 40px 0; }
-
-    .section-heading {
-      display: flex;
-      align-items: end;
-      justify-content: space-between;
-      gap: 18px;
-      margin-bottom: 20px;
-    }
-
-    .section-heading h2 {
-      margin: 0;
-      font-size: clamp(1.7rem,4vw,2.35rem);
-      letter-spacing: -.045em;
-    }
-
-    .section-heading p {
-      margin: 5px 0 0;
-      color: var(--muted);
-    }
-
-    .search-wrap { width: min(330px,100%); }
-
-    .search-wrap input {
-      width: 100%;
-      padding: 11px 14px;
-      color: var(--text);
-      background: rgba(255,255,255,.06);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      outline: none;
-    }
-
-    .search-wrap input:focus, input:focus, textarea:focus, select:focus {
-      border-color: rgba(167,150,255,.75);
-      box-shadow: 0 0 0 3px rgba(167,150,255,.12);
-    }
-
-    .category-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 0 0 18px;
-    }
-
-    .pill {
-      padding: 7px 12px;
-      color: var(--muted);
-      background: rgba(255,255,255,.045);
-      border: 1px solid var(--line);
-      border-radius: 99px;
-      font-weight: 700;
-    }
-
-    .pill.active, .pill:hover {
-      color: var(--text);
-      background: rgba(167,150,255,.17);
-      border-color: rgba(167,150,255,.4);
-    }
-
-    .tool-grid {
-      display: grid;
-      grid-template-columns: repeat(3,minmax(0,1fr));
-      gap: 15px;
-    }
-
-    .tool-card {
-      padding: 18px;
-      background: linear-gradient(145deg,rgba(255,255,255,.065),rgba(255,255,255,.025));
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      box-shadow: 0 9px 24px rgba(0,0,0,.1);
-      transition: transform .18s,border-color .18s;
-    }
-
-    .tool-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(167,150,255,.45);
-    }
-
-    .tool-card-top {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 10px;
-    }
-
-    .tool-icon {
-      width: 43px;
-      height: 43px;
-      display: grid;
-      place-items: center;
-      flex: 0 0 auto;
-      background: rgba(167,150,255,.13);
-      border: 1px solid rgba(167,150,255,.17);
-      border-radius: 14px;
-      font-size: 22px;
-    }
-
-    .tool-card h3 { margin: 0; font-size: 1.02rem; }
-    .tool-card p { min-height: 47px; margin: 0 0 13px; color: var(--muted); font-size: .91rem; }
-    .tool-open { color: var(--cyan); font-size: .9rem; font-weight: 800; }
-
-    .no-results {
-      display: none;
-      padding: 22px;
-      color: var(--muted);
-      text-align: center;
-      border: 1px dashed var(--line);
-      border-radius: 16px;
-    }
-
-    .tool-panel {
-      display: none;
-      margin-top: 18px;
-      padding: 22px;
-      background: rgba(255,255,255,.055);
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      box-shadow: var(--shadow);
-      scroll-margin-top: 95px;
-    }
-
-    .tool-panel.active { display: block; }
-
-    .tool-panel-header {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 14px;
-      margin-bottom: 16px;
-    }
-
-    .tool-panel-header h3 { margin: 0; font-size: 1.35rem; }
-    .tool-panel-header p { margin: 4px 0 0; color: var(--muted); }
-
-    .close-panel {
-      width: 37px;
-      height: 37px;
-      flex: 0 0 auto;
-      color: var(--text);
-      background: rgba(255,255,255,.07);
-      border: 1px solid var(--line);
-      border-radius: 11px;
-    }
-
-    .tool-content { max-width: 700px; }
-
-    .tool-content input, .tool-content textarea, .tool-content select {
-      width: 100%;
-      padding: 11px 13px;
-      color: var(--text);
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 11px;
-      outline: none;
-    }
-
-    .tool-content textarea { min-height: 125px; resize: vertical; }
-    .tool-content select option { background: var(--panel); }
-
-    .field-row {
-      display: grid;
-      grid-template-columns: repeat(2,minmax(0,1fr));
-      gap: 12px;
-    }
-
-    .field-label {
-      display: block;
-      margin: 0 0 6px;
-      color: var(--muted);
-      font-size: .89rem;
-      font-weight: 700;
-    }
-
-    .tool-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 12px; }
-
-    .result-box {
-      min-height: 43px;
-      margin-top: 12px;
-      padding: 10px 12px;
-      color: var(--text);
-      background: rgba(0,0,0,.18);
-      border: 1px solid var(--line);
-      border-radius: 11px;
-      overflow-wrap: anywhere;
-    }
-
-    .color-preview {
-      min-height: 90px;
-      margin-top: 12px;
-      border: 1px solid var(--line);
-      border-radius: 13px;
-    }
-
-    .timer-display {
-      margin: 13px 0;
-      text-align: center;
-      font-size: clamp(2rem,8vw,3.6rem);
-      font-weight: 900;
-      letter-spacing: .04em;
-    }.timer-display {
-      margin: 13px 0;
-      text-align: center;
-      font-size: clamp(2rem,8vw,3.6rem);
-      font-weight: 900;
-      letter-spacing: .04em;
-    }
-
-    .about-card {
-      padding: 23px;
-      background: rgba(255,255,255,.045);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-    }
-
-    .about-card h3 { margin-top: 0; }
-    .about-card p { color: var(--muted); line-height: 1.75; }
-
-    .faq details {
-      padding: 15px 17px;
-      background: rgba(255,255,255,.045);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-    }
-
-    .faq details + details { margin-top: 9px; }
-    .faq summary { cursor: pointer; font-weight: 800; }
-    .faq details p { margin-bottom: 0; color: var(--muted); line-height: 1.65; }
-
-    footer {
-      margin-top: 35px;
-      padding: 27px 0 35px;
-      color: var(--muted);
-      border-top: 1px solid var(--line);
-      text-align: center;
-      font-size: .9rem;
-    }
-
-    footer a { color: var(--cyan); }
-
-    .toast {
-      position: fixed;
-      right: 18px;
-      bottom: 18px;
-      z-index: 20;
-      max-width: min(360px,calc(100vw - 36px));
-      padding: 12px 15px;
-      color: var(--text);
-      background: #252746;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      box-shadow: var(--shadow);
-      opacity: 0;
-      transform: translateY(10px);
-      pointer-events: none;
-      transition: .2s;
-    }
-
-    .toast.show { opacity: 1; transform: translateY(0); }
-
-    @media (max-width: 850px) {
-      .hero-grid { grid-template-columns: 1fr; }
-      .hero-art { min-height: 220px; }
-      .tool-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
-      .nav-links { gap: 12px; }
-    }
-
-    @media (max-width: 560px) {
-      .nav-links a:not(.button) { display: none; }
-      .hero { padding-top: 40px; }
-      .hero-art { min-height: 190px; }
-      .tool-grid { grid-template-columns: 1fr; }
-      .section-heading { align-items: stretch; flex-direction: column; }
-      .search-wrap { width: 100%; }
-      .field-row { grid-template-columns: 1fr; }
-      .tool-panel { padding: 16px; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        scroll-behavior: auto !important;
-        animation-duration: .01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: .01ms !important;
-      }
-    }
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --success: #22c55e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    body { background-color: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
+    header { background: linear-gradient(180deg, #0f172a 0%, #0b1120 100%); border-bottom: 1px solid var(--border); padding: 16px 24px; }
+    .header-top { max-width: 1320px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 12px; color: var(--text); cursor: pointer; }
+    .brand-title { font-size: 1.45rem; font-weight: 800; letter-spacing: -0.5px; }
+    .brand-title span { color: var(--accent); }
+    .seo-banner { max-width: 1320px; margin: 12px auto 0; background: rgba(30, 41, 59, 0.55); border: 1px solid rgba(56, 189, 248, 0.25); border-radius: 12px; padding: 12px 16px; font-size: 0.92rem; color: #cbd5e1; line-height: 1.55; }
+    .layout { max-width: 1320px; width: 100%; margin: 20px auto; padding: 0 20px; display: grid; grid-template-columns: 300px 1fr; gap: 24px; flex: 1; }
+    @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
+    .sidebar { display: flex; flex-direction: column; gap: 12px; }
+    .menu-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+    .menu-btn { width: 100%; background: transparent; border: none; color: var(--text); padding: 15px 18px; font-size: 1rem; font-weight: 700; display: flex; align-items: center; justify-content: space-between; cursor: pointer; transition: background 0.2s; }
+    .menu-btn:hover, .menu-btn.active { background: var(--surface-2); color: var(--accent); }
+    .menu-btn-left { display: flex; align-items: center; gap: 10px; }
+    .arrow { transition: transform 0.25s ease; font-size: 0.85rem; }
+    .arrow.closed { transform: rotate(-90deg); }
+    .tools-dropdown { max-height: 520px; overflow-y: auto; border-top: 1px solid var(--border); padding: 8px; display: flex; flex-direction: column; gap: 4px; }
+    .tools-dropdown.hidden { display: none; }
+    .tool-item-btn { width: 100%; text-align: left; background: transparent; border: none; color: #cbd5e1; padding: 10px 12px; border-radius: 8px; font-size: 0.9rem; cursor: pointer; display: flex; align-items: center; gap: 8px; }
+    .tool-item-btn:hover { background: rgba(56, 189, 248, 0.12); color: var(--text); }
+    .tool-item-btn.active { background: var(--accent); color: #0f172a; font-weight: 700; }
+    .main-panel { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 20px; }
+    .view-section { display: none; flex-direction: column; gap: 18px; height: 100%; }
+    .view-section.active { display: flex; }
+    .panel-header h1 { font-size: 1.6rem; margin-bottom: 6px; color: var(--text); }
+    .panel-header p { color: var(--muted); font-size: 0.95rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    label { font-size: 0.88rem; color: #cbd5e1; font-weight: 600; }
+    input, select, textarea { background: var(--bg); border: 1px solid var(--border); color: var(--text); padding: 11px 14px; border-radius: 10px; font-size: 0.95rem; outline: none; }
+    input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+    .action-btn { background: var(--accent); color: #0f172a; border: none; padding: 12px 20px; border-radius: 10px; font-weight: 700; font-size: 0.95rem; cursor: pointer; margin-top: 8px; }
+    .action-btn:hover { background: #7dd3fc; }
+    .secondary-btn { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); padding: 10px 16px; border-radius: 10px; font-weight: 600; cursor: pointer; margin-top: 8px; }
+    .result-box { background: var(--bg); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 10px; padding: 16px; margin-top: 12px; line-height: 1.6; }
+    .tool-seo-desc { margin-top: auto; background: rgba(15, 23, 42, 0.8); border: 1px dashed var(--border); border-radius: 12px; padding: 16px; font-size: 0.9rem; color: #94a3b8; line-height: 1.6; }
+    .tool-seo-desc h3 { color: var(--accent); font-size: 1rem; margin-bottom: 6px; }
+    .chat-box { height: 360px; overflow-y: auto; background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+    .msg { max-width: 82%; padding: 11px 15px; border-radius: 12px; font-size: 0.94rem; line-height: 1.5; }
+    .msg.bot { background: var(--surface-2); color: var(--text); align-self: flex-start; border-bottom-left-radius: 2px; }
+    .msg.user { background: var(--accent); color: #0f172a; font-weight: 600; align-self: flex-end; border-bottom-right-radius: 2px; }
+    .chat-input-row { display: flex; gap: 10px; }
+    .chat-input-row input { flex: 1; }
+    .reflex-pad { height: 200px; border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 1.3rem; font-weight: 800; cursor: pointer; user-select: none; text-align: center; padding: 20px; background: var(--surface-2); border: 2px solid var(--border); }
+    footer { text-align: center; padding: 18px; color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--border); margin-top: 24px; }
   </style>
 </head>
 <body>
-  <header class="site-header">
-    <nav class="nav container" aria-label="Ana menü">
-      <a class="brand" href="#ana-sayfa"><span class="brand-mark">✦</span> Kolay Araçlar</a>
-      <div class="nav-links">
-        <a href="#araclar">Araçlar</a>
-        <a href="#hakkinda">Hakkında</a>
-        <a href="#sss">S.S.S.</a>
-        <a class="button button-small" href="#araclar">Araçları keşfet</a>
+
+  <header>
+    <div class="header-top">
+      <div class="brand" id="brand-home">
+        <svg width="40" height="40" viewBox="0 0 64 64" fill="none">
+          <rect width="64" height="64" rx="16" fill="#1e293b"/>
+          <circle cx="44" cy="20" r="10" stroke="#38bdf8" stroke-width="3.5" stroke-dasharray="4 2"/>
+          <path d="M18 14V50M18 32L36 14M25 25L40 50" stroke="#f8fafc" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div class="brand-title">Kolay<span>Araçlar</span></div>
       </div>
-    </nav>
+      <div style="font-size:0.88rem; color:var(--muted);">22 Ücretsiz Araç &amp; Vexi Asistan</div>
+    </div>
+    <div class="seo-banner">
+      <strong>Kolay Araçlar Online Platformu:</strong> Günlük yaşamda, okulda ve işte ihtiyaç duyduğunuz <strong>yaş hesaplama, güçlü şifre oluşturucu, VKİ (vücut kitle indeksi) hesaplama, refleks tepki testi, karar çarkı, Pomodoro odak sayacı, KDV hesaplama, kelime sayacı, QR kod üretici</strong> ve toplam 22 farklı pratik aracı hiçbir program indirmeden tamamen ücretsiz ve reklamsız kullanabilirsiniz.
+    </div>
   </header>
 
-  <main>
-    <section class="hero container" id="ana-sayfa">
-      <div class="hero-grid">
-        <div>
-          <span class="eyebrow">✦ Günlük işlerin için küçük yardımcılar</span>
-          <h1>İşlerini <span class="gradient-text">kolaylaştır.</span></h1>
-          <p class="hero-copy">Hesaplamalardan metin düzenlemeye kadar pratik araçlar tek yerde. Seç, kullan, işine devam et!</p>
-          <div class="hero-actions">
-            <a class="button" href="#araclar">Araçları keşfet <span aria-hidden="true">→</span></a>
-            <a class="button button-secondary" href="#hakkinda">Nasıl çalışır?</a>
-          </div>
-          <div class="stats">
-            <span class="stat"><strong>Ücretsiz</strong> kullan</span>
-            <span class="stat"><strong>Hızlı</strong> sonuç al</span>
-            <span class="stat"><strong>Kolay</strong> arayüz</span>
-          </div>
-        </div>
-        <div class="hero-art" aria-label="Parlayan yıldız illüstrasyonu">
-          <div class="orbit"></div>
-          <span class="spark one">✦</span>
-          <span class="spark two">✧</span>
-          <span class="hero-emoji" aria-hidden="true">✨</span>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="menu-card">
+        <button type="button" class="menu-btn active" id="btn-menu-tools">
+          <span class="menu-btn-left">🛠️ Araçlar (22)</span>
+          <span class="arrow" id="tools-arrow">▼</span>
+        </button>
+        <div class="tools-dropdown" id="tools-dropdown">
+          <button type="button" class="tool-item-btn active" data-tool="age">🎂 Yaş ve Burç Hesaplama</button>
+          <button type="button" class="tool-item-btn" data-tool="pass">🔐 Güçlü Şifre Oluşturucu</button>
+          <button type="button" class="tool-item-btn" data-tool="bmi">⚖️ VKİ (İdeal Kilo) Hesaplama</button>
+          <button type="button" class="tool-item-btn" data-tool="word">📝 Kelime &amp; Karakter Sayacı</button>
+          <button type="button" class="tool-item-btn" data-tool="kdv">💰 KDV &amp; İndirim Hesaplama</button>
+          <button type="button" class="tool-item-btn" data-tool="qr">📱 QR Kod Oluşturucu</button>
+          <button type="button" class="tool-item-btn" data-tool="reflex">⚡ Refleks (Tepki Süresi) Testi</button>
+          <button type="button" class="tool-item-btn" data-tool="cps">🖱️ CPS (Tıklama Hızı) Testi</button>
+          <button type="button" class="tool-item-btn" data-tool="wheel">🎡 Karar Çarkı &amp; Kura Çekici</button>
+          <button type="button" class="tool-item-btn" data-tool="pomodoro">🍅 Pomodoro Odaklanma Sayacı</button>
+          <button type="button" class="tool-item-btn" data-tool="color">🎨 Renk Seçici (HEX / RGB)</button>
+          <button type="button" class="tool-item-btn" data-tool="unit">📏 Birim Dönüştürücü</button>
+          <button type="button" class="tool-item-btn" data-tool="stopwatch">⏱️ Kronometre &amp; Tur Kaydedici</button>
+          <button type="button" class="tool-item-btn" data-tool="split">🧾 Hesap &amp; Bahşiş Bölüştürücü</button>
+          <button type="button" class="tool-item-btn" data-tool="morse">📡 Mors Alfabesi Çevirici</button>
+          <button type="button" class="tool-item-btn" data-tool="cipher">🕵️ Gizli Mesaj Şifreleyici</button>
+          <button type="button" class="tool-item-btn" data-tool="dice">🎲 Zar At &amp; Yazı Tura</button>
+          <button type="button" class="tool-item-btn" data-tool="water">💧 Günlük Su İhtiyacı</button>
+          <button type="button" class="tool-item-btn" data-tool="sleep">😴 Uyku Saati Planlayıcı</button>
+          <button type="button" class="tool-item-btn" data-tool="percent">📊 Yüzde ve Oran Hesaplayıcı</button>
+          <button type="button" class="tool-item-btn" data-tool="rng">🔢 Rastgele Sayı Üretici</button>
+          <button type="button" class="tool-item-btn" data-tool="dpi">🖥️ Ekran PPI Çözünürlük Ölçer</button>
         </div>
       </div>
-    </section>
 
-    <section class="section container" id="araclar">
-      <div class="section-heading">
-        <div>
-          <span class="eyebrow">ARAÇ KUTUSU</span>
-          <h2>Ne yapmak istersin?</h2>
-          <p>Bir araç seç veya arama kutusunu kullan.</p>
-        </div>
-        <label class="search-wrap">
-          <span class="sr-only">Araç ara</span>
-          <input id="toolSearch" type="search" placeholder="Araç ara..." autocomplete="off">
-        </label>
+      <div class="menu-card">
+        <button type="button" class="menu-btn" id="btn-menu-ai">
+          <span class="menu-btn-left">🤖 Yapay Zeka ile Konuşun</span>
+          <span>→</span>
+        </button>
       </div>
 
-      <div class="category-pills" aria-label="Araç kategorileri">
-        <button class="pill active" type="button" data-category="all">Tümü</button>
-        <button class="pill" type="button" data-category="metin">Metin</button>
-        <button class="pill" type="button" data-category="hesaplama">Hesaplama</button>
-        <button class="pill" type="button" data-category="üretkenlik">Üretkenlik</button>
+      <div class="menu-card">
+        <button type="button" class="menu-btn" id="btn-menu-about">
+          <span class="menu-btn-left">ℹ️ Hakkında</span>
+          <span>→</span>
+        </button>
       </div>
+    </aside>
 
-      <div class="tool-grid" id="toolGrid">
-        <article class="tool-card" data-category="metin" data-search="kelime sayacı karakter metin">
-          <div class="tool-card-top"><span class="tool-icon">📝</span><h3>Kelime Sayacı</h3></div>
-          <p>Metnindeki kelime ve karakter sayısını anında gör.</p>
-          <a class="tool-open" href="#kelime-araci" data-open="kelime-araci">Aracı aç →</a>
-        </article>
+    <main class="main-panel">
 
-        <article class="tool-card" data-category="hesaplama" data-search="yüzde hesaplayıcı indirim oran">
-          <div class="tool-card-top"><span class="tool-icon">％</span><h3>Yüzde Hesaplayıcı</h3></div>
-          <p>Bir sayının yüzdesini veya iki sayı arasındaki oranı hesapla.</p>
-          <a class="tool-open" href="#yuzde-araci" data-open="yuzde-araci">Aracı aç →</a>
-        </article>
-
-        <article class="tool-card" data-category="üretkenlik" data-search="şifre parola üret oluştur güvenli">
-          <div class="tool-card-top"><span class="tool-icon">🔐</span><h3>Şifre Üretici</h3></div>
-          <p>Tercih ettiğin uzunlukta rastgele bir şifre oluştur.</p>
-          <a class="tool-open" href="#sifre-araci" data-open="sifre-araci">Aracı aç →</a>
-        </article>
-
-        <article class="tool-card" data-category="hesaplama" data-search="bahşiş hesapla kişi böl">
-          <div class="tool-card-top"><span class="tool-icon">🧾</span><h3>Bahşiş Hesaplayıcı</h3></div>
-          <p>Bahşiş miktarını ve kişi başı ödemeyi kolayca bul.</p>
-          <a class="tool-open" href="#bahsis-araci" data-open="bahsis-araci">Aracı aç →</a>
-        </article>
-
-        <article class="tool-card" data-category="üretkenlik" data-search="kronometre zaman süre">
-          <div class="tool-card-top"><span class="tool-icon">⏱️</span><h3>Kronometre</h3></div>
-          <p>Süre tut, başlat ve istediğinde sıfırla.</p>
-          <a class="tool-open" href="#kronometre-araci" data-open="kronometre-araci">Aracı aç →</a>
-        </article>
-
-        <article class="tool-card" data-category="üretkenlik" data-search="renk kodu renk seçici hex">
-          <div class="tool-card-top"><span class="tool-icon">🎨</span><h3>Renk Seçici</h3></div>
-          <p>Bir renk seç ve HEX kodunu kopyala.</p>
-          <a class="tool-open" href="#renk-araci" data-open="renk-araci">Aracı aç →</a>
-        </article>
-      </div>
-      <p class="no-results" id="noResults">Bu aramayla eşleşen araç bulunamadı.</p>
-
-      <section class="tool-panel" id="kelime-araci" aria-labelledby="kelime-baslik">
-        <div class="tool-panel-header">
-          <div><h3 id="kelime-baslik">📝 Kelime Sayacı</h3><p>Metnini yaz; sayılar otomatik güncellensin.</p></div>
-          <button class="close-panel" type="button" aria-label="Aracı kapat">✕</button>
-        </div>
-        <div class="tool-content">
-          <label class="field-label" for="wordText">Metnin</label>
-          <textarea id="wordText" placeholder="Metnini buraya yaz veya yapıştır..."></textarea>
-          <div class="result-box" id="wordResult">0 kelime · 0 karakter · 0 karakter (boşluksuz)</div>
-        </div>
+      <section class="view-section active" id="tool-age">
+        <div class="panel-header"><h1>🎂 Yaş ve Burç Hesaplama</h1><p>Doğum tarihinize göre tam yaşınızı, bir sonraki doğum gününüze kalan süreyi ve burcunuzu öğrenin.</p></div>
+        <div class="grid-2"><div class="form-group"><label>Doğum Tarihiniz</label><input type="date" id="age-date" /></div></div>
+        <div><button type="button" class="action-btn" id="btn-calc-age">Yaşımı Hesapla</button></div>
+        <div id="age-res"></div>
+        <div class="tool-seo-desc"><h3>Detaylı Yaş Hesaplama ve Burç Bulma Aracı</h3><p>Online yaş hesaplama aracı ile doğum tarihinizi gün, ay ve yıl cinsinden girerek bugün itibarıyla kaç yaşında olduğunuzu, toplam kaç gün yaşadığınızı ve astrolojik burcunuzu saniyeler içinde hesaplayabilirsiniz.</p></div>
       </section>
 
-      <section class="tool-panel" id="yuzde-araci" aria-labelledby="yuzde-baslik">
-        <div class="tool-panel-header">
-          <div><h3 id="yuzde-baslik">％ Yüzde Hesaplayıcı</h3><p>Bir sayının belirli yüzdesini hesapla.</p></div>
-          <button class="close-panel" type="button" aria-label="Aracı kapat">✕</button>
+      <section class="view-section" id="tool-pass">
+        <div class="panel-header"><h1>🔐 Güçlü Şifre Oluşturucu</h1><p>Kırılması imkansız, güvenli ve rastgele şifreler oluşturun.</p></div>
+        <div class="grid-2">
+          <div class="form-group"><label>Şifre Uzunluğu: <span id="pass-len-val">16</span> Karakter</label><input type="range" id="pass-len" min="8" max="36" value="16" /></div>
+          <div class="form-group"><label>Karakter Seçenekleri</label><select id="pass-type"><option value="all">Harf + Rakam + Sembol (En Güçlü)</option><option value="alnum">Sadece Harf + Rakam</option><option value="pin">Sadece Rakam (PIN Kodu)</option></select></div>
         </div>
-        <div class="tool-content">
-          <div class="field-row">
-            <label><span class="field-label">Yüzde (%)</span><input id="percentRate" type="number" placeholder="Örnek: 20"></label>
-            <label><span class="field-label">Sayı</span><input id="percentNumber" type="number" placeholder="Örnek: 250"></label>
-          </div>
-          <div class="tool-actions"><button class="button" id="percentButton" type="button">Hesapla</button></div>
-          <div class="result-box" id="percentResult" aria-live="polite">Sonuç burada görünecek.</div>
-        </div>
+        <div><button type="button" class="action-btn" id="btn-gen-pass">Yeni Şifre Üret</button></div>
+        <div id="pass-res"></div>
+        <div class="tool-seo-desc"><h3>Güvenli ve Rastgele Şifre Oluşturucu Nedir?</h3><p>Kişisel hesaplarınızı siber saldırılara karşı korumak için büyük harf, küçük harf, rakam ve özel sembollerden oluşan yüksek güvenlikli şifreler üretin. Şifre oluşturucu aracımız tamamen tarayıcınızda çalışır.</p></div>
       </section>
 
-      <section class="tool-panel" id="sifre-araci" aria-labelledby="sifre-baslik">
-        <div class="tool-panel-header">
-          <div><h3 id="sifre-baslik">🔐 Şifre Üretici</h3><p>Şifre uzunluğunu seçip yeni bir şifre üret.</p></div>
-          <button class="close-panel" type="button" aria-label="Aracı kapat">✕</button>
+      <section class="view-section" id="tool-bmi">
+        <div class="panel-header"><h1>⚖️ VKİ (İdeal Kilo) Hesaplama</h1><p>Boy ve kilonuza göre Vücut Kitle İndeksinizi ve ideal kilo aralığınızı hesaplayın.</p></div>
+        <div class="grid-2">
+          <div class="form-group"><label>Boyunuz (cm)</label><input type="number" id="bmi-h" placeholder="Örn: 175" /></div>
+          <div class="form-group"><label>Kilonuz (kg)</label><input type="number" id="bmi-w" placeholder="Örn: 70" /></div>
         </div>
-        <div class="tool-content">
-          <label><span class="field-label">Uzunluk: <span id="lengthValue">16</span></span><input id="passwordLength" type="range" min="8" max="40" value="16"></label>
-          <div class="tool-actions"><button class="button" id="passwordButton" type="button">Şifre üret</button><button class="button button-secondary" id="copyPassword" type="button">Kopyala</button></div>
-          <div class="result-box" id="passwordResult" aria-live="polite">Yeni şifren burada görünecek.</div>
-        </div>
+        <div><button type="button" class="action-btn" id="btn-calc-bmi">VKİ Hesapla</button></div>
+        <div id="bmi-res"></div>
+        <div class="tool-seo-desc"><h3>Vücut Kitle İndeksi (VKİ) ve İdeal Kilo Hesaplama</h3><p>Vücut Kitle İndeksi (BMI) hesaplama aracı, boy uzunluğunuz ve vücut ağırlığınız arasındaki oranı analiz ederek ideal kilo aralığınızı gösterir.</p></div>
       </section>
 
-      <section class="tool-panel" id="bahsis-araci" aria-labelledby="bahsis-baslik">
-        <div class="tool-panel-header">
-          <div><h3 id="bahsis-baslik">🧾 Bahşiş Hesaplayıcı</h3><p>Toplam hesabı ve kişi başı tutarı hesapla.</p></div>
-          <button class="close-panel" type="button" aria-label="Aracı kapat">✕</button>
-        </div>
-        <div class="tool-content">
-          <div class="field-row">
-            <label><span class="field-label">Hesap tutarı (₺)</span><input id="billAmount" type="number" min="0" step="0.01" placeholder="Örnek: 500"></label>
-            <label><span class="field-label">Bahşiş oranı (%)</span><input id="tipRate" type="number" min="0" step="1" value="10"></label>
-          </div>
-          <label><span class="field-label">Kişi sayısı</span><input id="peopleCount" type="number" min="1" step="1" value="1"></label>
-          <div class="tool-actions"><button class="button" id="tipButton" type="button">Hesapla</button></div>
-          <div class="result-box" id="tipResult" aria-live="polite">Sonuç burada görünecek.</div>
-        </div>
+      <section class="view-section" id="tool-word">
+        <div class="panel-header"><h1>📝 Kelime &amp; Karakter Sayacı</h1><p>Metninizdeki kelime, harf sayısını ve tahmini okuma süresini anında ölçün.</p></div>
+        <div class="form-group"><label>Metninizi Buraya Yazın</label><textarea id="word-input" rows="5" placeholder="Metni buraya girin..."></textarea></div>
+        <div class="result-box" id="word-res">Kelime: 0 | Karakter: 0 | Boşluksuz: 0 | Okuma Süresi: 0 sn</div>
+        <div class="tool-seo-desc"><h3>Online Kelime, Harf ve Karakter Sayacı Aracı</h3><p>Makale, ödev, sosyal medya gönderisi veya SEO metni yazarken kaç kelime ve kaç karakter kullandığınızı anlık olarak takip edin.</p></div>
       </section>
 
-      <section class="tool-panel" id="kronometre-araci" aria-labelledby="kronometre-baslik">
-        <div class="tool-panel-header">
-          <div><h3 id="kronometre-baslik">⏱️ Kronometre</h3><p>Süreni takip et.</p></div>
-          <button class="close-panel" type="button" aria-label="Aracı kapat">✕</button>
+      <section class="view-section" id="tool-kdv">
+        <div class="panel-header"><h1>💰 KDV &amp; İndirim Hesaplama</h1><p>KDV dahil/hariç tutarları ve mağaza indirim oranlarını tek tıkla hesaplayın.</p></div>
+        <div class="grid-2">
+          <div class="form-group"><label>Tutar (₺)</label><input type="number" id="kdv-amount" placeholder="Örn: 1000" /></div>
+          <div class="form-group"><label>Oran (%)</label><input type="number" id="kdv-rate" value="20" /></div>
+          <div class="form-group"><label>İşlem Türü</label><select id="kdv-mode"><option value="add">KDV Ekle (Hariçten Dahile)</option><option value="remove">KDV Çıkar (Dahilden Harice)</option><option value="discount">İndirim Uygula (% Düş)</option></select></div>
         </div>
-        <div class="tool-content">
-          <div class="timer-display" id="t<!-- Önceki parçada <div class="tool-grid" id="toolGrid"> satırından sonra gelen eksik bölümü bununla tamamla. -->
-        <article class="tool-card" data-category="metin" data-search="kelime sayacı karakter metin">
-          <div class="tool-card-top"><span class="tool-icon">🔤</span><h3>Kelime Sayacı</h3></div>
-          <p>Metnindeki kelime ve karakter sayısını anında öğren.</p>
-          <a class="tool-open" href="#kelime-araci" data-open="kelime-araci">Aracı aç →</a>
-        </article>
-
-        <article class="tool-card" data-category="metin" data-search="büyük küçük harf dönüştürücü">
-          <div class="tool-card-top"><span class="tool-icon">🔠</span><h3>Harf Dönüştürücü</h3></div>
-          <p>Metnini büyük harfe veya küçük harfe dönüştür.</p>
-          <a class="tool-open" href="#harf-araci" data-open="harf-araci">Aracı aç →</a>
-        </article>
-
-        <article class="tool-card" data-category="hesaplama" data-search="yüzde hesaplayıcı indirim">
-          <div class="tool-card-top"><span class="tool-icon">％</span><h3>Yüzde Hesaplayıcı</h3></div>
-          <p>Bir sayının yüzdesini kolayca hesapla.</p>
-          <a class="tool-open" href="#yuzde-araci" data-open="yuzde-araci">Aracı aç →</a>
-        </article>
-
-        <article class="tool-card" data-category="hesaplama" data-search="bahşiş hesaplayıcı hesap paylaş">
-          <div class="tool-card-top"><span class="tool-icon">🧾</span><h3>Hesap Paylaştırıcı</h3></div>
-          <p>Hesabı kişi sayısına böl, kişi başı tutarı bul.</p>
-          <a class="tool-open" href="#hesap-araci" data-open="hesap-araci">Aracı aç →</a>
-        </article>
-
-        <article class="tool-card" data-category="üretkenlik" data-search="şifre parola oluşturucu güvenli">
-          <div class="tool-card-top"><span class="tool-icon">🔐</span><h3>Şifre Üretici</h3></div>
-          <p>Tercihlerine göre rastgele bir şifre oluştur.</p>
-          <a class="tool-open" href="#sifre-araci" data-open="sifre-araci">Aracı aç →</a>
-        </article>
-
-        <article class="tool-card" data-category="üretkenlik" data-search="kronometre süre zaman">
-          <div class="tool-card-top"><span class="tool-icon">⏱️</span><h3>Kronometre</h3></div>
-          <p>Süre tut; başlat ve istediğinde sıfırla.</p>
-          <a class="tool-open" href="#kronometre-araci" data-open="kronometre-araci">Aracı aç →</a>
-        </article>
-
-        <article class="tool-card" data-category="üretkenlik" data-search="renk seçici hex kod">
-          <div class="tool-card-top"><span class="tool-icon">🎨</span><h3>Renk Seçici</h3></div>
-          <p>Bir renk seç ve HEX kodunu kopyala.</p>
-          <a class="tool-open" href="#renk-araci" data-open="renk-araci">Aracı aç →</a>
-        </article>
-      </div>
-      <div class="no-results" id="noResults">Aramana uygun araç bulunamadı.</div>
-
-      <section class="tool-panel" id="kelime-araci" aria-labelledby="kelime-baslik">
-        <div class="tool-panel-header">
-          <div><h3 id="kelime-baslik">🔤 Kelime Sayacı</h3><p>Metnini yaz veya yapıştır; sayılar anında güncellensin.</p></div>
-          <button class="close-panel" type="button" aria-label="Aracı kapat">✕</button>
-        </div>
-        <div class="tool-content">
-          <label><span class="field-label">Metnin</span><textarea id="wordText" placeholder="Metnini buraya yaz..."></textarea></label>
-          <div class="result-box" id="wordResult" aria-live="polite">0 kelime · 0 karakter</div>
-        </div>
+        <div><button type="button" class="action-btn" id="btn-calc-kdv">Hesapla</button></div>
+        <div id="kdv-res"></div>
+        <div class="tool-seo-desc"><h3>Hızlı KDV Dahil - Hariç ve Yüzde İndirim Hesaplama</h3><p>KDV oranlarına göre faturanızdaki vergi tutarını veya mağaza indirimlerindeki net fiyatı anında görebilirsiniz.</p></div>
       </section>
 
-      <section class="tool-panel" id="harf-araci" aria-labelledby="harf-baslik">
-        <div class="tool-panel-header">
-          <div><h3 id="harf-baslik">🔠 Harf Dönüştürücü</h3><p>Metnini büyük veya küçük harfe çevir.</p></div>
-          <button class="close-panel" type="button" aria-label="Aracı kapat">✕</button>
-        </div>
-        <div class="tool-content">
-          <label><span class="field-label">Metnin</span><textarea id="caseInput" placeholder="Dönüştürülecek metni yaz..."></textarea></label>
-          <div class="tool-actions">
-            <button class="button" id="toUpper" type="button">BÜYÜK HARF</button>
-            <button class="button button-secondary" id="toLower" type="button">küçük harf</button>
-            <button class="button button-secondary" id="copyCase" type="button">Kopyala</button>
-          </div>
-          <div class="result-box" id="caseResult" aria-live="polite">Dönüştürülen metin burada görünür.</div>
-        </div>
+      <section class="view-section" id="tool-qr">
+        <div class="panel-header"><h1>📱 QR Kod Oluşturucu</h1><p>Web sitesi linki veya herhangi bir metin için anında QR kod üretin.</p></div>
+        <div class="form-group"><label>QR Koda Dönüştürülecek Metin veya Link</label><input type="text" id="qr-text" placeholder="https://kolayaraclar.vercel.app" /></div>
+        <div><button type="button" class="action-btn" id="btn-gen-qr">QR Kod Oluştur</button></div>
+        <div id="qr-res"></div>
+        <div class="tool-seo-desc"><h3>Ücretsiz ve Sınırsız Online QR Kod Oluşturucu</h3><p>Herhangi bir internet bağlantısını veya kısa notu saniyeler içinde taranabilir karekoda (QR Code) dönüştürün.</p></div>
       </section>
 
-      <section class="tool-panel" id="yuzde-araci" aria-labelledby="yuzde-baslik">
-        <div class="tool-panel-header">
-          <div><h3 id="yuzde-baslik">％ Yüzde Hesaplayıcı</h3><p>Bir sayının belirli bir yüzdesini hesapla.</p></div>
-          <button class="close-panel" type="button" aria-label="Aracı kapat">✕</button>
-        </div>
-        <div class="tool-content">
-          <div class="field-row">
-            <label><span class="field-label">Sayı</span><input id="percentBase" type="number" placeholder="Ör. 250"></label>
-            <label><span class="field-label">Yüzde (%)</span><input id="percentRate" type="number" placeholder="Ör. 15"></label>
-          </div>
-          <div class="tool-actions"><button class="button" id="calculatePercent" type="button">Hesapla</button></div>
-          <div class="result-box" id="percentResult" aria-live="polite">Sonuç burada görünür.</div>
-        </div>
+      <section class="view-section" id="tool-reflex">
+        <div class="panel-header"><h1>⚡ Refleks (Tepki Süresi) Testi</h1><p>Ekran yeşile döndüğü an tıklayın ve milisaniye cinsinden refleks hızınızı ölçün!</p></div>
+        <div class="reflex-pad" id="reflex-box">Başlamak için buraya tıklayın!<span style="font-size:0.9rem;font-weight:400;color:#94a3b8;margin-top:6px;">Ekran YEŞİL olduğunda olabildiğince hızlı tıklayın.</span></div>
+        <div class="tool-seo-desc"><h3>Online Refleks ve Tepki Süresi Testi (Milisaniye Ölçer)</h3><p>Kırmızı ekran yeşile döndüğü anda tıklayarak milisaniye (ms) cinsinden reaksiyon hızınızı test edin ve arkadaşlarınızla yarışın.</p></div>
       </section>
 
-      <section class="tool-panel" id="hesap-araci" aria-labelledby="hesap-baslik">
-        <div class="tool-panel-header">
-          <div><h3 id="hesap-baslik">🧾 Hesap Paylaştırıcı</h3><p>Toplam hesabı kişi sayısına böl.</p></div>
-          <button class="close-panel" type="button" aria-label="Aracı kapat">✕</button>
-        </div>
-        <div class="tool-content">
-          <div class="field-row">
-            <label><span class="field-label">Toplam tutar</span><input id="billTotal" type="number" min="0" step="0.01" placeholder="Ör. 1200"></label>
-            <label><span class="field-label">Kişi sayısı</span><input id="billPeople" type="number" min="1" step="1" placeholder="Ör. 4"></label>
-          </div>
-          <div class="tool-actions"><button class="button" id="calculateBill" type="button">Kişi başını hesapla</button></div>
-          <div class="result-box" id="billResult" aria-live="polite">Sonuç burada görünür.</div>
-        </div>
+      <section class="view-section" id="tool-cps">
+        <div class="panel-header"><h1>🖱️ CPS (Tıklama Hızı) Testi</h1><p>5 saniye içinde saniyede kaç kez tıklayabildiğinizi test edin.</p></div>
+        <div class="reflex-pad" id="cps-box">CPS Testini Başlatmak İçin Tıkla (5 Saniye)</div>
+        <div class="tool-seo-desc"><h3>CPS Testi - Saniyede Tıklama Hızı Ölçme Oyunu</h3><p>5 saniyelik süre içinde farenize veya telefon ekranınıza saniyede ortalama kaç kez tıkladığınızı ölçün.</p></div>
       </section>
 
-      <section class="tool-panel" id="sifre-araci" aria-labelledby="sifre-baslik">
-        <div class="tool-panel-header">
-          <div><h3 id="sifre-baslik">🔐 Şifre Üretici</h3><p>Şifreyi cihazında oluştur; tahmin edilmesi zor bir şifre seç.</p></div>
-          <button class="close-panel" type="button" aria-label="Aracı kapat">✕</button>
-        </div>
-        <div class="tool-content">
-          <label><span class="field-label">Şifre uzunluğu</span><input id="passwordLength" type="number" min="8" max="64" value="16"></label>
-          <div class="tool-actions">
-            <button class="button" id="generatePassword" type="button">Şifre oluştur</button>
-            <button class="button button-secondary" id="copyPassword" type="button">Kopyala</button>
-          </div>
-          <div class="result-box" id="passwordResult" aria-live="polite">Oluşturduğun şifre burada görünür.</div>
-        </div>
+      <section class="view-section" id="tool-wheel">
+        <div class="panel-header"><h1>🎡 Karar Çarkı &amp; Kura Çekici</h1><p>Kararsız kaldığınızda seçenekleri yazın, çark sizin yerinize rastgele seçsin!</p></div>
+        <div class="form-group"><label>Seçenekleri Her Satıra Bir Tane Yazın</label><textarea id="wheel-items" rows="5">Pizza
+Burger
+Tavuk Döner
+Makarna
+Ev Yemeği</textarea></div>
+        <div><button type="button" class="action-btn" id="btn-spin-wheel">🎲 Çarkı Çevir / Seç</button></div>
+        <div id="wheel-res"></div>
+        <div class="tool-seo-desc"><h3>Online Karar Çarkı ve İsim Kura Çekme Aracı</h3><p>Seçenekleri alt alta yazın, rastgele karar çarkı adil bir şekilde sizin yerinize seçim yapsın.</p></div>
       </section>
 
-      <section class="tool-panel" id="kronometre-araci" aria-labelledby="kronometre-baslik">
-        <div class="tool-panel-header">
-          <div><h3 id="kronometre-baslik">⏱️ Kronometre</h3><p>Süreyi başlatabilir veya sıfırlayabilirsin.</p></div>
-          <button class="close-panel" type="button" aria-label="Aracı kapat">✕</button>
-        </div>
-        <div class="tool-content">
-          <div class="timer-display" id="timerDisplay" aria-live="off">00:00.0</div>
-          <div class="tool-actions" style="justify-content:center">
-            <button class="button" id="timerStart" type="button">Başlat</button>
-            <button class="button button-secondary" id="timerReset" type="button">Sıfırla</button>
+      <section class="view-section" id="tool-pomodoro">
+        <div class="panel-header"><h1>🍅 Pomodoro Odaklanma Sayacı</h1><p>25 dakika ders/iş odaklanması ve 5 dakika mola tekniği ile verimliliğinizi artırın.</p></div>
+        <div style="text-align:center; padding:20px; background:var(--bg); border-radius:12px; border:1px solid var(--border);">
+          <div id="pomo-mode" style="color:var(--accent); font-weight:700; margin-bottom:6px;">ODAKLANMA MODU</div>
+          <div id="pomo-display" style="font-size:3.2rem; font-weight:800; letter-spacing:2px;">25:00</div>
+          <div style="margin-top:16px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+            <button type="button" class="action-btn" id="btn-pomo-start">Başlat</button>
+            <button type="button" class="secondary-btn" id="btn-pomo-pause">Duraklat</button>
+            <button type="button" class="secondary-btn" id="btn-pomo-25">25 Dk Odak</button>
+            <button type="button" class="secondary-btn" id="btn-pomo-5">5 Dk Mola</button>
           </div>
         </div>
+        <div class="tool-seo-desc"><h3>Online Pomodoro Zamanlayıcı ve Ders Çalışma Sayacı</h3><p>Pomodoro tekniği, 25 dakikalık kesintisiz odaklanma ve ardından gelen 5 dakikalık kısa molalarla zihinsel yorgunluğu önler.</p></div>
       </section>
 
-      <section class="tool-panel" id="renk-araci" aria-labelledby="renk-baslik">
-        <div class="tool-panel-header">
-          <div><h3 id="renk-baslik">🎨 Renk Seçici</h3><p>Rengini seç, HEX kodunu kopyala.</p></div>
-          <button class="close-panel" type="button" aria-label="Aracı kapat">✕</button>
+      <section class="view-section" id="tool-color">
+        <div class="panel-header"><h1>🎨 Renk Seçici (HEX / RGB)</h1><p>Tasarım projeleriniz için renklerin HEX ve RGB kodlarını anında öğrenin.</p></div>
+        <div class="grid-2">
+          <div class="form-group"><label>Renk Seçin</label><input type="color" id="color-picker" value="#38bdf8" style="height:55px; width:100%; cursor:pointer;" /></div>
+          <div class="result-box" id="color-res">HEX: <strong>#38BDF8</strong><br>RGB: <strong>rgb(56, 189, 248)</strong></div>
         </div>
-        <div class="tool-content">
-          <label><span class="field-label">Renk seç</span><input id="colorPicker" type="color" value="#a796ff"></label>
-          <div class="color-preview" id="colorPreview" aria-label="Seçili rengin önizlemesi"></div>
-          <div class="tool-actions"><button class="button button-secondary" id="copyColor" type="button">HEX kodunu kopyala</button></div>
-          <div class="result-box" id="colorCode">#A796FF</div>
-        </div>
+        <div class="tool-seo-desc"><h3>Online Renk Kodu Bulucu (HEX ve RGB Dönüştürücü)</h3><p>Renk paletinden dilediğiniz tonu seçin; HEX ve RGB renk kodlarını anında öğrenin.</p></div>
       </section>
-    </section>
 
-    <section class="section container" id="hakkinda">
-      <div class="section-heading">
-        <div><span class="eyebrow">KOLAY ARAÇLAR HAKKINDA</span><h2>Az tıkla, işini hallet.</h2></div>
-      </div>
-      <div class="about-card">
-        <h3>Pratik araçlar, tek bir yerde</h3>
-        <p>Kolay Araçlar; günlük küçük hesaplamaları ve işleri hızlıca yapabilmen için hazırlanmış basit bir araç kutusudur. Kullanmak istediğin aracı seç, bilgileri gir ve sonucu hemen gör. Araçlar tarayıcında çalışır; bu sayfa bir çevrim içi yapay zekâ hizmeti sunmaz.</p>
-      </div>
-    </section>
+      <section class="view-section" id="tool-unit">
+        <div class="panel-header"><h1>📏 Birim Dönüştürücü</h1><p>Uzunluk, ağırlık ve sıcaklık birimlerini saniyeler içinde çevirin.</p></div>
+        <div class="grid-2">
+          <div class="form-group"><label>Değer</label><input type="number" id="unit-val" value="10" /></div>
+          <div class="form-group"><label>Dönüşüm Türü</label><select id="unit-type"><option value="km_mi">Kilometre → Mil</option><option value="mi_km">Mil → Kilometre</option><option value="kg_lb">Kilogram → Pound (lb)</option><option value="lb_kg">Pound (lb) → Kilogram</option><option value="c_f">Santigrat (°C) → Fahrenhayt (°F)</option><option value="f_c">Fahrenhayt (°F) → Santigrat (°C)</option></select></div>
+        </div>
+        <div class="result-box" id="unit-res">10 Kilometre = 6.21 Mil</div>
+        <div class="tool-seo-desc"><h3>Online Uzunluk, Ağırlık ve Sıcaklık Birim Dönüştürücü</h3><p>Kilometre, mil, kilogram, pound, santigrat ve fahrenhayt ölçü birimlerini birbirine hatasız dönüştürün.</p></div>
+      </section>
 
-    <section class="section container faq" id="sss">
-      <div class="section-heading">
-        <div><span class="eyebrow">MERAK EDİLENLER</span><h2>Sıkça sorulan sorular</h2></div>
-      </div>
-      <details><summary>Araçları kullanmak ücretsiz mi?</summary><p>Evet. Bu sayfadaki araçları ücretsiz kullanabilirsin.</p></details>
-      <details><summary>Girdiğim bilgiler bir yere gönderiliyor mu?</summary><p>Bu araçların işlemleri sayfanın içinde, tarayıcında yapılır. Şifre üretici rastgele şifreyi de tarayıcında oluşturur.</p></details>
-      <details><summary>Telefonumda da kullanabilir miyim?</summary><p>Evet. Sayfa telefon, tablet ve bilgisayar ekranlarına uyum sağlayacak şekilde tasarlanmıştır.</p></details>
-    </section>
-  </main>
+      <section class="view-section" id="tool-stopwatch">
+        <div class="panel-header"><h1>⏱️ Kronometre &amp; Tur Kaydedici</h1><p>Spor, yarış veya hız testleri için milisaniye hassasiyetinde kronometre.</p></div>
+        <div style="text-align:center; padding:18px; background:var(--bg); border-radius:12px; border:1px solid var(--border);">
+          <div id="sw-display" style="font-size:2.8rem; font-weight:800;">00:00.0</div>
+          <div style="margin-top:14px; display:flex; gap:10px; justify-content:center;">
+            <button type="button" class="action-btn" id="btn-sw-start">Başlat / Durdur</button>
+            <button type="button" class="secondary-btn" id="btn-sw-lap">Tur Kaydet</button>
+            <button type="button" class="secondary-btn" id="btn-sw-reset">Sıfırla</button>
+          </div>
+          <div id="sw-laps" style="margin-top:12px; color:var(--muted); font-size:0.9rem;"></div>
+        </div>
+        <div class="tool-seo-desc"><h3>Online Kronometre ve Tur Süresi Kaydedici</h3><p>Antrenmanlarınızda veya deneme sınavlarında süre tutmak için başla, durdur ve tur kaydet özelliklerine sahip online kronometre.</p></div>
+      </section>
+
+      <section class="view-section" id="tool-split">
+        <div class="panel-header"><h1>🧾 Hesap &amp; Bahşiş Bölüştürücü</h1><p>Arkadaşlarınızla yediğiniz yemekte kişi başı düşen tutarı ve bahşişi adilce bölün.</p></div>
+        <div class="grid-2">
+          <div class="form-group"><label>Toplam Hesap (₺)</label><input type="number" id="sp-total" placeholder="850" /></div>
+          <div class="form-group"><label>Kişi Sayısı</label><input type="number" id="sp-people" value="4" min="1" /></div>
+          <div class="form-group"><label>Bahşiş Oranı (%)</label><input type="number" id="sp-tip" value="10" min="0" /></div>
+        </div>
+        <div><button type="button" class="action-btn" id="btn-calc-split">Kişi Başı Tutarı Bul</button></div>
+        <div id="sp-res"></div>
+        <div class="tool-seo-desc"><h3>Restoran Hesap ve Bahşiş Bölüştürme Hesaplayıcı</h3><p>Toplam adisyon tutarını, bahşiş yüzdesini ve kişi sayısını girerek herkesin ödeyeceği net miktarı saniyeler içinde hesaplayın.</p></div>
+      </section>
+
+      <section class="view-section" id="tool-morse">
+        <div class="panel-header"><h1>📡 Mors Alfabesi Çevirici</h1><p>Yazdığınız mesajları nokta ve çizgilerden oluşan Mors koduna dönüştürün.</p></div>
+        <div class="form-group"><label>Mors Koduna Çevrilecek Metin</label><input type="text" id="morse-in" placeholder="Merhaba Kolay Araclar" /></div>
+        <div class="result-box" id="morse-res">.... . -.-- / -.- --- .-.. .- -.--</div>
+        <div class="tool-seo-desc"><h3>Türkçe ve İngilizce Mors Alfabesi Çevirici</h3><p>Mors alfabesi ile metinlerinizi nokta (.) ve çizgi (-) sinyallerine çevirerek eğlenceli gizli mesajlar hazırlayın.</p></div>
+      </section>
+
+      <section class="view-section" id="tool-cipher">
+        <div class="panel-header"><h1>🕵️ Gizli Mesaj Şifreleyici</h1><p>Metinlerinizi Base64 şifreleme ile gizli koda dönüştürün ve çözün.</p></div>
+        <div class="form-group"><label>Metin veya Şifreli Kod</label><textarea id="cip-in" rows="3" placeholder="Gizli mesajınızı yazın..."></textarea></div>
+        <div style="display:flex; gap:10px;"><button type="button" class="action-btn" id="btn-cip-enc">Şifrele</button><button type="button" class="secondary-btn" id="btn-cip-dec">Şifreyi Çöz</button></div>
+        <div id="cip-res"></div>
+        <div class="tool-seo-desc"><h3>Online Metin Şifreleyici ve Şifre Çözücü (Base64)</h3><p>Arkadaşlarınıza şifreli notlar göndermek için metinlerinizi kodlayın ve tekrar orijinal haline geri döndürün.</p></div>
+      </section>
+
+      <section class="view-section" id="tool-dice">
+        <div class="panel-header"><h1>🎲 Zar At &amp; Yazı Tura Simülatörü</h1><p>Kutu oyunları için çift zar atın veya hızlıca yazı tura çekin.</p></div>
+        <div style="display:flex; gap:12px; flex-wrap:wrap;"><button type="button" class="action-btn" id="btn-dice-1">🎲 Tek Zar At</button><button type="button" class="action-btn" id="btn-dice-2">🎲🎲 Çift Zar At</button><button type="button" class="secondary-btn" id="btn-coin">🪙 Yazı Tura At</button></div>
+        <div id="dice-res"></div>
+        <div class="tool-seo-desc"><h3>Online Çift Zar Atma ve Yazı Tura Simülatörü</h3><p>Yanınızda zar veya bozuk para olmadığında oyunlarınızın yarım kalmaması için rastgele sayı algoritmasıyla çalışan online zar ve yazı tura aracı.</p></div>
+      </section>
+
+      <section class="view-section" id="tool-water">
+        <div class="panel-header"><h1>💧 Günlük Su İhtiyacı Hesaplayıcı</h1><p>Kilonuza ve günlük hareket seviyenize göre içmeniz gereken ideal su miktarını öğrenin.</p></div>
+        <div class="grid-2">
+          <div class="form-group"><label>Kilonuz (kg)</label><input type="number" id="wat-kg" placeholder="70" /></div>
+          <div class="form-group"><label>Günlük Hareket / Spor</label><select id="wat-act"><option value="0">Az Hareketli (Masa Başı)</option><option value="0.4">Orta (Günde 30-45 dk yürüyüş)</option><option value="0.8">Yüksek (Yoğun spor / sıcak hava)</option></select></div>
+        </div>
+        <div><button type="button" class="action-btn" id="btn-calc-water">Su İhtiyacımı Hesapla</button></div>
+        <div id="wat-res"></div>
+        <div class="tool-seo-desc"><h3>Kilo Başına Günlük Su İhtiyacı Hesaplama Aracı</h3><p>Vücut ağırlığınıza ve günlük egzersiz sürenize göre günde kaç litre ve kaç bardak su tüketmeniz gerektiğini hesaplayın.</p></div>
+      </section>
+
+      <section class="view-section" id="tool-sleep">
+        <div class="panel-header"><h1>😴 Uyku Saati Planlayıcı</h1><p>90 dakikalık uyku döngülerine göre sabah dinç uyanacağınız en ideal uyuma saatini bulun.</p></div>
+        <div class="form-group"><label>Sabah Saat Kaçta Uyanmak İstiyorsunuz?</label><input type="time" id="sleep-wake" value="07:30" /></div>
+        <div><button type="button" class="action-btn" id="btn-calc-sleep">İdeal Yatma Saatlerini Göster</button></div>
+        <div id="sleep-res"></div>
+        <div class="tool-seo-desc"><h3>Biyolojik Uyku Döngüsü ve Uyku Saati Hesaplama</h3><p>Sabah alarm çaldığında yorgun uyanmamak için 90 dakikalık REM uyku döngülerinin tam bittiği saatlerde uyanmanızı sağlayan akıllı uyku saati hesaplayıcı.</p></div>
+      </section>
+
+      <section class="view-section" id="tool-percent">
+        <div class="panel-header"><h1>📊 Yüzde ve Oran Hesaplayıcı</h1><p>Bir sayının yüzdesini veya oranını saniyeler içinde kolayca bulun.</p></div>
+        <div class="grid-2">
+          <div class="form-group"><label>Ana Sayı</label><input type="number" id="pct-num" placeholder="250" /></div>
+          <div class="form-group"><label>Yüzde (%)</label><input type="number" id="pct-val" placeholder="18" /></div>
+        </div>
+        <div><button type="button" class="action-btn" id="btn-calc-pct">Yüzdeyi Hesapla</button></div>
+        <div id="pct-res"></div>
+        <div class="tool-seo-desc"><h3>Pratik Yüzde Hesaplama ve Oran Bulma Aracı</h3><p>Sınav netlerinden zam oranlarına kadar herhangi bir sayının yüzdesini kolayca hesaplayın.</p></div>
+      </section>
+
+      <section class="view-section" id="tool-rng">
+        <div class="panel-header"><h1>🔢 Rastgele Sayı Üretici</h1><p>Belirlediğiniz iki sayı arasında çekiliş veya oyunlar için rastgele sayı üretin.</p></div>
+        <div class="grid-2">
+          <div class="form-group"><label>En Küçük Sayı</label><input type="number" id="rng-min" value="1" /></div>
+          <div class="form-group"><label>En Büyük Sayı</label><input type="number" id="rng-max" value="100" /></div>
+        </div>
+        <div><button type="button" class="action-btn" id="btn-gen-rng">Rastgele Sayı Çek</button></div>
+        <div id="rng-res"></div>
+        <div class="tool-seo-desc"><h3>Online Rastgele Sayı Üretici (Çekiliş Sayı Seçici)</h3><p>Minimum ve maksimum sınırları belirleyerek tamamen tarafsız ve rastgele tam sayılar üretin.</p></div>
+      </section>
+
+      <section class="view-section" id="tool-dpi">
+        <div class="panel-header"><h1>🖥️ Ekran PPI &amp; Çözünürlük Ölçer</h1><p>Monitör veya telefonunuzun inç başına piksel yoğunluğunu (PPI) öğrenin.</p></div>
+        <div class="grid-2">
+          <div class="form-group"><label>Genişlik (px)</label><input type="number" id="dpi-w" value="1920" /></div>
+          <div class="form-group"><label>Yükseklik (px)</label><input type="number" id="dpi-h" value="1080" /></div>
+          <div class="form-group"><label>Ekran Boyutu (İnç)</label><input type="number" id="dpi-in" value="15.6" step="0.1" /></div>
+        </div>
+        <div><button type="button" class="action-btn" id="btn-calc-dpi">PPI Değerini Hesapla</button></div>
+        <div id="dpi-res"></div>
+        <div class="tool-seo-desc"><h3>Ekran PPI (Piksel Yoğunluğu) ve Çözünürlük Hesaplayıcı</h3><p>Telefon, tablet veya bilgisayar monitörünüzün piksel çözünürlüğü ile ekran boyutunu girerek PPI değerini hesaplayın.</p></div>
+      </section>
+
+      <section class="view-section" id="view-ai">
+        <div class="panel-header"><h1>🤖 Vexi — Kolay Araçlar Asistanı</h1><p>Sitedeki araçlar hakkında yardım alın, hızlı hesaplama yaptırın veya gündelik sorularınızı sorun.</p></div>
+        <div class="chat-box" id="chat-box">
+          <div class="msg bot">Selam! Ben <strong>Vexi</strong>. 🤖 Hangi aracın nerede olduğunu söyleyebilir, matematik işlemleri yapabilir veya gündelik sorularını yanıtlayabilirim. Ne sormak istersin?</div>
+        </div>
+        <div class="chat-input-row">
+          <input type="text" id="chat-input" placeholder="Örn: Refleks testi nerede? veya 145 * 18 kaç eder?" />
+          <button type="button" class="action-btn" style="margin-top:0;" id="btn-chat-send">Gönder</button>
+        </div>
+        <div class="tool-seo-desc"><h3>Vexi Asistan Hakkında</h3><p>Vexi, Kolay Araçlar kullanıcılarının aradıkları araca hızlıca ulaşmasını sağlayan ve gündelik soruları yanıtlayan özgün site asistanıdır.</p></div>
+      </section>
+
+      <section class="view-section" id="view-about">
+        <div class="panel-header"><h1>ℹ️ Kolay Araçlar Hakkında</h1><p>Herkes için hızlı, ücretsiz, güvenli ve reklamsız online araç platformu.</p></div>
+        <div class="result-box" style="border-left-color:var(--success);"><strong>Misyonumuz:</strong> İnternette basit bir yaş hesaplama, şifre oluşturma veya refleks testi yapmak için onlarca reklam dolu site arasında kaybolmanıza son vermek. Kolay Araçlar, günlük hayatta en çok ihtiyaç duyulan 22 farklı aracı tek çatı altında toplar.</div>
+        <div class="result-box"><strong>%100 Gizlilik Güvencesi:</strong> Sitemizdeki hiçbir araç girdiğiniz doğum tarihini, ürettiğiniz şifreleri veya metinleri dış sunuculara göndermez. Tüm işlemler doğrudan kendi cihazınızın tarayıcısında gerçekleşir.</div>
+        <div class="result-box"><strong>Platformda Yer Alan 22 Araç:</strong> Yaş ve Burç Hesaplama • Güçlü Şifre Oluşturucu • VKİ Hesaplama • Kelime Sayacı • KDV &amp; İndirim Hesaplama • QR Kod Oluşturucu • Refleks Testi • CPS Tıklama Testi • Karar Çarkı • Pomodoro Sayacı • Renk Seçici • Birim Dönüştürücü • Kronometre • Hesap Bölüştürücü • Mors Alfabesi • Gizli Mesaj Şifreleyici • Zar &amp; Yazı Tura • Günlük Su İhtiyacı • Uyku Saati Planlayıcı • Yüzde Hesaplayıcı • Rastgele Sayı Üretici • Ekran PPI Ölçer</div>
+      </section>
+
+    </main>
+  </div>
 
   <footer>
-    <div class="container">© <span id="currentYear"></span> Kolay Araçlar · Günlük işler için pratik yardımcılar</div>
+    © 2026 Kolay Araçlar (kolayaraclar.vercel.app) — Tüm araçlar tarayıcınızda çalışır, verileriniz sunuculara kaydedilmez.
   </footer>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
   <script>
-    const toast = document.getElementById("toast");
-    let toastTimeout;
-
-    function showToast(message) {
-      toast.textContent = message;
-      toast.classList.add("show");
-      clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => toast.classList.remove("show"), 2200);
+    function openTool(id) {
+      document.querySelectorAll('.menu-btn').forEach(function(b) { b.classList.remove('active'); });
+      document.querySelectorAll('.tool-item-btn').forEach(function(b) { b.classList.remove('active'); });
+      document.querySelectorAll('.view-section').forEach(function(s) { s.classList.remove('active'); });
+      document.getElementById('btn-menu-tools').classList.add('active');
+      var navBtn = document.querySelector('.tool-item-btn[data-tool="' + id + '"]');
+      if (navBtn) navBtn.classList.add('active');
+      var target = document.getElementById('tool-' + id);
+      if (target) target.classList.add('active');
     }
 
-    async function copyText(text) {
-      try {
-        await navigator.clipboard.writeText(text);
-        showToast("Kopyalandı!");
-      } catch {
-        const field = document.createElement("textarea");
-        field.value = text;
-        field.style.position = "fixed";
-        field.style.opacity = "0";
-        document.body.appendChild(field);
-        field.select();
-        const copied = document.execCommand("copy");
-        field.remove();
-        showToast(copied ? "Kopyalandı!" : "Kopyalama başarısız oldu.");
-      }
+    function openPage(sectionId, btnId) {
+      document.querySelectorAll('.menu-btn').forEach(function(b) { b.classList.remove('active'); });
+      document.querySelectorAll('.tool-item-btn').forEach(function(b) { b.classList.remove('active'); });
+      document.querySelectorAll('.view-section').forEach(function(s) { s.classList.remove('active'); });
+      document.getElementById(btnId).classList.add('active');
+      document.getElementById(sectionId).classList.add('active');
     }
 
-    document.getElementById("currentYear").textContent = new Date().getFullYear();
+    document.getElementById('btn-menu-tools').addEventListener('click', function() {
+      document.getElementById('tools-dropdown').classList.toggle('hidden');
+      document.getElementById('tools-arrow').classList.toggle('closed');
+    });
 
-    const panels = [...document.querySelectorAll(".tool-panel")];
+    document.getElementById('brand-home').addEventListener('click', function() { openTool('age'); });
+    document.getElementById('btn-menu-ai').addEventListener('click', function() { openPage('view-ai', 'btn-menu-ai'); });
+    document.getElementById('btn-menu-about').addEventListener('click', function() { openPage('view-about', 'btn-menu-about'); });
 
-    function openPanel(id) {
-      panels.forEach(panel => panel.classList.toggle("active", panel.id === id));
-      const selected = document.getElementById(id);
-      if (selected) {
-        selected.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
-    }
-
-    document.querySelectorAll("[data-open]").forEach(link => {
-      link.addEventListener("click", event => {
-        event.preventDefault();
-        openPanel(link.dataset.open);
+    document.querySelectorAll('.tool-item-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        openTool(this.getAttribute('data-tool'));
       });
     });
 
-    document.querySelectorAll(".close-panel").forEach(button => {
-      button.addEventListener("click", () => {
-        button.closest(".tool-panel").classList.remove("active");
-      });
-    });
-
-    const searchInput = document.getElementById("toolSearch");
-    const cards = [...document.querySelectorAll(".tool-card")];
-    const noResults = document.getElementById("noResults");
-    let activeCategory = "all";
-
-    function filterCards() {
-      const query = searchInput.value.trim().toLocaleLowerCase("tr");
-      let visibleCount = 0;
-
-      cards.forEach(card => {
-        const matchesCategory = activeCategory === "all" || card.dataset.category === activeCategory;
-        const searchable = (card.dataset.search + " " + card.textContent).toLocaleLowerCase("tr");
-        const matchesSearch = !query || searchable.includes(query);
-        const visible = matchesCategory && matchesSearch;
-        card.hidden = !visible;
-        if (visible) visibleCount++;
-      });
-
-      noResults.style.display = visibleCount ? "none" : "block";
+    function escapeHtml(str) {
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
-    searchInput.addEventListener("input", filterCards);
+    function sendChat() {
+      var inp = document.getElementById('chat-input');
+      var text = inp.value.trim();
+      if (!text) return;
+      var box = document.getElementById('chat-box');
+      box.innerHTML += '<div class="msg user">' + escapeHtml(text) + '</div>';
+      inp.value = '';
+      var reply = generateVexiReply(text);
+      setTimeout(function() {
+        box.innerHTML += '<div class="msg bot">' + reply + '</div>';
+        box.scrollTop = box.scrollHeight;
+      }, 200);
+    }
 
-    document.querySelectorAll(".pill").forEach(button => {
-      button.addEventListener("click", () => {
-        document.querySelector(".pill.active")?.classList.remove("active");
-        button.classList.add("active");
-        activeCategory = button.dataset.category;
-        filterCards();
-      });
-    });
-
-    const wordText = document.getElementById("wordText");
-    wordText.addEventListener("input", () => {
-      const text = wordText.value.trim();
-      const words = text ? text.split(/\s+/u).length : 0;
-      document.getElementById("wordResult").textContent =
-        ${words} kelime · ${wordText.value.length} karakter;
-    });
-
-    const caseInput = document.getElementById("caseInput");
-    const caseResult = document.getElementById("caseResult");
-
-    document.getElementById("toUpper").addEventListener("click", () => {
-      caseResult.textContent = caseInput.value.toLocaleUpperCase("tr");
-    });
-
-    document.getElementById("toLower").addEventListener("click", () => {
-      caseResult.textContent = caseInput.value.toLocaleLowerCase("tr");
-    });
-
-    document.getElementById("copyCase").addEventListener("click", () => {
-      const text = caseResult.textContent;
-      if (text && text !== "Dönüştürülen metin burada görünür.") copyText(text);
-      else showToast("Önce bir metin dönüştür.");
-    });
-
-    document.getElementById("calculatePercent").addEventListener("click", () => {
-      const base = Number(document.getElementById("percentBase").value);
-      const rate = Number(document.getElementById("percentRate").value);
-      const result = document.getElementById("percentResult");
-
-      if (document.getElementById("percentBase").value === "" ||
-          document.getElementById("percentRate").value === "") {
-        result.textContent = "Lütfen iki alanı da doldur.";
-        return;
+    function generateVexiReply(raw) {
+      var q = raw.toLowerCase();
+      if (q.indexOf('merhaba') === 0 || q.indexOf('selam') === 0 || q.indexOf('hey') === 0 || q.indexOf('günaydın') === 0) {
+        return 'Selam! 👋 Ben <strong>Vexi</strong>. Bugün sana nasıl yardımcı olabilirim?';
       }
-
-      const value = base * rate / 100;
-      result.textContent = ${rate}% × ${base} = ${new Intl.NumberFormat("tr-TR", { maximumFractionDigits: 2 }).format(value)};
-    });
-
-    document.get<div class="field-row">
-          <label><span class="field-label">Sayı</span><input id="percentBase" type="number" placeholder="Ör. 250"></label>
-          <label><span class="field-label">Yüzde (%)</span><input id="percentRate" type="number" placeholder="Ör. 15"></label>
-        </div>
-        <div class="tool-actions"><button class="button" id="calculatePercent" type="button">Hesapla</button></div>
-        <div class="result-box" id="percentResult" aria-live="polite">Sonuç burada görünür.</div>
-      </div>
-    </section>
-
-    <section class="tool-panel" id="hesap-araci" aria-labelledby="hesap-baslik">
-      <div class="tool-panel-header">
-        <div><h3 id="hesap-baslik">🧾 Hesap Paylaştırıcı</h3><p>Toplam hesabı kişi sayısına böl.</p></div>
-        <button class="close-panel" type="button" aria-label="Aracı kapat">✕</button>
-      </div>
-      <div class="tool-content">
-        <div class="field-row">
-          <label><span class="field-label">Toplam tutar (₺)</span><input id="billTotal" type="number" min="0" step="0.01" placeholder="Ör. 850"></label>
-          <label><span class="field-label">Kişi sayısı</span><input id="billPeople" type="number" min="1" step="1" placeholder="Ör. 4"></label>
-        </div>
-        <div class="tool-actions"><button class="button" id="calculateBill" type="button">Hesapla</button></div>
-        <div class="result-box" id="billResult" aria-live="polite">Kişi başı tutar burada görünür.</div>
-      </div>
-    </section>
-
-    <section class="tool-panel" id="sifre-araci" aria-labelledby="sifre-baslik">
-      <div class="tool-panel-header">
-        <div><h3 id="sifre-baslik">🔐 Şifre Üretici</h3><p>Rastgele bir şifreyi cihazında oluştur.</p></div>
-        <button class="close-panel" type="button" aria-label="Aracı kapat">✕</button>
-      </div>
-      <div class="tool-content">
-        <label><span class="field-label">Uzunluk: <span id="lengthLabel">16</span></span><input id="passwordLength" type="range" min="8" max="40" value="16"></label>
-        <div class="field-row">
-          <label><span class="field-label">Harfler ve sayılar</span><select id="passwordMode"><option value="mixed">Büyük/küçük harf ve sayı</option><option value="all">Harf, sayı ve sembol</option></select></label>
-          <label style="display:flex;align-items:end;gap:9px;padding-bottom:11px"><input id="excludeSimilar" type="checkbox" checked style="width:auto"> Benzer karakterleri çıkar</label>
-        </div>
-        <div class="tool-actions">
-          <button class="button" id="generatePassword" type="button">Şifre oluştur</button>
-          <button class="button button-secondary" id="copyPassword" type="button">Kopyala</button>
-        </div>
-        <div class="result-box" id="passwordResult" aria-live="polite">Oluşturduğun şifre burada görünür.</div>
-      </div>
-    </section>
-
-    <section class="tool-panel" id="kronometre-araci" aria-labelledby="kronometre-baslik">
-      <div class="tool-panel-header">
-        <div><h3 id="kronometre-baslik">⏱️ Kronometre</h3><p>Süreyi başlat veya sıfırla.</p></div>
-        <button class="close-panel" type="button" aria-label="Aracı kapat">✕</button>
-      </div>
-      <div class="tool-content">
-        <div class="timer-display" id="timerDisplay" aria-live="off">00:00.0</div>
-        <div class="tool-actions" style="justify-content:center">
-          <button class="button" id="timerStart" type="button">Başlat</button>
-          <button class="button button-secondary" id="timerReset" type="button">Sıfırla</button>
-        </div>
-      </div>
-    </section>
-
-    <section class="tool-panel" id="renk-araci" aria-labelledby="renk-baslik">
-      <div class="tool-panel-header">
-        <div><h3 id="renk-baslik">🎨 Renk Seçici</h3><p>Rengini seç, HEX kodunu kopyala.</p></div>
-        <button class="close-panel" type="button" aria-label="Aracı kapat">✕</button>
-      </div>
-      <div class="tool-content">
-        <label><span class="field-label">Renk seç</span><input id="colorPicker" type="color" value="#a796ff"></label>
-        <div class="color-preview" id="colorPreview" aria-label="Seçili rengin önizlemesi"></div>
-        <div class="tool-actions"><button class="button button-secondary" id="copyColor" type="button">HEX kodunu kopyala</button></div>
-        <div class="result-box" id="colorCode">#A796FF</div>
-      </div>
-    </section>
-  </section>
-
-  <section class="section container" id="hakkinda">
-    <div class="section-heading">
-      <div><span class="eyebrow">KOLAY ARAÇLAR HAKKINDA</span><h2>Az tıkla, işini hallet.</h2></div>
-    </div>
-    <div class="about-card">
-      <h3>Pratik araçlar, tek bir yerde</h3>
-      <p>Kolay Araçlar; günlük küçük hesaplamaları ve işleri hızlıca yapabilmen için hazırlanmış basit bir araç kutusudur. Kullanmak istediğin aracı seç, bilgileri gir ve sonucu hemen gör. Araçlar tarayıcında çalışır; bu sayfa bir çevrim içi yapay zekâ hizmeti sunmaz.</p>
-    </div>
-  </section>
-
-  <section class="section container faq" id="sss">
-    <div class="section-heading">
-      <div><span class="eyebrow">MERAK EDİLENLER</span><h2>Sıkça sorulan sorular</h2></div>
-    </div>
-    <details><summary>Araçları kullanmak ücretsiz mi?</summary><p>Evet. Bu sayfadaki araçları ücretsiz kullanabilirsin.</p></details>
-    <details><summary>Girdiğim bilgiler bir yere gönderiliyor mu?</summary><p>Bu araçların işlemleri sayfanın içinde, tarayıcında yapılır. Şifre üretici rastgele şifreyi de tarayıcında oluşturur.</p></details>
-    <details><summary>Telefonumda da kullanabilir miyim?</summary><p>Evet. Sayfa telefon, tablet ve bilgisayar ekranlarına uyum sağlayacak şekilde tasarlanmıştır.</p></details>
-  </section>
-</main>
-
-<footer>
-  <div class="container">© <span id="year"></span> Kolay Araçlar · Küçük işler, kolay çözümler.</div>
-</footer>
-
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-<script>
-  const toast = document.getElementById("toast");
-  let toastTimeout;
-
-  function showToast(message) {
-    toast.textContent = message;
-    toast.classList.add("show");
-    clearTimeout(toastTimeout);
-    toastTimeout = setTimeout(() => toast.classList.remove("show"), 2300);
-  }
-
-  async function copyText(text) {
-    try {
-      await navigator.clipboard.writeText(text);
-      showToast("Panoya kopyalandı.");
-    } catch {
-      const temporary = document.createElement("textarea");
-      temporary.value = text;
-      temporary.style.position = "fixed";
-      temporary.style.opacity = "0";
-      document.body.appendChild(temporary);
-      temporary.select();
-      const copied = document.execCommand("copy");
-      temporary.remove();
-      showToast(copied ? "Panoya kopyalandı." : "Kopyalama başarısız oldu.");
-    }
-  }
-
-  document.getElementById("year").textContent = new Date().getFullYear();
-
-  const panels = [...document.querySelectorAll(".tool-panel")];
-
-  function openPanel(id) {
-    panels.forEach(panel => panel.classList.toggle("active", panel.id === id));
-    const panel = document.getElementById(id);
-    if (panel) {
-      panel.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  }
-
-  document.querySelectorAll("[data-open]").forEach(link => {
-    link.addEventListener("click", event => {
-      event.preventDefault();
-      openPanel(link.dataset.open);
-      history.replaceState(null, "", #${link.dataset.open});
-    });
-  });
-
-  document.querySelectorAll(".close-panel").forEach(button => {
-    button.addEventListener("click", () => {
-      button.closest(".tool-panel").classList.remove("active");
-      history.replaceState(null, "", "#araclar");
-    });
-  });
-
-  const searchInput = document.getElementById("toolSearch");
-  const cards = [...document.querySelectorAll(".tool-card")];
-  const noResults = document.getElementById("noResults");
-  let activeCategory = "all";
-
-  function filterCards() {
-    const query = searchInput.value.trim().toLocaleLowerCase("tr");
-    let visibleCount = 0;
-
-    cards.forEach(card => {
-      const matchesCategory = activeCategory === "all" || card.dataset.category === activeCategory;
-      const searchable = (card.dataset.search + " " + card.textContent).toLocaleLowerCase("tr");
-      const visible = matchesCategory && (!query || searchable.includes(query));
-      card.hidden = !visible;
-      if (visible) visibleCount++;
-    });
-
-    noResults.style.display = visibleCount ? "none" : "block";
-  }
-
-  searchInput.addEventListener("input", filterCards);
-
-  document.querySelectorAll(".pill").forEach(button => {
-    button.addEventListener("click", () => {
-      document.querySelector(".pill.active")?.classList.remove("active");
-      button.classList.add("active");
-      activeCategory = button.dataset.category;
-      filterCards();
-    });
-  });
-
-  const wordText = document.getElementById("wordText");
-  wordText.addEventListener("input", () => {
-    const text = wordText.value.trim();
-    const words = text ? text.split(/\s+/u).length : 0;
-    document.getElementById("wordResult").textContent =
-      ${words} kelime · ${wordText.value.length} karakter;
-  });
-
-  const caseInput = document.getElementById("caseInput");
-  const caseResult = document.getElementById("caseResult");
-
-  document.getElementById("toUpper").addEventListener("click", () => {
-    caseResult.textContent = caseInput.value.toLocaleUpperCase("tr");
-  });
-
-  document.getElementById("toLower").addEventListener("click", () => {
-    caseResult.textContent = caseInput.value.toLocaleLowerCase("tr");
-  });
-
-  document.getElementById("copyCase").addEventListener("click", () => {
-    const text = caseResult.textContent;
-    if (text && text !== "Dönüştürülen metin burada görünür.") copyText(text);
-    else showToast("Önce bir metin dönüştür.");
-  });
-
-  document.getElementById("calculatePercent").addEventListener("click", () => {
-    const baseInput = document.getElementById("percentBase");
-    const rateInput = document.getElementById("percentRate");
-    const result = document.getElementById("percentResult");
-
-    if (baseInput.value === "" || rateInput.value === "") {
-      result.textContent = "Lütfen iki alanı da doldur.";
-      return;
-    }
-
-    const base = Number(baseInput.value);
-    const rate = Number(rateInput.value);
-    const value = base * rate / 100;
-    result.textContent = ${rate}% × ${base} = ${new Intl.NumberFormat("tr-TR", { maximumFractionDigits: 2 }).format(value)};
-  });
-
-  document.getElementById("calculateBill").addEventListener("click", () => {
-    const totalInput = document.getElementById("billTotal");
-    const peopleInput = document.getElementById("billPeople");
-    const result = document.getElementById("billResult");
-    const total = Number(totalInput.value);
-    const people = Number(peopleInput.value);
-
-    if (totalInput.value === "" || peopleInput.value === "" || total < 0 || people < 1) {
-      result.textContent = "Geçerli bir toplam tutar ve en az 1 kişi gir.";
-      return;
-    }
-
-    const each = total / people;
-    result.textContent = Kişi başı: ${new Intl.NumberFormat("tr-TR", { style: "currency", currency: "TRY" }).format(each)};
-  });
-
-  const passwordLength = document.getElementById("passwordLength");
-  const lengthLabel = document.getElementById("lengthLabel");
-  const passwordResult = document.getElementById("passwordResult");
-
-  passwordLength.addEventListener("input", () => {
-    lengthLabel.textContent = passwordLength.value;
-  });
-
-  document.getElementById("generatePassword").addEventListener("click", () => {
-    const includeSymbols = document.getElementById("passwordMode").value === "all";
-    const excludeSimilar = document.getElementById("excludeSimilar").checked;
-    let chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789";
-
-    if (!excludeSimilar) chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
-    if (includeSymbols) chars += "!@#$%^&*()-_=+";
-
-    const length = Number(passwordLength.value);
-    const values = new Uint32Array(length);
-    crypto.getRandomValues(values);
-    let password = "";
-
-    for (const value of values) password += chars[value % chars.length];
-    passwordResult.textContent = password;
-  });
-
-  document.getElementById("copyPassword").addEventListener("click", () => {
-    const password = passwordResult.textContent;
-    if (password && password !== "Oluşturduğun şifre burada görünür.") copyText(password);
-    else showToast("Önce bir şifre oluştur.");
-  });
-
-  const timerDisplay = document.getElementById("timerDisplay");
-  const timerStart = document.getElementById("timerStart");
-  let timerStartedAt = 0;
-  let elapsedBeforeStart = 0;
-  let timerInterval = null;
-
-  function renderTimer() {
-    const elapsed = elapsedBeforeStart + (timerStartedAt ? performance.now() - timerStartedAt : 0);
-    const tenths = Math.floor(elapsed / 100);
-    const minutes = Math.floor(tenths / 600);
-    const seconds = Math.floor((tenths % 600) / 10);
-    const decimal = tenths % 10;
-    timerDisplay.textContent =
-      ${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}.${decimal};
-  }
-
-  timerStart.addEventListener("click", () => {
-    if (timerStartedAt) {
-      elapsedBeforeStart += performance.now() - timerStartedAt;
-      timerStartedAt = 0;
-      clearInterval(timerInterval);
-      timerInterval = null;
-      timerStart.textContent = "Başlat";
-      renderTimer();
-    } else {
-      timerStartedAt = performance.now();
-      timerInterval = setInterval(renderTimer, 100);
-      timerStart.textContent = "Duraklat";
-    }
-  });
-
-  document.getElementById("timerReset").addEventListener("click", () => {
-    clearInterval(timerInterval);
-    timerInterval = null;
-    timerStartedAt = 0;
-    elapsedBeforeStart = 0;
-    timerStart.textContent = "Başlat";
-    renderTimer();
-  });
-
-  const colorPicker = document.getElementById("colorPicker");
-  const colorPreview = document.getElementById("colorPreview");
-  const colorCode = document.getElementById("colorCode");
-
-  colorPicker.addEventListener("input", () => {
-    colorPreview.style.backgroundColor = colorPicker.value;
-    colorCode.textContent = colorPicker.value.toUpperCase();
-  });
-
-  colorPreview.style.backgroundColor = colorPicker.value;
-
-  document.getElementById("copyColor").addEventListener("click", () => {
-    copyText(colorPicker.value.toUpperCase());
-  });
-
-  const initialPanel = location.hash.slice(1);
-  if (panels.some(panel => panel.id === initialPanel)) openPanel(initialPanel);
-</script>
-</body>
-</html><details>
-      <summary>Bu araçları kullanmak ücretsiz mi?</summary>
-      <p>Evet. Sayfadaki araçları ücretsiz kullanabilirsin.</p>
-    </details>
-    <details>
-      <summary>Girdiğim bilgiler kaydediliyor mu?</summary>
-      <p>Araçlar bu sayfada tarayıcında çalışır. Hassas bilgileri çevrim içi sayfalara girmemeye dikkat et.</p>
-    </details>
-    <details>
-      <summary>Sayfa telefonda çalışır mı?</summary>
-      <p>Evet. Sayfa farklı ekran boyutlarına uyum sağlayacak şekilde tasarlanmıştır.</p>
-    </details>
-  </section>
-
-  <footer class="footer">
-    <div class="container footer-inner">
-      <a class="logo" href="#anasayfa"><span class="logo-icon">✦</span> Kolay Araçlar</a>
-      <p>© <span id="year"></span> Kolay Araçlar</p>
-      <a href="#anasayfa">Başa dön ↑</a>
-    </div>
-  </footer>
-
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-  <script>
-    const panels = [...document.querySelectorAll(".tool-panel")];
-    const toast = document.getElementById("toast");
-    let toastTimeout;
-
-    function showToast(message) {
-      toast.textContent = message;
-      toast.classList.add("show");
-      clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => toast.classList.remove("show"), 2200);
-    }
-
-    function openPanel(id) {
-      const panel = document.getElementById(id);
-      if (!panel) return;
-      panels.forEach(item => item.classList.remove("active"));
-      panel.classList.add("active");
-      panel.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-
-    document.querySelectorAll("[data-tool]").forEach(button => {
-      button.addEventListener("click", () => {
-        const id = button.dataset.tool;
-        openPanel(id);
-        history.replaceState(null, "", #${id});
-      });
-    });
-
-    document.querySelectorAll(".close-panel").forEach(button => {
-      button.addEventListener("click", () => {
-        button.closest(".tool-panel").classList.remove("active");
-        history.replaceState(null, "", location.pathname + location.search);
-      });
-    });
-
-    function getNumber(id) {
-      return Number(document.getElementById(id).value);
-    }
-
-    document.getElementById("calculatePercent").addEventListener("click", () => {
-      const base = getNumber("percentBase");
-      const rate = getNumber("percentRate");
-      const result = document.getElementById("percentResult");
-
-      if (!Number.isFinite(base) || !Number.isFinite(rate) ||
-          document.getElementById("percentBase").value === "" ||
-          document.getElementById("percentRate").value === "") {
-        result.textContent = "Lütfen iki alanı da doldur.";
-        return;
+      if (q.indexOf('adın') !== -1 || q.indexOf('kimsin') !== -1 || q.indexOf('sen nesin') !== -1) {
+        return 'Ben <strong>Vexi</strong>! Kolay Araçlar için özel yapılmış asistanım. Sitedeki 22 aracı kullanmana yardım eder ve gündelik sorularını yanıtlarım.';
       }
-
-      result.textContent = ${base} sayısının %${rate}’i: ${(base * rate / 100).toLocaleString("tr-TR")};
-    });
-
-    document.getElementById("calculateBill").addEventListener("click", () => {
-      const total = getNumber("billTotal");
-      const people = getNumber("billPeople");
-      const result = document.getElementById("billResult");
-
-      if (!Number.isFinite(total) || !Number.isInteger(people) ||
-          total < 0 || people < 1 ||
-          document.getElementById("billTotal").value === "" ||
-          document.getElementById("billPeople").value === "") {
-        result.textContent = "Geçerli bir toplam ve kişi sayısı gir.";
-        return;
+      var cleanMath = q.split(' ').join('');
+      if (cleanMath.length > 2 && /^[0-9+\-*/().]+$/.test(cleanMath)) {
+        try {
+          var val = Function('return (' + cleanMath + ')')();
+          if (isFinite(val)) return '🧮 Sonuç: <strong>' + val + '</strong>';
+        } catch (e) {}
       }
-
-      result.textContent = `Kişi başı: ${(total / people).toLocaleString("tr-TR", {
-        style: "currency",
-        currency: "TRY"
-      })}`;
-    });
-
-    const passwordLength = document.getElementById("passwordLength");
-    const lengthLabel = document.getElementById("lengthLabel");
-    const passwordResult = document.getElementById("passwordResult");
-
-    passwordLength.addEventListener("input", () => {
-      lengthLabel.textContent = passwordLength.value;
-    });
-
-    function randomIndex(max) {
-      const limit = Math.floor(0x100000000 / max) * max;
-      const value = new Uint32Array(1);
-      do {
-        crypto.getRandomValues(value);
-      } while (value[0] >= limit);
-      return value[0] % max;
+      var toolMap = [
+        {id:'age', keys:['yaş','burç']},
+        {id:'pass', keys:['şifre','parola']},
+        {id:'bmi', keys:['vki','kilo','boy']},
+        {id:'word', keys:['kelime','karakter']},
+        {id:'kdv', keys:['kdv','indirim']},
+        {id:'qr', keys:['qr','karekod']},
+        {id:'reflex', keys:['refleks','tepki']},
+        {id:'cps', keys:['cps','tıklama']},
+        {id:'wheel', keys:['çark','kura','karar']},
+        {id:'pomodoro', keys:['pomodoro','ders','odak']},
+        {id:'color', keys:['renk','hex','rgb']},
+        {id:'unit', keys:['birim','kilometre','mil']},
+        {id:'stopwatch', keys:['kronometre','süre']},
+        {id:'split', keys:['hesap','bahşiş']},
+        {id:'morse', keys:['mors']},
+        {id:'cipher', keys:['gizli','şifrele']},
+        {id:'dice', keys:['zar','yazı tura']},
+        {id:'water', keys:['su']},
+        {id:'sleep', keys:['uyku']},
+        {id:'percent', keys:['yüzde','oran']},
+        {id:'rng', keys:['rastgele','sayı']},
+        {id:'dpi', keys:['ppi','ekran','çözünürlük']}
+      ];
+      for (var i = 0; i < toolMap.length; i++) {
+        for (var j = 0; j < toolMap[i].keys.length; j++) {
+          if (q.indexOf(toolMap[i].keys[j]) !== -1) {
+            return 'Aradığın aracı açmak için tıkla: <button type="button" class="action-btn" style="padding:6px 12px;font-size:0.85rem;" onclick="openTool(\'' + toolMap[i].id + '\')">Aracı Aç →</button>';
+          }
+        }
+      }
+      if (q.indexOf('saat') !== -1 || q.indexOf('tarih') !== -1) {
+        var now = new Date();
+        return '🕒 Tarih ve saat: <strong>' + now.toLocaleDateString('tr-TR') + ' - ' + now.toLocaleTimeString('tr-TR', {hour:'2-digit', minute:'2-digit'}) + '</strong>';
+      }
+      if (q.indexOf('sıkıldım') !== -1 || q.indexOf('oyun') !== -1) {
+        return 'Canın sıkıldıysa <strong>⚡ Refleks Testi</strong> veya <strong>🖱️ CPS Testi</strong> ile rekor deneyebilirsin!';
+      }
+      return 'Bunu anladım! Sol menüdeki <strong>Araçlar (22)</strong> listesinden istediğin aracı açabilir veya aradığın aracın adını (örneğin: refleks, şifre, kdv, yaş) yazabilirsin.';
     }
 
-    document.getElementById("generatePassword").addEventListener("click", () => {
-      const excludeSimilar = document.getElementById("excludeSimilar").checked;
-      const includeSymbols = document.getElementById("passwordMode").value === "all";
-      let chars = excludeSimilar
-        ? "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789"
-        : "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+    document.getElementById('btn-chat-send').addEventListener('click', sendChat);
+    document.getElementById('chat-input').addEventListener('keydown', function(e) { if (e.key === 'Enter') sendChat(); });
 
-      if (includeSymbols) chars += "!@#$%^&*()-_=+";
-      let password = "";
-
-      for (let i = 0; i < Number(passwordLength.value); i++) {
-        password += chars[randomIndex(chars.length)];
-      }
-
-      passwordResult.textContent = password;
+    document.getElementById('btn-calc-age').addEventListener('click', function() {
+      var val = document.getElementById('age-date').value;
+      if (!val) { alert('Lütfen doğum tarihinizi seçin.'); return; }
+      var dob = new Date(val);
+      var now = new Date();
+      var years = now.getFullYear() - dob.getFullYear();
+      var months = now.getMonth() - dob.getMonth();
+      var days = now.getDate() - dob.getDate();
+      if (days < 0) { months--; days += 30; }
+      if (months < 0) { years--; months += 12; }
+      var totalDays = Math.floor((now - dob) / 86400000);
+      var nextBday = new Date(now.getFullYear(), dob.getMonth(), dob.getDate());
+      if (nextBday < now) nextBday.setFullYear(now.getFullYear() + 1);
+      var daysLeft = Math.ceil((nextBday - now) / 86400000);
+      var m = dob.getMonth() + 1, d = dob.getDate();
+      var zodiac = (m==1&&d>=20)||(m==2&&d<=18)?'Kova':(m==2||m==3&&d<=20)?'Balık':(m==3||m==4&&d<=19)?'Koç':(m==4||m==5&&d<=20)?'Boğa':(m==5||m==6&&d<=20)?'İkizler':(m==6||m==7&&d<=22)?'Yengeç':(m==7||m==8&&d<=22)?'Aslan':(m==8||m==9&&d<=22)?'Başak':(m==9||m==10&&d<=22)?'Terazi':(m==10||m==11&&d<=21)?'Akrep':(m==11||m==12&&d<=21)?'Yay':'Oğlak';
+      document.getElementById('age-res').innerHTML = '<div class="result-box"><strong>Tam Yaşınız:</strong> ' + years + ' Yıl, ' + months + ' Ay, ' + days + ' Gün<br><strong>Toplam Yaşanan Gün:</strong> ' + totalDays.toLocaleString('tr-TR') + ' gün<br><strong>Burcunuz:</strong> ' + zodiac + ' | <strong>Sonraki Doğum Gününe:</strong> ' + daysLeft + ' gün kaldı</div>';
     });
 
-    async function copyText(text) {
-      try {
-        await navigator.clipboard.writeText(text);
-        showToast("Panoya kopyalandı.");
-      } catch {
-        const field = document.createElement("textarea");
-        field.value = text;
-        field.style.position = "fixed";
-        field.style.opacity = "0";
-        document.body.appendChild(field);
-        field.select();
+    document.getElementById('pass-len').addEventListener('input', function() {
+      document.getElementById('pass-len-val').innerText = this.value;
+    });
+    document.getElementById('btn-gen-pass').addEventListener('click', function() {
+      var len = +document.getElementById('pass-len').value;
+      var type = document.getElementById('pass-type').value;
+      var sets = { all: 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%^&*_-+=', alnum: 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789', pin: '0123456789' };
+      var chars = sets[type];
+      var out = '';
+      for (var i = 0; i < len; i++) out += chars[Math.floor(Math.random() * chars.length)];
+      document.getElementById('pass-res').innerHTML = '<div class="result-box" style="font-family:monospace;font-size:1.15rem;word-break:break-all;">' + out + '</div>';
+    });
 
-        const copied = document.execCommand("copy");
-        field.remove();
-        showToast(copied ? "Panoya kopyalandı." : "Kopyalama başarısız oldu.");
-      }
-    }
+    document.getElementById('btn-calc-bmi').addEventListener('click', function() {
+      var h = +document.getElementById('bmi-h').value / 100;
+      var w = +document.getElementById('bmi-w').value;
+      if (!h || !w) return;
+      var bmi = (w / (h * h)).toFixed(1);
+      var status = bmi < 18.5 ? 'Zayıf' : bmi < 25 ? 'Normal (İdeal)' : bmi < 30 ? 'Fazla Kilolu' : 'Obezite';
+      var minW = (18.5 * h * h).toFixed(1), maxW = (24.9 * h * h).toFixed(1);
+      document.getElementById('bmi-res').innerHTML = '<div class="result-box"><strong>VKİ Değeriniz:</strong> ' + bmi + ' (' + status + ')<br><strong>Boyunuza Göre İdeal Kilo Aralığı:</strong> ' + minW + ' kg - ' + maxW + ' kg</div>';
+    });
 
-    document.getElementById("copyPassword").addEventListener("click", () => {
-      const password = passwordResult.textContent;
-      if (password && password !== "Oluşturduğun şifre burada görünür.") {
-        copyText(password);
+    document.getElementById('word-input').addEventListener('input', function() {
+      var txt = this.value;
+      var words = txt.trim() ? txt.trim().split(' ').filter(Boolean).length : 0;
+      var chars = txt.length;
+      var noSpace = txt.split(' ').join('').length;
+      var sec = Math.ceil(words * 0.35);
+      document.getElementById('word-res').innerText = 'Kelime: ' + words + ' | Karakter: ' + chars + ' | Boşluksuz: ' + noSpace + ' | Tahmini Okuma: ' + sec + ' sn';
+    });
+
+    document.getElementById('btn-calc-kdv').addEventListener('click', function() {
+      var amt = +document.getElementById('kdv-amount').value;
+      var rate = +document.getElementById('kdv-rate').value / 100;
+      var mode = document.getElementById('kdv-mode').value;
+      if (!amt) return;
+      var html = '';
+      if (mode === 'add') {
+        var kdv = amt * rate;
+        html = 'KDV Tutarı: <strong>' + kdv.toFixed(2) + ' ₺</strong> | KDV Dahil Toplam: <strong>' + (amt + kdv).toFixed(2) + ' ₺</strong>';
+      } else if (mode === 'remove') {
+        var base = amt / (1 + rate);
+        html = 'KDV Hariç Tutar: <strong>' + base.toFixed(2) + ' ₺</strong> | İçindeki KDV: <strong>' + (amt - base).toFixed(2) + ' ₺</strong>';
       } else {
-        showToast("Önce bir şifre oluştur.");
+        var disc = amt * rate;
+        html = 'İndirim Tutarı: <strong>-' + disc.toFixed(2) + ' ₺</strong> | Ödenecek Net Fiyat: <strong>' + (amt - disc).toFixed(2) + ' ₺</strong>';
+      }
+      document.getElementById('kdv-res').innerHTML = '<div class="result-box">' + html + '</div>';
+    });
+
+    document.getElementById('btn-gen-qr').addEventListener('click', function() {
+      var txt = encodeURIComponent(document.getElementById('qr-text').value.trim() || 'https://kolayaraclar.vercel.app');
+      document.getElementById('qr-res').innerHTML = '<div class="result-box" style="text-align:center;"><img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=' + txt + '" alt="QR Kod" style="border-radius:10px;background:#fff;padding:8px;"/><div style="margin-top:8px;font-size:0.85rem;color:var(--muted);">Görsele sağ tıklayıp kaydedebilirsiniz.</div></div>';
+    });
+
+    var reflexState = 'idle', reflexStart = 0, reflexTimer = null;
+    document.getElementById('reflex-box').addEventListener('click', function() {
+      var box = this;
+      if (reflexState === 'idle' || reflexState === 'done') {
+        reflexState = 'waiting';
+        box.style.background = '#7f1d1d';
+        box.style.borderColor = '#ef4444';
+        box.innerText = 'YEŞİL OLMASINI BEKLE...';
+        reflexTimer = setTimeout(function() {
+          reflexState = 'ready';
+          reflexStart = performance.now();
+          box.style.background = '#14532d';
+          box.style.borderColor = '#22c55e';
+          box.innerText = 'ŞİMDİ TIKLA!';
+        }, 1200 + Math.random() * 2800);
+      } else if (reflexState === 'waiting') {
+        clearTimeout(reflexTimer);
+        reflexState = 'done';
+        box.style.background = 'var(--surface-2)';
+        box.innerText = 'Çok erken tıkladın! Tekrar denemek için dokun.';
+      } else if (reflexState === 'ready') {
+        var diff = Math.round(performance.now() - reflexStart);
+        reflexState = 'done';
+        box.style.background = 'var(--surface-2)';
+        box.style.borderColor = 'var(--accent)';
+        box.innerHTML = '⚡ Tepki Süren: <span style="color:var(--accent);">' + diff + ' ms</span><span style="font-size:0.9rem;font-weight:400;margin-top:6px;">Tekrar denemek için tıkla</span>';
       }
     });
 
-    const timerDisplay = document.getElementById("timerDisplay");
-    const timerStart = document.getElementById("timerStart");
-    let timerStartedAt = 0;
-    let elapsedBeforeStart = 0;
-    let timerInterval = null;
-
-    function renderTimer() {
-      const elapsed = elapsedBeforeStart +
-        (timerStartedAt ? performance.now() - timerStartedAt : 0);
-      const tenths = Math.floor(elapsed / 100);
-      const minutes = Math.floor(tenths / 600);
-      const seconds = Math.floor((tenths % 600) / 10);
-      const decimal = tenths % 10;
-
-      timerDisplay.textContent =
-        ${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}.${decimal};
-    }
-
-    timerStart.addEventListener("click", () => {
-      if (timerStartedAt) {
-        elapsedBeforeStart += performance.now() - timerStartedAt;
-        timerStartedAt = 0;
-        clearInterval(timerInterval);
-        timerInterval = null;
-        timerStart.textContent = "Başlat";
-        renderTimer();
+    var cpsClicks = 0, cpsActive = false, cpsEnded = false;
+    document.getElementById('cps-box').addEventListener('click', function() {
+      if (cpsEnded) { cpsEnded = false; cpsClicks = 0; }
+      var box = this;
+      if (!cpsActive) {
+        cpsActive = true;
+        cpsClicks = 1;
+        box.style.borderColor = 'var(--accent)';
+        box.innerText = 'HIZLI TIKLA! Tıklama: 1';
+        setTimeout(function() {
+          cpsActive = false;
+          cpsEnded = true;
+          var cps = (cpsClicks / 5).toFixed(2);
+          box.innerHTML = '🏆 Süre Doldu! Toplam: ' + cpsClicks + ' Tıklama<span style="color:var(--accent);margin-top:6px;">Hızın: ' + cps + ' CPS (Tekrar için tıkla)</span>';
+        }, 5000);
       } else {
-        timerStartedAt = performance.now();
-        timerInterval = setInterval(renderTimer, 100);
-        timerStart.textContent = "Duraklat";
+        cpsClicks++;
+        box.innerText = 'HIZLI TIKLA! Tıklama: ' + cpsClicks;
       }
     });
 
-    document.getElementById("timerReset").addEventListener("click", () => {
-      clearInterval(timerInterval);
-      timerInterval = null;
-      timerStartedAt = 0;
-      elapsedBeforeStart = 0;
-      timerStart.textContent = "Başlat";
-      renderTimer();
+    document.getElementById('btn-spin-wheel').addEventListener('click', function() {
+      var lines = document.getElementById('wheel-items').value.split('\n').map(function(s) { return s.trim(); }).filter(Boolean);
+      if (!lines.length) return;
+      var pick = lines[Math.floor(Math.random() * lines.length)];
+      document.getElementById('wheel-res').innerHTML = '<div class="result-box" style="font-size:1.2rem;">🎉 Çarkın Seçimi: <strong style="color:var(--accent);">' + escapeHtml(pick) + '</strong></div>';
     });
 
-    const colorPicker = document.getElementById("colorPicker");
-    const colorPreview = document.getElementById("colorPreview");
-    const colorCode = document.getElementById("colorCode");
-
-    colorPicker.addEventListener("input", () => {
-      colorPreview.style.backgroundColor = colorPicker.value;
-      colorCode.textContent = colorPicker.value.toUpperCase();
-    });
-
-    colorPreview.style.backgroundColor = colorPicker.value;
-
-    document.getElementById("copyColor").addEventListener("click", () => {
-      copyText(colorPicker.value.toUpperCase());
-    });
-
-    document.getElementById("year").textContent = new Date().getFullYear();
-
-    const initialPanel = location.hash.slice(1);
-    if (panels.some(panel => panel.id === initialPanel)) {
-      openPanel(initialPanel);
+    var pomoSec = 25 * 60, pomoInt = null;
+    function renderPomo() {
+      var m = String(Math.floor(pomoSec / 60)).padStart(2, '0');
+      var s = String(pomoSec % 60).padStart(2, '0');
+      document.getElementById('pomo-display').innerText = m + ':' + s;
     }
+    document.getElementById('btn-pomo-start').addEventListener('click', function() {
+      if (pomoInt) return;
+      pomoInt = setInterval(function() {
+        if (pomoSec > 0) { pomoSec--; renderPomo(); }
+        else { clearInterval(pomoInt); pomoInt = null; alert('Pomodoro süresi tamamlandı!'); }
+      }, 1000);
+    });
+    document.getElementById('btn-pomo-pause').addEventListener('click', function() { clearInterval(pomoInt); pomoInt = null; });
+    document.getElementById('btn-pomo-25').addEventListener('click', function() { clearInterval(pomoInt); pomoInt = null; pomoSec = 1500; document.getElementById('pomo-mode').innerText = 'ODAKLANMA MODU'; renderPomo(); });
+    document.getElementById('btn-pomo-5').addEventListener('click', function() { clearInterval(pomoInt); pomoInt = null; pomoSec = 300; document.getElementById('pomo-mode').innerText = 'KISA MOLA'; renderPomo(); });
+
+    document.getElementById('color-picker').addEventListener('input', function() {
+      var hex = this.value;
+      var r = parseInt(hex.slice(1,3),16), g = parseInt(hex.slice(3,5),16), b = parseInt(hex.slice(5,7),16);
+      document.getElementById('color-res').innerHTML = 'HEX: <strong>' + hex.toUpperCase() + '</strong><br>RGB: <strong>rgb(' + r + ', ' + g + ', ' + b + ')</strong>';
+    });
+
+    function convertUnit() {
+      var v = +document.getElementById('unit-val').value;
+      var t = document.getElementById('unit-type').value;
+      var map = {
+        km_mi: v + ' Kilometre = ' + (v * 0.621371).toFixed(2) + ' Mil',
+        mi_km: v + ' Mil = ' + (v * 1.60934).toFixed(2) + ' Kilometre',
+        kg_lb: v + ' Kilogram = ' + (v * 2.20462).toFixed(2) + ' Pound (lb)',
+        lb_kg: v + ' Pound (lb) = ' + (v * 0.453592).toFixed(2) + ' Kilogram',
+        c_f: v + ' °C = ' + ((v * 9/5) + 32).toFixed(1) + ' °F',
+        f_c: v + ' °F = ' + ((v - 32) * 5/9).toFixed(1) + ' °C'
+      };
+      document.getElementById('unit-res').innerText = map[t];
+    }
+    document.getElementById('unit-val').addEventListener('input', convertUnit);
+    document.getElementById('unit-type').addEventListener('change', convertUnit);
+
+    var swTenths = 0, swInt = null, swLaps = [];
+    document.getElementById('btn-sw-start').addEventListener('click', function() {
+      if (swInt) { clearInterval(swInt); swInt = null; return; }
+      swInt = setInterval(function() {
+        swTenths++;
+        var m = String(Math.floor(swTenths / 600)).padStart(2, '0');
+        var s = String(Math.floor((swTenths % 600) / 10)).padStart(2, '0');
+        var t = swTenths % 10;
+        document.getElementById('sw-display').innerText = m + ':' + s + '.' + t;
+      }, 100);
+    });
+    document.getElementById('btn-sw-lap').addEventListener('click', function() {
+      var cur = document.getElementById('sw-display').innerText;
+      swLaps.push('Tur ' + (swLaps.length + 1) + ': ' + cur);
+      document.getElementById('sw-laps').innerText = swLaps.join(' | ');
+    });
+    document.getElementById('btn-sw-reset').addEventListener('click', function() {
+      clearInterval(swInt); swInt = null; swTenths = 0; swLaps = [];
+      document.getElementById('sw-display').innerText = '00:00.0';
+      document.getElementById('sw-laps').innerText = '';
+    });
+
+    document.getElementById('btn-calc-split').addEventListener('click', function() {
+      var tot = +document.getElementById('sp-total').value;
+      var ppl = +document.getElementById('sp-people').value || 1;
+      var tip = +document.getElementById('sp-tip').value || 0;
+      if (!tot) return;
+      var grand = tot + (tot * tip / 100);
+      document.getElementById('sp-res').innerHTML = '<div class="result-box">Bahşiş Dahil Toplam: <strong>' + grand.toFixed(2) + ' ₺</strong><br>Kişi Başı Ödenecek Tutar: <strong style="color:var(--accent);">' + (grand / ppl).toFixed(2) + ' ₺</strong></div>';
+    });
+
+    document.getElementById('morse-in').addEventListener('input', function() {
+      var dict = {A:'.-',B:'-...',C:'-.-.',D:'-..',E:'.',F:'..-.',G:'--.',H:'....',I:'..',J:'.---',K:'-.-',L:'.-..',M:'--',N:'-.',O:'---',P:'.--.',Q:'--.-',R:'.-.',S:'...',T:'-',U:'..-',V:'...-',W:'.--',X:'-..-',Y:'-.--',Z:'--..',0:'-----',1:'.----',2:'..---',3:'...--',4:'....-',5:'.....',6:'-....',7:'--...',8:'---..',9:'----.',' ':'/'};
+      var val = this.value.toUpperCase().split('İ').join('I').split('Ş').join('S').split('Ğ').join('G').split('Ü').join('U').split('Ö').join('O').split('Ç').join('C');
+      document.getElementById('morse-res').innerText = val.split('').map(function(c) { return dict[c] || c; }).join(' ') || '...';
+    });
+
+    function runCipher(encode) {
+      var val = document.getElementById('cip-in').value;
+      if (!val) return;
+      try {
+        var res = encode ? btoa(unescape(encodeURIComponent(val))) : decodeURIComponent(escape(atob(val)));
+        document.getElementById('cip-res').innerHTML = '<div class="result-box" style="word-break:break-all;">' + escapeHtml(res) + '</div>';
+      } catch (e) {
+        document.getElementById('cip-res').innerHTML = '<div class="result-box">Geçersiz şifreli metin formatı!</div>';
+      }
+    }
+    document.getElementById('btn-cip-enc').addEventListener('click', function() { runCipher(true); });
+    document.getElementById('btn-cip-dec').addEventListener('click', function() { runCipher(false); });
+
+    document.getElementById('btn-dice-1').addEventListener('click', function() {
+      var d1 = Math.floor(Math.random() * 6) + 1;
+      document.getElementById('dice-res').innerHTML = '<div class="result-box">🎲 Tek Zar Sonucu: <strong>' + d1 + '</strong></div>';
+    });
+    document.getElementById('btn-dice-2').addEventListener('click', function() {
+      var d1 = Math.floor(Math.random() * 6) + 1, d2 = Math.floor(Math.random() * 6) + 1;
+      document.getElementById('dice-res').innerHTML = '<div class="result-box">🎲🎲 Çift Zar Sonucu: <strong>' + d1 + ' ve ' + d2 + ' (Toplam: ' + (d1+d2) + ')</strong></div>';
+    });
+    document.getElementById('btn-coin').addEventListener('click', function() {
+      var res = Math.random() < 0.5 ? 'YAZI' : 'TURA';
+      document.getElementById('dice-res').innerHTML = '<div class="result-box">🪙 Para Havaya Atıldı: <strong>' + res + '</strong></div>';
+    });
+
+    document.getElementById('btn-calc-water').addEventListener('click', function() {
+      var kg = +document.getElementById('wat-kg').value;
+      var extra = +document.getElementById('wat-act').value;
+      if (!kg) return;
+      var liters = (kg * 0.033 + extra).toFixed(2);
+      var glasses = Math.ceil(liters / 0.2);
+      document.getElementById('wat-res').innerHTML = '<div class="result-box">Günlük İdeal Su Tüketiminiz: <strong>' + liters + ' Litre</strong> (Yaklaşık <strong>' + glasses + ' su bardağı</strong>)</div>';
+    });
+
+    document.getElementById('btn-calc-sleep').addEventListener('click', function() {
+      var val = document.getElementById('sleep-wake').value;
+      if (!val) return;
+      var parts = val.split(':').map(Number);
+      var wakeMins = parts[0] * 60 + parts[1];
+      var cycles = [6, 5, 4].map(function(c) {
+        var t = wakeMins - (c * 90 + 15);
+        if (t < 0) t += 1440;
+        return String(Math.floor(t/60)).padStart(2,'0') + ':' + String(t%60).padStart(2,'0') + ' (' + c + ' döngü)';
+      });
+      document.getElementById('sleep-res').innerHTML = '<div class="result-box">Dinç uyanmak için şu saatlerden birinde uykuya dalmalısınız:<br><strong>' + cycles.join(' • ') + '</strong></div>';
+    });
+
+    document.getElementById('btn-calc-pct').addEventListener('click', function() {
+      var n = +document.getElementById('pct-num').value;
+      var p = +document.getElementById('pct-val').value;
+      document.getElementById('pct-res').innerHTML = '<div class="result-box"><strong>' + n + '</strong> sayısının <strong>%' + p + '</strong> değeri = <strong>' + (n * p / 100).toFixed(2) + '</strong></div>';
+    });
+
+    document.getElementById('btn-gen-rng').addEventListener('click', function() {
+      var min = Math.ceil(+document.getElementById('rng-min').value);
+      var max = Math.floor(+document.getElementById('rng-max').value);
+      var r = Math.floor(Math.random() * (max - min + 1)) + min;
+      document.getElementById('rng-res').innerHTML = '<div class="result-box" style="font-size:1.3rem;">🎯 Seçilen Sayı: <strong style="color:var(--accent);">' + r + '</strong></div>';
+    });
+
+    document.getElementById('btn-calc-dpi').addEventListener('click', function() {
+      var w = +document.getElementById('dpi-w').value;
+      var h = +document.getElementById('dpi-h').value;
+      var inch = +document.getElementById('dpi-in').value;
+      if (!w || !h || !inch) return;
+      var ppi = (Math.sqrt(w*w + h*h) / inch).toFixed(1);
+      document.getElementById('dpi-res').innerHTML = '<div class="result-box">Ekran Piksel Yoğunluğu: <strong>' + ppi + ' PPI</strong></div>';
+    });
   </script>
 </body>
-</html>
