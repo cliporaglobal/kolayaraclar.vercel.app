@@ -723,7 +723,7 @@
           <input type="text" id="suggestToolInput" placeholder="Örn: Takdir Teşekkür Hesaplama..." />
           <button type="button" class="btn-primary" id="saveSuggestBtn">Gönder</button>
         </div>
-        <div class="result-box" id="suggestFeedback">Önerilerin bu cihazda kaydedilir ve geliştirme listesine eklenir.</div>
+        <div class="result-box" id="suggestFeedback">Önerilerin bu cihazda kaydedilir ve form bağlandığında e-postana iletilir.</div>
       </article>
     </section>
 
@@ -784,6 +784,8 @@
       "use strict";
 
       const SITE_BASE = "https://kolayaraclar.vercel.app/";
+      // Formspree panelinden aldığın URL'yi buraya yapıştır (örnek: "https://formspree.io/f/abcdwxyz")
+      const FORMSPREE_ENDPOINT = "";
 
       // 22 Araç — Tam Liste
       const TOOLS = [
@@ -1778,20 +1780,56 @@
             : "Yaklaştın ama tam değil! İpucu: Takvimle ilgili bir zaman dilimi.";
       });
 
-      document.getElementById("saveSuggestBtn").addEventListener("click", () => {
-        const val = document.getElementById("suggestToolInput").value.trim();
+      const suggestBtn = document.getElementById("saveSuggestBtn");
+      suggestBtn.addEventListener("click", async () => {
+        const inputEl = document.getElementById("suggestToolInput");
+        const val = inputEl.value.trim();
         const fb = document.getElementById("suggestFeedback");
         if (!val) {
           fb.textContent = "Lütfen önermek istediğin aracın adını yaz.";
           return;
         }
+
         try {
           const list = JSON.parse(localStorage.getItem("ka_suggestions") || "[]");
           list.push({ text: val, date: new Date().toLocaleDateString("tr-TR") });
           localStorage.setItem("ka_suggestions", JSON.stringify(list));
         } catch {}
-        document.getElementById("suggestToolInput").value = "";
-        fb.textContent = `Teşekkürler! "${val}" önerin kaydedildi.`;
+
+        if (!FORMSPREE_ENDPOINT) {
+          inputEl.value = "";
+          fb.textContent = `"${val}" bu cihaza kaydedildi. E-postana düşmesi için FORMSPREE_ENDPOINT alanına form URL'ni ekle.`;
+          return;
+        }
+
+        suggestBtn.disabled = true;
+        fb.textContent = "İstek gönderiliyor...";
+
+        try {
+          const res = await fetch(FORMSPREE_ENDPOINT, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "Accept": "application/json"
+            },
+            body: JSON.stringify({
+              arac_onerisi: val,
+              kaynak_sayfa: window.location.href,
+              hedef_eposta: "kolayaraclar1@gmail.com"
+            })
+          });
+
+          if (res.ok) {
+            inputEl.value = "";
+            fb.textContent = `Teşekkürler! "${val}" önerin kolayaraclar1@gmail.com adresine iletildi.`;
+          } else {
+            fb.textContent = "Form servisine gönderilirken bir sorun oluştu. Formspree adresini kontrol et.";
+          }
+        } catch {
+          fb.textContent = "Bağlantı hatası oluştu. Lütfen daha sonra tekrar dene.";
+        } finally {
+          suggestBtn.disabled = false;
+        }
       });
 
       const legalContent = document.getElementById("legalContent");
