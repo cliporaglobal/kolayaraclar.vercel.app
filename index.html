@@ -723,7 +723,7 @@
           <input type="text" id="suggestToolInput" placeholder="Örn: Takdir Teşekkür Hesaplama..." />
           <button type="button" class="btn-primary" id="saveSuggestBtn">Gönder</button>
         </div>
-        <div class="result-box" id="suggestFeedback">Önerilerin bu cihazda kaydedilir ve form bağlandığında e-postana iletilir.</div>
+        <div class="result-box" id="suggestFeedback">Önerilerin bu cihazda kaydedilir ve e-postana iletilir.</div>
       </article>
     </section>
 
@@ -784,8 +784,7 @@
       "use strict";
 
       const SITE_BASE = "https://kolayaraclar.vercel.app/";
-      // Formspree panelinden aldığın URL'yi buraya yapıştır (örnek: "https://formspree.io/f/abcdwxyz")
-      const FORMSPREE_ENDPOINT = "";
+      const FORMSPREE_ENDPOINT = "https://formspree.io/f/mbgydvvo";
 
       // 22 Araç — Tam Liste
       const TOOLS = [
@@ -1798,7 +1797,7 @@
 
         if (!FORMSPREE_ENDPOINT) {
           inputEl.value = "";
-          fb.textContent = `"${val}" bu cihaza kaydedildi. E-postana düşmesi için FORMSPREE_ENDPOINT alanına form URL'ni ekle.`;
+          fb.textContent = `"${val}" bu cihaza kaydedildi.`;
           return;
         }
 
