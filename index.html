@@ -258,7 +258,7 @@
     }
 
     .vexi-messages {
-      height: 320px;
+      height: 340px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
@@ -268,7 +268,7 @@
     }
 
     .msg {
-      max-width: 90%;
+      max-width: 92%;
       padding: 10px 13px;
       border-radius: 14px;
       font-size: 0.9rem;
@@ -627,7 +627,7 @@
             <div class="vexi-avatar">V</div>
             <div>
               <strong>Vexi AI Asistan</strong>
-              <div class="vexi-status">Çevrimiçi • 22 Araç Entegreli</div>
+              <div class="vexi-status">Çevrimiçi • Geniş Sohbet & 22 Araç</div>
             </div>
           </div>
           <button class="btn-secondary" id="resetVexiBtn" type="button">Sıfırla</button>
@@ -636,15 +636,15 @@
         <div class="vexi-messages" id="vexiMessages"></div>
 
         <div class="quick-prompts" id="quickPrompts">
-          <button type="button" class="mini-chip" data-q="Yaş hesaplama aç">Yaş Hesapla</button>
-          <button type="button" class="mini-chip" data-q="Su ihtiyacı hesapla">Su İhtiyacı</button>
-          <button type="button" class="mini-chip" data-q="Kredi taksit hesaplama aç">Kredi Taksit</button>
+          <button type="button" class="mini-chip" data-q="Fikir ver">Fikir Ver</button>
+          <button type="button" class="mini-chip" data-q="E-posta taslağı yaz">E-posta Yaz</button>
+          <button type="button" class="mini-chip" data-q="Pomodoro çalışma planı yap">Çalışma Planı</button>
+          <button type="button" class="mini-chip" data-q="Taş kağıt makas oynayalım">Taş Kağıt Makas</button>
           <button type="button" class="mini-chip" data-q="18 karakter güçlü şifre üret">Güçlü Şifre</button>
-          <button type="button" class="mini-chip" data-q="Bana bir bilmece sor">Bilmece Sor</button>
         </div>
 
         <form class="vexi-form" id="vexiForm">
-          <input id="vexiInput" type="text" placeholder="Vexi'ye sor: örn. kredi taksit aç, 2500'ün %18'i kaç, bilmece sor..." autocomplete="off" />
+          <input id="vexiInput" type="text" placeholder="Vexi'ye sor: fikir ver, özetle, e-posta yaz, plan yap, bilmece veya araç aç..." autocomplete="off" />
           <button class="btn-primary" type="submit">Gönder</button>
         </form>
       </aside>
@@ -1554,17 +1554,130 @@
         }
       }
 
+      // =========================================================================
+      // VEXİ AI ASİSTAN — GENİŞLETİLMİŞ SOHBET, METİN, FİKİR & ARAÇ MOTORU
+      // =========================================================================
       const vexiMessages = document.getElementById("vexiMessages");
       const vexiForm = document.getElementById("vexiForm");
       const vexiInput = document.getElementById("vexiInput");
 
-      const vexiMemory = { userName: null, lastTopic: null, riddleIdx: 0 };
+      const vexiMemory = {
+        userName: null,
+        lastTopic: null,
+        lastDraft: null,
+        riddleIdx: 0,
+        ideaIdx: 0,
+        guessTarget: null,
+        guessTries: 0
+      };
+
       const RIDDLES = [
         { q: "Ben giderim o gider, arkamda iz bırakmaz. Nedir?", a: "Gölge" },
         { q: "İçi dolu olunca hafifler, boşalınca ağırlaşır. Nedir?", a: "Balon" },
         { q: "Dişleri vardır ama ısırmaz. Nedir?", a: "Tarak" },
-        { q: "Kuyruğu var at değil, kanadı var kuş değil. Nedir?", a: "Balık" }
+        { q: "Kuyruğu var at değil, kanadı var kuş değil. Nedir?", a: "Balık" },
+        { q: "Konuştukça var olur, sustukça kaybolur. Nedir?", a: "Sessizlik veya yankı" }
       ];
+
+      const IDEA_BANKS = {
+        site: [
+          "1. Günlük Tasarruf & Harcama Hedef Sayacı",
+          "2. Odaklanma Süresi & Mola Zamanlayıcı (Pomodoro)",
+          "3. Hızlı Not & Görev Kontrol Listesi",
+          "4. Renk Kodu (HEX / RGB) Dönüştürücü"
+        ],
+        icerik: [
+          "1. '5 Saniyede Refleks Rekoru Kırdım' kısa video serisi",
+          "2. 'Günlük Ne Kadar Su İçmelisin?' pratik infografiği",
+          "3. 'Zayıf Şifre vs Güçlü Şifre' karşılaştırma paylaşımı",
+          "4. '30 Saniyede Bilmece' etkileşim gönderisi"
+        ],
+        genel: [
+          "1. Haftalık küçük bir beceri hedefi seç ve günde 20 dakika ayır",
+          "2. Ekran süresini azaltmak için akşam son 45 dakikayı okuma/dinlenmeye ayır",
+          "3. Yapılacaklar listesini 3 ana maddeyle sınırla",
+          "4. Yeni bir konu öğrenirken kendi cümlelerinle kısa not çıkar"
+        ]
+      };
+
+      const GLOSSARY = {
+        seo: "SEO (Arama Motoru Optimizasyonu), sitenin arama sonuçlarında daha anlaşılır ve görünür olması için başlık, açıklama, yapılandırılmış veri ve sayfa kalitesini düzenleme sürecidir.",
+        html: "HTML, web sayfalarının iskeletini ve içeriğini (başlık, paragraf, buton, form, liste) oluşturan temel işaretleme dilidir.",
+        css: "CSS, HTML ile kurulan sayfanın renk, yazı tipi, boşluk, yerleşim ve mobil uyum gibi görsel tasarımını belirler.",
+        javascript: "JavaScript, web sayfasına etkileşim, hesaplama, canlı güncelleme ve kullanıcı olaylarına tepki verme özelliği katan programlama dilidir.",
+        api: "API, iki yazılımın veya servisin birbirine standart bir biçimde veri gönderip yanıt almasını sağlayan arayüzdür.",
+        base64: "Base64, metin veya ikili verileri yalnızca güvenli ASCII karakterlerden oluşan bir metin dizisine dönüştürme yöntemidir.",
+        slug: "URL Slug, bir sayfa bağlantısının sonunda yer alan, küçük harfli ve tireli okunabilir metin parçasıdır (örnek: yas-hesaplama)."
+      };
+
+      function pickVariant(variants) {
+        return variants[Math.floor(Math.random() * variants.length)];
+      }
+
+      function summarizeText(src) {
+        const cleaned = src.replace(/\s+/g, " ").trim();
+        const sentences = cleaned.split(/(?<=[.!?])\s+/).filter(Boolean);
+        const words = cleaned ? cleaned.split(/\s+/) : [];
+        const readMin = Math.max(1, Math.ceil(words.length / 200));
+
+        if (sentences.length >= 2) {
+          const shortSummary = `${sentences[0]} ${sentences[sentences.length - 1]}`.trim();
+          return `Özet (${words.length} kelime → tahmini ${readMin} dk okuma):\n• ${shortSummary}`;
+        }
+        const preview = words.slice(0, 18).join(" ");
+        return `Kısa Özet (${words.length} kelime):\n• ${preview}${words.length > 18 ? "..." : ""}`;
+      }
+
+      function makeShortDraft(draft) {
+        const lines = draft.split("\n").filter((l) => l.trim());
+        if (lines.length <= 2) return `Daha kısa sürüm:\n${draft}`;
+        return `Kısaltılmış taslak:\n${lines.slice(0, 2).join("\n")}`;
+      }
+
+      function buildEmailDraft(topicText) {
+        const cleanTopic = topicText
+          .replace(/^(bana\s+)?(bir\s+)?(e-?posta|mail)(\s+taslağı|\s+taslagi|\s+yaz)?\s*(hakkında|için|icin)?\s*/i, "")
+          .trim();
+        const subject = cleanTopic
+          ? cleanTopic.charAt(0).toLocaleUpperCase("tr-TR") + cleanTopic.slice(1)
+          : "Bilgilendirme ve Görüşme Talebi";
+
+        return (
+          `Konu: ${subject}\n\n` +
+          `Merhaba,\n\n` +
+          `${cleanTopic ? `"${cleanTopic}" konusuyla ilgili olarak seninle kısa bir bilgi paylaşmak istedim.` : "Uygun olduğunda ilgili konuyu kısaca değerlendirmek isterim."}\n` +
+          `Detayları netleştirmek için geri dönüşünü bekliyorum.\n\n` +
+          `İyi çalışmalar,\n` +
+          `${vexiMemory.userName || ""}`
+        ).trim();
+      }
+
+      function buildStudyPlan(topicText) {
+        const focus = topicText
+          .replace(/^(pomodoro\s+)?(çalışma|calisma)\s*(planı|plani)\s*(yap|hazırla|ver)?\s*(hakkında|için|icin)?\s*/i, "")
+          .trim() || "Hedef konu";
+
+        return (
+          `Çalışma Planı — ${focus}:\n` +
+          `• 1. Tur (25 dk): Dikkat dağıtıcıları kapatıp "${focus}" temel noktalarına odaklan.\n` +
+          `• Mola (5 dk): Ekrandan uzaklaş, su iç ve kısa hareket et.\n` +
+          `• 2. Tur (25 dk): Konuyu pekiştir, örnek çöz veya kısa not çıkar.\n` +
+          `• Mola (5 dk): Nefes al ve zihnini toparla.\n` +
+          `• 3. Tur (25 dk): Öğrendiklerini kendi cümlelerinle özetle ve eksikleri işaretle.`
+        );
+      }
+
+      function buildProsCons(topicText) {
+        const subject = topicText
+          .replace(/^(artı\s*eksi|arti\s*eksi|karar\s*ver|karşılaştır|karsilastir)\s*(yap|analizi|listesi)?\s*/i, "")
+          .trim() || "Bu seçenek";
+
+        return (
+          `Değerlendirme — ${subject}:\n` +
+          `Artıları:\n• Hızlı başlangıç ve pratik fayda sağlayabilir.\n• Doğru zamanlamada net ilerleme kazandırır.\n` +
+          `Eksileri / Dikkat Edilecekler:\n• Süreklilik sağlanmazsa etkisi yarım kalabilir.\n• Alternatif seçeneklerle maliyet/zaman açısından kıyaslanmalı.`
+        );
+      }
 
       function appendMessage(sender, text, suggestedTools = []) {
         const div = document.createElement("div");
@@ -1596,57 +1709,227 @@
       function generateVexiReply(rawText) {
         const text = rawText.trim();
         const lower = text.toLocaleLowerCase("tr-TR");
+        const greetingPrefix = vexiMemory.userName ? `${vexiMemory.userName}, ` : "";
 
-        const nameMatch = lower.match(/(?:adım|ismim|benim adım)\s+([a-zçğıöşü]{2,20})/i);
+        // 1. İsim tanıma ve hatırlama
+        const nameMatch = lower.match(/(?:adım|ismim|benim adım|adim)\s+([a-zçğıöşü]{2,20})/i);
         if (nameMatch) {
           vexiMemory.userName = nameMatch[1].charAt(0).toLocaleUpperCase("tr-TR") + nameMatch[1].slice(1);
+          vexiMemory.lastTopic = "greeting";
           return {
-            reply: `Memnun oldum ${vexiMemory.userName}! 22 aracın tamamında sana yardımcı olabilirim.`,
+            reply: `Memnun oldum ${vexiMemory.userName}! İster sohbet edelim, ister metin yazalım/özetleyelim, fikir üretelim, oyun oynayalım ya da 22 araçtan birini açalım. Bugün neye odaklanalım?`,
             tools: ["age", "water", "password"]
           };
         }
 
-        if (/^(selam|merhaba|slm|hey|günaydın|iyi akşamlar|nasılsın)/i.test(lower)) {
-          const hi = vexiMemory.userName ? `Selam ${vexiMemory.userName}!` : "Selam! Ben Vexi.";
+        // 2. Takip komutları (kısalt, özetle, devam et, bir tane daha)
+        if (/^(daha kısa|kisalt|kısalt|bunu kısalt|bunu kisalt)/i.test(lower) && vexiMemory.lastDraft) {
+          return { reply: makeShortDraft(vexiMemory.lastDraft), tools: ["wordcount"] };
+        }
+
+        if (/^(devam et|devam|ayrıntı|detay|daha fazla)/i.test(lower)) {
+          if (vexiMemory.lastTopic === "ideas") {
+            vexiMemory.ideaIdx += 1;
+            const list = IDEA_BANKS.genel;
+            const start = (vexiMemory.ideaIdx * 2) % list.length;
+            return {
+              reply: `${greetingPrefix}Ek öneriler:\n${list.slice(start, start + 2).join("\n") || list.join("\n")}`,
+              tools: ["slug", "wordcount"]
+            };
+          }
+          if (vexiMemory.lastTopic === "study") {
+            return {
+              reply: `${greetingPrefix}Planı sürdürmek için şu adımları ekleyebilirsin:\n• Her 2 çalışmadan sonra 15 dakika uzun mola ver.\n• Hafta sonunda çözdüğün soruları veya yaptığın işleri tek sayfada topla.`,
+              tools: ["days"]
+            };
+          }
+        }
+
+        // 3. Metin özetleme veya metin analizi ("özetle: ..." veya uzun metin)
+        if (/^(özetle|ozetle|özet çıkar|ozet cikar)\b/i.test(lower)) {
+          const body = text.replace(/^(özetle|ozetle|özet çıkar|ozet cikar)[:\s-]*/i, "").trim();
+          if (!body) {
+            vexiMemory.lastTopic = "await_summary";
+            return {
+              reply: `${greetingPrefix}Özetlememi istediğin metni doğrudan yapıştırabilirsin; kelime sayısı, okuma süresi ve kısa özeti çıkarayım.`,
+              tools: ["wordcount"]
+            };
+          }
+          vexiMemory.lastDraft = summarizeText(body);
+          vexiMemory.lastTopic = "summary";
+          return { reply: vexiMemory.lastDraft, tools: ["wordcount", "case"] };
+        }
+
+        if (vexiMemory.lastTopic === "await_summary" && text.length > 15) {
+          vexiMemory.lastTopic = "summary";
+          vexiMemory.lastDraft = summarizeText(text);
+          return { reply: vexiMemory.lastDraft, tools: ["wordcount"] };
+        }
+
+        // 4. E-posta taslağı yazma
+        if (/(e-?posta|mail)\s*(taslağı|taslagi|yaz|hazırla|hazirla)/i.test(lower) || /^(e-?posta|mail)\s+/i.test(lower)) {
+          const draft = buildEmailDraft(text);
+          vexiMemory.lastDraft = draft;
+          vexiMemory.lastTopic = "email";
           return {
-            reply: `${hi} 22 aracın tamamını açabilir, hesaplama yapabilir, şifre üretebilir veya bilmece sorabilirim.`,
-            tools: ["age", "water", "cps"]
+            reply: `${draft}\n\nİstersen tonunu değiştirebilir veya "daha kısa" yazabilirsin.`,
+            tools: ["wordcount", "case"]
           };
         }
 
+        // 5. Çalışma / Pomodoro planı
+        if (/(çalışma planı|calisma plani|pomodoro|ders planı|ders plani|plan yap)/i.test(lower)) {
+          vexiMemory.lastTopic = "study";
+          const plan = buildStudyPlan(text);
+          vexiMemory.lastDraft = plan;
+          return { reply: plan, tools: ["days", "wordcount"] };
+        }
+
+        // 6. Artı / Eksi veya Karar analizi
+        if (/(artı eksi|arti eksi|karar ver|avantaj|dezavantaj)/i.test(lower)) {
+          vexiMemory.lastTopic = "proscons";
+          const analysis = buildProsCons(text);
+          vexiMemory.lastDraft = analysis;
+          return { reply: analysis, tools: [] };
+        }
+
+        // 7. Fikir üretme
+        if (/(fikir|öneri|oneri|ilham|ne yapabilirim)/i.test(lower)) {
+          vexiMemory.lastTopic = "ideas";
+          let pool = IDEA_BANKS.genel;
+          if (lower.includes("site") || lower.includes("araç") || lower.includes("arac") || lower.includes("web")) {
+            pool = IDEA_BANKS.site;
+          } else if (lower.includes("içerik") || lower.includes("icerik") || lower.includes("video") || lower.includes("sosyal")) {
+            pool = IDEA_BANKS.icerik;
+          }
+          const out = `${greetingPrefix}İşte sana birkaç fikir:\n${pool.join("\n")}\n\nİstersen bunlardan birini açıp detaylandırabiliriz.`;
+          vexiMemory.lastDraft = out;
+          return { reply: out, tools: ["lottery", "slug"] };
+        }
+
+        // 8. Kavram / terim açıklamaları
+        for (const [term, def] of Object.entries(GLOSSARY)) {
+          const regex = new RegExp(`\\b${term}\\b`, "i");
+          if (regex.test(lower) && (lower.includes("nedir") || lower.includes("ne demek") || lower.includes("açıkla") || lower.includes("acikla") || lower.split(/\s+/).length <= 3)) {
+            vexiMemory.lastTopic = "glossary";
+            const toolMap = { seo: "slug", base64: "base64", slug: "slug" };
+            return {
+              reply: `${term.toLocaleUpperCase("tr-TR")}: ${def}`,
+              tools: toolMap[term] ? [toolMap[term]] : []
+            };
+          }
+        }
+
+        // 9. Oyunlar: Taş Kağıt Makas & Sayı Tahmin
+        const rpsMatch = lower.match(/\b(taş|tas|kağıt|kagit|makas)\b/);
+        if (lower.includes("taş kağıt makas") || lower.includes("tas kagit makas") || (rpsMatch && lower.split(/\s+/).length <= 3)) {
+          const choices = ["Taş", "Kağıt", "Makas"];
+          const botChoice = pickVariant(choices);
+          if (!rpsMatch) {
+            vexiMemory.lastTopic = "rps";
+            return {
+              reply: `${greetingPrefix}Haydi oynayalım! "Taş", "Kağıt" veya "Makas" yaz, ben de seçimimi yapayım.`,
+              tools: ["dice", "coin"]
+            };
+          }
+          const u = rpsMatch[1].toLocaleLowerCase("tr-TR");
+          const normUser = u === "tas" ? "Taş" : u === "kagit" ? "Kağıt" : u.charAt(0).toLocaleUpperCase("tr-TR") + u.slice(1);
+          let outcome = "Berabere! Aynı şeyi seçtik.";
+          if (
+            (normUser === "Taş" && botChoice === "Makas") ||
+            (normUser === "Kağıt" && botChoice === "Taş") ||
+            (normUser === "Makas" && botChoice === "Kağıt")
+          ) {
+            outcome = "Bu turu sen kazandın, tebrikler!";
+          } else if (normUser !== botChoice) {
+            outcome = "Bu turu ben aldım! Bir tur daha ister misin?";
+          }
+          vexiMemory.lastTopic = "rps";
+          return { reply: `Sen: ${normUser} | Ben: ${botChoice}\n${outcome}`, tools: ["dice", "coin"] };
+        }
+
+        if (lower.includes("sayı tahmin") || lower.includes("sayi tahmin") || (vexiMemory.lastTopic === "guess" && /^\d{1,3}$/.test(lower))) {
+          if (vexiMemory.guessTarget === null || lower.includes("yeni oyun")) {
+            vexiMemory.guessTarget = Math.floor(Math.random() * 50) + 1;
+            vexiMemory.guessTries = 0;
+            vexiMemory.lastTopic = "guess";
+            return {
+              reply: `${greetingPrefix}1 ile 50 arasında bir sayı tuttum. Tahminini yaz!`,
+              tools: ["lottery"]
+            };
+          }
+          const guessNum = parseInt(lower, 10);
+          vexiMemory.guessTries += 1;
+          if (guessNum === vexiMemory.guessTarget) {
+            const tries = vexiMemory.guessTries;
+            vexiMemory.guessTarget = null;
+            vexiMemory.guessTries = 0;
+            vexiMemory.lastTopic = null;
+            return {
+              reply: `Doğru bildin! Tuttuğum sayı ${guessNum} idi (${tries}. denemede bildin). Yeni oyun için "sayı tahmin" yazabilirsin.`,
+              tools: ["lottery"]
+            };
+          }
+          const hint = guessNum < vexi.guessTarget ? "Daha büyük bir sayı dene." : "Daha küçük bir sayı dene.";
+          return { reply: `${guessNum} değil — ${hint} (Deneme: ${vexiMemory.guessTries})`, tools: [] };
+        }
+
+        // 10. Selamlama & hal-hatır & sohbet
+        if (/^(selam|merhaba|slm|hey|günaydın|gunaydin|iyi akşamlar|iyi aksamlar|nasılsın|nasilsin|naber)/i.test(lower)) {
+          const hi = vexiMemory.userName ? `Selam ${vexiMemory.userName}!` : "Selam! Ben Vexi.";
+          const extras = pickVariant([
+            "İstersen bir fikir üreteyim, metin özetleyeyim, e-posta yazayım, çalışma planı hazırlayayım ya da 22 araçtan birini açayım.",
+            "Bugün ne yapmak istersin? Sohbet edebilir, hesaplama yapabilir, oyun oynayabilir veya doğrudan bir aracı açabiliriz.",
+            "Buradayım! Metin yazma, özetleme, fikir üretme, bilmece ve 22 aracın tamamında sana yardımcı olabilirim."
+          ]);
+          return { reply: `${hi} ${extras}`, tools: ["age", "water", "cps"] };
+        }
+
+        if (/(teşekkür|tesekkur|sağol|sagol|eyvallah|harika|süper|super|güzel|guzel)/i.test(lower) && lower.split(/\s+/).length <= 5) {
+          return {
+            reply: `${greetingPrefix}Rica ederim! Başka bir konu, metin veya hesaplama olursa buradayım.`,
+            tools: []
+          };
+        }
+
+        // 11. Bilmece
         if (lower.includes("bilmece")) {
           const item = RIDDLES[vexiMemory.riddleIdx % RIDDLES.length];
           vexiMemory.riddleIdx += 1;
           vexiMemory.lastTopic = "riddle_answer";
-          return { reply: `Bilmece: ${item.q}\n\n(Cevap için "cevap" yazabilirsin.)`, tools: [] };
+          return { reply: `${greetingPrefix}Bilmece: ${item.q}\n\n(Cevap için "cevap" yazabilirsin.)`, tools: [] };
         }
 
         if (lower.includes("cevap") && vexiMemory.lastTopic === "riddle_answer") {
           const prev = RIDDLES[(vexiMemory.riddleIdx - 1 + RIDDLES.length) % RIDDLES.length];
           vexiMemory.lastTopic = null;
-          return { reply: `Cevap: ${prev.a}.`, tools: [] };
+          return { reply: `Cevap: ${prev.a}. Yeni bir bilmece için "bilmece" yazabilirsin.`, tools: [] };
         }
 
+        // 12. Hızlı hesaplamalar ve 22 araç yönlendirmeleri
         const weightMatch = lower.match(/(\d{2,3})\s*(?:kg|kilo)/);
         if ((lower.includes("su") || lower.includes("litre")) && weightMatch) {
           const kg = parseFloat(weightMatch[1]);
           openTool("water");
           return {
-            reply: `${kg} kg için günlük önerilen su tüketimi ortalama ${((kg * 33) / 1000).toFixed(2)} litredir.`,
+            reply: `${kg} kg için günlük önerilen su tüketimi ortalama ${((kg * 33) / 1000).toFixed(2)} litredir. Su İhtiyacı aracını da açtım.`,
             tools: ["water"]
           };
         }
 
         const pwMatch = lower.match(/(\d{1,2})\s*karakter.*şifre|şifre.*(\d{1,2})/);
-        if (lower.includes("şifre") || lower.includes("parola")) {
+        if (lower.includes("şifre") || lower.includes("parola") || lower.includes("sifre")) {
           const len = pwMatch ? Number(pwMatch[1] || pwMatch[2]) : 16;
           const pw = generatePassword(len);
           openTool("password");
-          return { reply: `${Math.max(4, Math.min(64, len))} karakterli şifre:\n${pw}`, tools: ["password"] };
+          return {
+            reply: `${Math.max(4, Math.min(64, len))} karakterli güçlü şifre:\n${pw}\n\nİstersen uzunluk ve karakter seçeneklerini araçtan değiştirebilirsin.`,
+            tools: ["password"]
+          };
         }
 
         const pctMatch = lower.match(/(\d+(?:[.,]\d+)?)\s*(?:sayısının|sayisinin)?\s*%?\s*(\d+(?:[.,]\d+)?)\s*%?/);
-        if (lower.includes("%") || lower.includes("yüzde")) {
+        if (lower.includes("%") || lower.includes("yüzde") || lower.includes("yuzde")) {
           if (pctMatch) {
             const n1 = parseFloat(pctMatch[1].replace(",", "."));
             const n2 = parseFloat(pctMatch[2].replace(",", "."));
@@ -1662,24 +1945,24 @@
         }
 
         const intentMap = [
-          { keys: ["yaş", "doğum"], id: "age", msg: "Yaş Hesaplama aracını açtım." },
-          { keys: ["su ihtiyac", "kaç litre su"], id: "water", msg: "Su İhtiyacı Hesaplama aracını açtım." },
-          { keys: ["cps", "tıklama"], id: "cps", msg: "CPS Testi aracını açtım." },
+          { keys: ["yaş", "doğum", "yas", "dogum"], id: "age", msg: "Yaş Hesaplama aracını açtım. Doğum tarihini seçip tam yaşını görebilirsin." },
+          { keys: ["su ihtiyac", "kaç litre su", "su ihtiyaci", "kac litre su"], id: "water", msg: "Su İhtiyacı Hesaplama aracını açtım." },
+          { keys: ["cps", "tıklama", "tiklama"], id: "cps", msg: "5 saniyelik CPS Testi aracını açtım." },
           { keys: ["refleks", "tepki", "ms"], id: "reflex", msg: "Refleks Testi aracını açtım." },
-          { keys: ["vki", "kilo", "boy"], id: "bmi", msg: "VKİ Hesaplama aracını açtım." },
+          { keys: ["vki", "kilo", "boy"], id: "bmi", msg: "Vücut Kitle İndeksi (VKİ) aracını açtım." },
           { keys: ["kredi", "taksit", "faiz"], id: "loan", msg: "Kredi / Taksit Hesaplama aracını açtım." },
-          { keys: ["bahşiş", "hesap böl"], id: "tip", msg: "Bahşiş & Hesap Bölüştürme aracını açtım." },
-          { keys: ["tarih", "kaç gün"], id: "days", msg: "İki Tarih Arası Gün aracını açtım." },
+          { keys: ["bahşiş", "hesap böl", "bahsis", "hesap bol"], id: "tip", msg: "Bahşiş & Hesap Bölüştürme aracını açtım." },
+          { keys: ["tarih", "kaç gün", "kac gun"], id: "days", msg: "İki Tarih Arası Gün aracını açtım." },
           { keys: ["zar"], id: "dice", msg: "Online Zar Atma aracını açtım." },
-          { keys: ["yazı tura", "para at"], id: "coin", msg: "Online Yazı Tura aracını açtım." },
-          { keys: ["şanslı", "çekiliş", "rastgele sayı"], id: "lottery", msg: "Rastgele Sayı Üretici aracını açtım." },
-          { keys: ["cm", "metre", "km", "uzunluk", "inç", "fit"], id: "length", msg: "Uzunluk Dönüştürücü aracını açtım." },
-          { keys: ["gram", "kg", "kilogram", "ton", "ağırlık"], id: "weight", msg: "Ağırlık Dönüştürücü aracını açtım." },
-          { keys: ["derece", "celsius", "fahrenheit", "kelvin", "sıcaklık"], id: "temp", msg: "Sıcaklık Dönüştürücü aracını açtım." },
+          { keys: ["yazı tura", "para at", "yazi tura"], id: "coin", msg: "Online Yazı Tura aracını açtım." },
+          { keys: ["şanslı", "çekiliş", "rastgele sayı", "sansli", "cekilis", "rastgele sayi"], id: "lottery", msg: "Rastgele Sayı & Çekiliş Üretici aracını açtım." },
+          { keys: ["cm", "metre", "km", "uzunluk", "inç", "fit", "inc"], id: "length", msg: "Uzunluk Dönüştürücü aracını açtım." },
+          { keys: ["gram", "kg", "kilogram", "ton", "ağırlık", "agirlik"], id: "weight", msg: "Ağırlık Dönüştürücü aracını açtım." },
+          { keys: ["derece", "celsius", "fahrenheit", "kelvin", "sıcaklık", "sicaklik"], id: "temp", msg: "Sıcaklık Dönüştürücü aracını açtım." },
           { keys: ["mb", "gb", "tb", "kb", "veri"], id: "data", msg: "Veri Boyutu Dönüştürücü aracını açtım." },
-          { keys: ["hız", "mph", "km/s"], id: "speed", msg: "Hız Dönüştürücü aracını açtım." },
+          { keys: ["hız", "mph", "km/s", "hiz"], id: "speed", msg: "Hız Dönüştürücü aracını açtım." },
           { keys: ["kelime", "karakter say"], id: "wordcount", msg: "Kelime & Karakter Sayacı aracını açtım." },
-          { keys: ["büyük harf", "küçük harf", "harf çevir"], id: "case", msg: "Büyük / Küçük Harf Çevirici aracını açtım." },
+          { keys: ["büyük harf", "küçük harf", "harf çevir", "buyuk harf", "kucuk harf", "harf cevir"], id: "case", msg: "Büyük / Küçük Harf Çevirici aracını açtım." },
           { keys: ["slug", "url"], id: "slug", msg: "URL / Slug Oluşturucu aracını açtım." },
           { keys: ["base64"], id: "base64", msg: "Base64 Kodla / Çöz aracını açtım." }
         ];
@@ -1691,8 +1974,16 @@
           }
         }
 
+        // 13. Genel sohbet / serbest soru yanıtlayıcı
+        vexiMemory.lastTopic = "general";
         return {
-          reply: "22 araçtan istediğini yazabilir, matematik hesabı yaptırabilir veya bilmece sorabilirsin.",
+          reply:
+            `${greetingPrefix}"${text}" konusunu birlikte ele alabiliriz.\n` +
+            `İstersen bunu şöyle yönlendirebiliriz:\n` +
+            `• "Fikir ver: ..." ile yeni öneriler alabilirsin\n` +
+            `• "E-posta taslağı yaz: ..." ile mesaj hazırlayabilirsin\n` +
+            `• "Çalışma planı yap: ..." ile adım adım plan çıkarabilirsin\n` +
+            `• "Özetle: ..." ile metni kısaltabilir veya 22 araçtan birini açabilirsin.`,
           tools: ["age", "water", "loan", "password"]
         };
       }
@@ -1857,7 +2148,14 @@
       document.getElementById("resetVexiBtn").addEventListener("click", () => {
         vexiMessages.innerHTML = "";
         vexiMemory.lastTopic = null;
-        appendMessage("bot", "Sohbet sıfırlandı. 22 araçtan istediğini seçebilirsin.", ["age", "water", "cps"]);
+        vexiMemory.lastDraft = null;
+        vexiMemory.guessTarget = null;
+        vexiMemory.guessTries = 0;
+        appendMessage(
+          "bot",
+          "Sohbet sıfırlandı. Fikir isteyebilir, metin yazdırabilir/özetletebilir, plan yapabilir, oyun oynayabilir veya 22 araçtan birini açabilirsin.",
+          ["age", "water", "cps"]
+        );
       });
 
       function initFromUrl() {
@@ -1876,7 +2174,7 @@
         updateDailyScoreBoard();
         appendMessage(
           "bot",
-          "Selam! Ben Vexi. 22 aracın tamamını açabilir, hesaplama yapabilir, şifre üretebilir veya bilmece sorabilirim.",
+          "Selam! Ben Vexi. Fikir üretebilir, e-posta/metin yazabilir veya özetleyebilir, çalışma planı hazırlayabilir, oyun oynayabilir ve 22 aracın tamamını açabilirim.",
           ["age", "water", "loan", "password"]
         );
       }
