@@ -3,808 +3,1849 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kolay Araçlar | Yaş Hesaplama, Şifre Oluşturucu, Refleks Testi ve 22 Araç</title>
-  <meta name="description" content="Kolay Araçlar ile yaş hesaplama, güçlü şifre oluşturma, VKİ hesaplama, refleks testi, karar çarkı, QR kod üretici, Pomodoro sayacı ve 22 farklı ücretsiz online aracı tek tıkla kullanın." />
+  <title>Kolay Araçlar — 22 Ücretsiz Hızlı Web Aracı & Vexi AI</title>
+  <meta name="description" content="Kolay Araçlar ile yaş hesaplama, su ihtiyacı, yüzde, VKİ, kredi taksiti, CPS ve refleks testleri, birim dönüştürücüler, metin araçları ve akıllı Vexi AI asistanını ücretsiz kullanın." />
   <meta name="robots" content="index, follow" />
-  <link rel="canonical" href="https://kolayaraclar.vercel.app/" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f172a'/%3E%3Ccircle cx='44' cy='20' r='10' stroke='%2338bdf8' stroke-width='3.5' stroke-dasharray='4 2'/%3E%3Cpath d='M18 14V50M18 32L36 14M25 25L40 50' stroke='%23f8fafc' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="canonical" id="canonicalLink" href="https://kolayaraclar.vercel.app/" />
+
+  <meta property="og:site_name" content="Kolay Araçlar" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" id="ogTitle" content="Kolay Araçlar — 22 Ücretsiz Hızlı Web Aracı & Vexi AI" />
+  <meta property="og:description" id="ogDesc" content="22 ücretsiz araç ve akıllı Vexi AI asistanı tek sayfada." />
+  <meta property="og:url" id="ogUrl" content="https://kolayaraclar.vercel.app/" />
+
+  <script type="application/ld+json" id="schemaJson">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Kolay Araçlar",
+    "alternateName": "Kolay Araclar",
+    "url": "https://kolayaraclar.vercel.app/",
+    "description": "22 ücretsiz çevrimiçi hesaplama, test, dönüştürücü ve metin aracı platformu."
+  }
+  </script>
 
   <style>
     :root {
-      --bg: #0b1120;
-      --surface: #111827;
-      --surface-2: #1e293b;
-      --border: #334155;
+      --bg: #070b14;
+      --surface: #0f172a;
+      --surface-2: #162036;
+      --surface-3: #1e293b;
+      --border: rgba(148, 163, 184, 0.16);
       --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #38bdf8;
-      --success: #22c55e;
+      --accent-2: #818cf8;
+      --ok: #22c55e;
+      --radius: 16px;
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.38);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
-    body { background-color: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
-    header { background: linear-gradient(180deg, #0f172a 0%, #0b1120 100%); border-bottom: 1px solid var(--border); padding: 16px 24px; }
-    .header-top { max-width: 1320px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
-    .brand { display: flex; align-items: center; gap: 12px; color: var(--text); cursor: pointer; }
-    .brand-title { font-size: 1.45rem; font-weight: 800; letter-spacing: -0.5px; }
-    .brand-title span { color: var(--accent); }
-    .seo-banner { max-width: 1320px; margin: 12px auto 0; background: rgba(30, 41, 59, 0.55); border: 1px solid rgba(56, 189, 248, 0.25); border-radius: 12px; padding: 12px 16px; font-size: 0.92rem; color: #cbd5e1; line-height: 1.55; }
-    .layout { max-width: 1320px; width: 100%; margin: 20px auto; padding: 0 20px; display: grid; grid-template-columns: 300px 1fr; gap: 24px; flex: 1; }
-    @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
-    .sidebar { display: flex; flex-direction: column; gap: 12px; }
-    .menu-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
-    .menu-btn { width: 100%; background: transparent; border: none; color: var(--text); padding: 15px 18px; font-size: 1rem; font-weight: 700; display: flex; align-items: center; justify-content: space-between; cursor: pointer; transition: background 0.2s; }
-    .menu-btn:hover, .menu-btn.active { background: var(--surface-2); color: var(--accent); }
-    .menu-btn-left { display: flex; align-items: center; gap: 10px; }
-    .arrow { transition: transform 0.25s ease; font-size: 0.85rem; }
-    .arrow.closed { transform: rotate(-90deg); }
-    .tools-dropdown { max-height: 520px; overflow-y: auto; border-top: 1px solid var(--border); padding: 8px; display: flex; flex-direction: column; gap: 4px; }
-    .tools-dropdown.hidden { display: none; }
-    .tool-item-btn { width: 100%; text-align: left; background: transparent; border: none; color: #cbd5e1; padding: 10px 12px; border-radius: 8px; font-size: 0.9rem; cursor: pointer; display: flex; align-items: center; gap: 8px; }
-    .tool-item-btn:hover { background: rgba(56, 189, 248, 0.12); color: var(--text); }
-    .tool-item-btn.active { background: var(--accent); color: #0f172a; font-weight: 700; }
-    .main-panel { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 20px; }
-    .view-section { display: none; flex-direction: column; gap: 18px; height: 100%; }
-    .view-section.active { display: flex; }
-    .panel-header h1 { font-size: 1.6rem; margin-bottom: 6px; color: var(--text); }
-    .panel-header p { color: var(--muted); font-size: 0.95rem; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
-    .form-group { display: flex; flex-direction: column; gap: 6px; }
-    label { font-size: 0.88rem; color: #cbd5e1; font-weight: 600; }
-    input, select, textarea { background: var(--bg); border: 1px solid var(--border); color: var(--text); padding: 11px 14px; border-radius: 10px; font-size: 0.95rem; outline: none; }
-    input:focus, select:focus, textarea:focus { border-color: var(--accent); }
-    .action-btn { background: var(--accent); color: #0f172a; border: none; padding: 12px 20px; border-radius: 10px; font-weight: 700; font-size: 0.95rem; cursor: pointer; margin-top: 8px; }
-    .action-btn:hover { background: #7dd3fc; }
-    .secondary-btn { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); padding: 10px 16px; border-radius: 10px; font-weight: 600; cursor: pointer; margin-top: 8px; }
-    .result-box { background: var(--bg); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 10px; padding: 16px; margin-top: 12px; line-height: 1.6; }
-    .tool-seo-desc { margin-top: auto; background: rgba(15, 23, 42, 0.8); border: 1px dashed var(--border); border-radius: 12px; padding: 16px; font-size: 0.9rem; color: #94a3b8; line-height: 1.6; }
-    .tool-seo-desc h3 { color: var(--accent); font-size: 1rem; margin-bottom: 6px; }
-    .chat-box { height: 360px; overflow-y: auto; background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
-    .msg { max-width: 82%; padding: 11px 15px; border-radius: 12px; font-size: 0.94rem; line-height: 1.5; }
-    .msg.bot { background: var(--surface-2); color: var(--text); align-self: flex-start; border-bottom-left-radius: 2px; }
-    .msg.user { background: var(--accent); color: #0f172a; font-weight: 600; align-self: flex-end; border-bottom-right-radius: 2px; }
-    .chat-input-row { display: flex; gap: 10px; }
-    .chat-input-row input { flex: 1; }
-    .reflex-pad { height: 200px; border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 1.3rem; font-weight: 800; cursor: pointer; user-select: none; text-align: center; padding: 20px; background: var(--surface-2); border: 2px solid var(--border); }
-    .cps-timer-bar { margin-top: 10px; padding: 12px 16px; border-radius: 10px; background: var(--bg); border: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; font-size: 1rem; font-weight: 700; }
-    footer { text-align: center; padding: 18px; color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--border); margin-top: 24px; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 10% 6%, rgba(56, 189, 248, 0.14), transparent 36%),
+        radial-gradient(circle at 90% 10%, rgba(129, 140, 248, 0.14), transparent 38%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+    a { color: var(--accent); text-decoration: none; }
+
+    .container {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 16px 16px 64px;
+    }
+
+    header.topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 10px;
+      z-index: 50;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: #06101c;
+      flex-shrink: 0;
+    }
+
+    .brand-title { font-size: 1.2rem; font-weight: 800; letter-spacing: -0.02em; }
+    .brand-sub { font-size: 0.8rem; color: var(--muted); }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: 0.16s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill-btn:hover, .pill-btn.active {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.16);
+      color: #fff;
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 18px;
+      margin-top: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 980px) {
+      .main-grid { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.4rem, 2.5vw, 1.95rem);
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+
+    .hero p.lead {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-bottom: 16px;
+    }
+
+    .search-box {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .search-box input {
+      flex: 1;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .search-box input:focus { border-color: var(--accent); }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 520px) {
+      .stats-row { grid-template-columns: 1fr; }
+    }
+
+    .stat-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .stat-card strong { display: block; font-size: 1.08rem; color: var(--accent); }
+    .stat-card span { font-size: 0.78rem; color: var(--muted); }
+
+    .vexi-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+
+    .vexi-identity {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .vexi-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #22c55e, #38bdf8);
+      color: #06121a;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      font-size: 1.05rem;
+    }
+
+    .vexi-status {
+      font-size: 0.76rem;
+      color: var(--ok);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .vexi-status::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--ok);
+    }
+
+    .vexi-messages {
+      height: 320px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-right: 4px;
+      margin-bottom: 10px;
+    }
+
+    .msg {
+      max-width: 90%;
+      padding: 10px 13px;
+      border-radius: 14px;
+      font-size: 0.9rem;
+      white-space: pre-line;
+      word-break: break-word;
+    }
+
+    .msg.bot {
+      align-self: flex-start;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .msg.user {
+      align-self: flex-end;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.24), rgba(129, 140, 248, 0.24));
+      border: 1px solid rgba(56, 189, 248, 0.42);
+    }
+
+    .msg-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .mini-chip {
+      background: var(--surface-3);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .mini-chip:hover {
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .quick-prompts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .vexi-form {
+      display: flex;
+      gap: 8px;
+    }
+
+    .vexi-form input {
+      flex: 1;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    .vexi-form input:focus { border-color: var(--accent); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #06101c;
+      font-weight: 750;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 16px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .btn-primary:hover { filter: brightness(1.08); }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 13px;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .btn-secondary:hover { border-color: var(--accent); }
+
+    .workspace {
+      margin-top: 22px;
+      background: var(--surface);
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .workspace-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .workspace-top h2 { font-size: 1.35rem; margin-top: 2px; }
+
+    .seo-preview-bar {
+      background: var(--surface-2);
+      border: 1px dashed rgba(56, 189, 248, 0.35);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      font-size: 0.82rem;
+    }
+
+    .seo-preview-bar .site-line { color: var(--muted); font-size: 0.76rem; }
+    .seo-preview-bar .blue-link { color: #60a5fa; font-weight: 650; font-size: 0.96rem; }
+
+    .form-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .form-row input, .form-row select, .form-row textarea {
+      flex: 1;
+      min-width: 170px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 12px;
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    .form-row input:focus, .form-row select:focus, .form-row textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .result-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 0.94rem;
+      white-space: pre-line;
+      min-height: 54px;
+    }
+
+    .tool-guide-box {
+      margin-top: 14px;
+      padding: 13px 15px;
+      border-radius: 12px;
+      background: rgba(30, 41, 59, 0.55);
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: #cbd5e1;
+    }
+
+    .game-arena {
+      user-select: none;
+      border-radius: 14px;
+      padding: 32px 18px;
+      text-align: center;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: 0.15s;
+      margin: 10px 0;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 30px 0 14px;
+    }
+
+    .section-head h2 { font-size: 1.3rem; }
+    .section-head span { font-size: 0.86rem; color: var(--muted); }
+
+    .cat-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 14px;
+    }
+
+    .tool-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+
+    .tool-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+
+    .tool-cat {
+      font-size: 0.72rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 750;
+    }
+
+    .tool-card h3 { font-size: 1.03rem; margin: 4px 0; }
+    .tool-card p { font-size: 0.85rem; color: var(--muted); }
+
+    .extras-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    .extra-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+
+    .extra-card h3 { font-size: 1.08rem; margin-bottom: 8px; color: #f1f5f9; }
+    .extra-card p { font-size: 0.88rem; color: var(--muted); margin-bottom: 10px; }
+
+    .guide-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 14px;
+    }
+
+    .guide-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+
+    .guide-item h4 { font-size: 1rem; margin-bottom: 6px; color: var(--accent); }
+    .guide-item p { font-size: 0.86rem; color: #cbd5e1; }
+
+    .legal-section {
+      margin-top: 32px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .legal-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .legal-content {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      line-height: 1.65;
+    }
+
+    footer {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.84rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
   </style>
 </head>
 <body>
-
-  <header>
-    <div class="header-top">
-      <div class="brand" id="brand-home">
-        <svg width="40" height="40" viewBox="0 0 64 64" fill="none">
-          <rect width="64" height="64" rx="16" fill="#1e293b"/>
-          <circle cx="44" cy="20" r="10" stroke="#38bdf8" stroke-width="3.5" stroke-dasharray="4 2"/>
-          <path d="M18 14V50M18 32L36 14M25 25L40 50" stroke="#f8fafc" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        <div class="brand-title">Kolay<span>Araçlar</span></div>
-      </div>
-      <div style="font-size:0.88rem; color:var(--muted);">22 Ücretsiz Araç &amp; Vexi Asistan</div>
-    </div>
-    <div class="seo-banner">
-      <strong>Kolay Araçlar Online Platformu:</strong> Günlük yaşamda, okulda ve işte ihtiyaç duyduğunuz <strong>yaş hesaplama, güçlü şifre oluşturucu, VKİ (vücut kitle indeksi) hesaplama, refleks tepki testi, karar çarkı, Pomodoro odak sayacı, KDV hesaplama, kelime sayacı, QR kod üretici</strong> ve toplam 22 farklı pratik aracı hiçbir program indirmeden tamamen ücretsiz ve reklamsız kullanabilirsiniz.
-    </div>
-  </header>
-
-  <div class="layout">
-    <aside class="sidebar">
-      <div class="menu-card">
-        <button type="button" class="menu-btn active" id="btn-menu-tools">
-          <span class="menu-btn-left">🛠️ Araçlar (22)</span>
-          <span class="arrow" id="tools-arrow">▼</span>
-        </button>
-        <div class="tools-dropdown" id="tools-dropdown">
-          <button type="button" class="tool-item-btn active" data-tool="age">🎂 Yaş ve Burç Hesaplama</button>
-          <button type="button" class="tool-item-btn" data-tool="pass">🔐 Güçlü Şifre Oluşturucu</button>
-          <button type="button" class="tool-item-btn" data-tool="bmi">⚖️ VKİ (İdeal Kilo) Hesaplama</button>
-          <button type="button" class="tool-item-btn" data-tool="word">📝 Kelime &amp; Karakter Sayacı</button>
-          <button type="button" class="tool-item-btn" data-tool="kdv">💰 KDV &amp; İndirim Hesaplama</button>
-          <button type="button" class="tool-item-btn" data-tool="qr">📱 QR Kod Oluşturucu</button>
-          <button type="button" class="tool-item-btn" data-tool="reflex">⚡ Refleks (Tepki Süresi) Testi</button>
-          <button type="button" class="tool-item-btn" data-tool="cps">🖱️ CPS (Tıklama Hızı) Testi</button>
-          <button type="button" class="tool-item-btn" data-tool="wheel">🎡 Karar Çarkı &amp; Kura Çekici</button>
-          <button type="button" class="tool-item-btn" data-tool="pomodoro">🍅 Pomodoro Odaklanma Sayacı</button>
-          <button type="button" class="tool-item-btn" data-tool="color">🎨 Renk Seçici (HEX / RGB)</button>
-          <button type="button" class="tool-item-btn" data-tool="unit">📏 Birim Dönüştürücü</button>
-          <button type="button" class="tool-item-btn" data-tool="stopwatch">⏱️ Kronometre &amp; Tur Kaydedici</button>
-          <button type="button" class="tool-item-btn" data-tool="split">🧾 Hesap &amp; Bahşiş Bölüştürücü</button>
-          <button type="button" class="tool-item-btn" data-tool="morse">📡 Mors Alfabesi Çevirici</button>
-          <button type="button" class="tool-item-btn" data-tool="cipher">🕵️ Gizli Mesaj Şifreleyici</button>
-          <button type="button" class="tool-item-btn" data-tool="dice">🎲 Zar At &amp; Yazı Tura</button>
-          <button type="button" class="tool-item-btn" data-tool="water">💧 Günlük Su İhtiyacı</button>
-          <button type="button" class="tool-item-btn" data-tool="sleep">😴 Uyku Saati Planlayıcı</button>
-          <button type="button" class="tool-item-btn" data-tool="percent">📊 Yüzde ve Oran Hesaplayıcı</button>
-          <button type="button" class="tool-item-btn" data-tool="rng">🔢 Rastgele Sayı Üretici</button>
-          <button type="button" class="tool-item-btn" data-tool="dpi">🖥️ Ekran PPI Çözünürlük Ölçer</button>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand" id="brandHomeBtn">
+        <div class="brand-logo">KA</div>
+        <div>
+          <div class="brand-title">Kolay Araçlar</div>
+          <div class="brand-sub">22 Ücretsiz Araç • Akıllı Vexi AI</div>
         </div>
       </div>
+      <nav class="nav-links" aria-label="Ana menü">
+        <a href="#toolWorkspace" class="pill-btn">Aktif Araç</a>
+        <a href="#tumAraclar" class="pill-btn">22 Araç</a>
+        <a href="#kesifAlani" class="pill-btn">Meydan Okuma & Bilmece</a>
+        <a href="#rehberler" class="pill-btn">Rehberler</a>
+        <a href="#kurumsalAlan" class="pill-btn">Hakkımızda & Gizlilik</a>
+      </nav>
+    </header>
 
-      <div class="menu-card">
-        <button type="button" class="menu-btn" id="btn-menu-ai">
-          <span class="menu-btn-left">🤖 Yapay Zeka ile Konuşun</span>
-          <span>→</span>
-        </button>
-      </div>
+    <div class="main-grid">
+      <section class="panel hero">
+        <div class="hero-badge">⚡ Ücretsiz • Kurulumsuz • Mobil & Masaüstü Uyumlu</div>
+        <h1>Günlük hayatını hızlandıran 22 pratik araç ve akıllı Vexi asistanı tek yerde.</h1>
+        <p class="lead">
+          <strong>Kolay Araçlar</strong>; yaş hesaplama, su ihtiyacı, yüzde, VKİ, kredi taksiti, hesap bölüştürme,
+          iki tarih arası gün, 5 saniyelik CPS testi, refleks testi, zar atma, yazı tura, şanslı sayı üretici,
+          uzunluk/ağırlık/sıcaklık/veri/hız dönüştürücüler, güçlü şifre üretici, kelime sayacı, harf çevirici,
+          URL slug oluşturucu ve Base64 araçlarını tek sayfada sunar.
+        </p>
 
-      <div class="menu-card">
-        <button type="button" class="menu-btn" id="btn-menu-about">
-          <span class="menu-btn-left">ℹ️ Hakkında</span>
-          <span>→</span>
-        </button>
-      </div>
-    </aside>
-
-    <main class="main-panel">
-
-      <section class="view-section active" id="tool-age">
-        <div class="panel-header"><h1>🎂 Yaş ve Burç Hesaplama</h1><p>Doğum tarihinize göre tam yaşınızı, bir sonraki doğum gününüze kalan süreyi ve burcunuzu öğrenin.</p></div>
-        <div class="grid-2"><div class="form-group"><label>Doğum Tarihiniz</label><input type="date" id="age-date" /></div></div>
-        <div><button type="button" class="action-btn" id="btn-calc-age">Yaşımı Hesapla</button></div>
-        <div id="age-res"></div>
-        <div class="tool-seo-desc"><h3>Detaylı Yaş Hesaplama ve Burç Bulma Aracı</h3><p>Online yaş hesaplama aracı ile doğum tarihinizi gün, ay ve yıl cinsinden girerek bugün itibarıyla kaç yaşında olduğunuzu, toplam kaç gün yaşadığınızı ve astrolojik burcunuzu saniyeler içinde hesaplayabilirsiniz.</p></div>
-      </section>
-
-      <section class="view-section" id="tool-pass">
-        <div class="panel-header"><h1>🔐 Güçlü Şifre Oluşturucu</h1><p>Kırılması imkansız, güvenli ve rastgele şifreler oluşturun.</p></div>
-        <div class="grid-2">
-          <div class="form-group"><label>Şifre Uzunluğu: <span id="pass-len-val">16</span> Karakter</label><input type="range" id="pass-len" min="8" max="36" value="16" /></div>
-          <div class="form-group"><label>Karakter Seçenekleri</label><select id="pass-type"><option value="all">Harf + Rakam + Sembol (En Güçlü)</option><option value="alnum">Sadece Harf + Rakam</option><option value="pin">Sadece Rakam (PIN Kodu)</option></select></div>
+        <div class="search-box">
+          <input id="toolSearch" type="text" placeholder="22 araçtan birini ara... (örnek: kredi, vki, zar, kelvin, slug, base64)" autocomplete="off" />
+          <button class="btn-secondary" id="clearSearchBtn" type="button">Temizle</button>
         </div>
-        <div><button type="button" class="action-btn" id="btn-gen-pass">Yeni Şifre Üret</button></div>
-        <div id="pass-res"></div>
-        <div class="tool-seo-desc"><h3>Güvenli ve Rastgele Şifre Oluşturucu Nedir?</h3><p>Kişisel hesaplarınızı siber saldırılara karşı korumak için büyük harf, küçük harf, rakam ve özel sembollerden oluşan yüksek güvenlikli şifreler üretin. Şifre oluşturucu aracımız tamamen tarayıcınızda çalışır.</p></div>
-      </section>
 
-      <section class="view-section" id="tool-bmi">
-        <div class="panel-header"><h1>⚖️ VKİ (İdeal Kilo) Hesaplama</h1><p>Boy ve kilonuza göre Vücut Kitle İndeksinizi ve ideal kilo aralığınızı hesaplayın.</p></div>
-        <div class="grid-2">
-          <div class="form-group"><label>Boyunuz (cm)</label><input type="number" id="bmi-h" placeholder="Örn: 175" /></div>
-          <div class="form-group"><label>Kilonuz (kg)</label><input type="number" id="bmi-w" placeholder="Örn: 70" /></div>
-        </div>
-        <div><button type="button" class="action-btn" id="btn-calc-bmi">VKİ Hesapla</button></div>
-        <div id="bmi-res"></div>
-        <div class="tool-seo-desc"><h3>Vücut Kitle İndeksi (VKİ) ve İdeal Kilo Hesaplama</h3><p>Vücut Kitle İndeksi (BMI) hesaplama aracı, boy uzunluğunuz ve vücut ağırlığınız arasındaki oranı analiz ederek ideal kilo aralığınızı gösterir.</p></div>
-      </section>
-
-      <section class="view-section" id="tool-word">
-        <div class="panel-header"><h1>📝 Kelime &amp; Karakter Sayacı</h1><p>Metninizdeki kelime, harf sayısını ve tahmini okuma süresini anında ölçün.</p></div>
-        <div class="form-group"><label>Metninizi Buraya Yazın</label><textarea id="word-input" rows="5" placeholder="Metni buraya girin..."></textarea></div>
-        <div class="result-box" id="word-res">Kelime: 0 | Karakter: 0 | Boşluksuz: 0 | Okuma Süresi: 0 sn</div>
-        <div class="tool-seo-desc"><h3>Online Kelime, Harf ve Karakter Sayacı Aracı</h3><p>Makale, ödev, sosyal medya gönderisi veya SEO metni yazarken kaç kelime ve kaç karakter kullandığınızı anlık olarak takip edin.</p></div>
-      </section>
-
-      <section class="view-section" id="tool-kdv">
-        <div class="panel-header"><h1>💰 KDV &amp; İndirim Hesaplama</h1><p>KDV dahil/hariç tutarları ve mağaza indirim oranlarını tek tıkla hesaplayın.</p></div>
-        <div class="grid-2">
-          <div class="form-group"><label>Tutar (₺)</label><input type="number" id="kdv-amount" placeholder="Örn: 1000" /></div>
-          <div class="form-group"><label>Oran (%)</label><input type="number" id="kdv-rate" value="20" /></div>
-          <div class="form-group"><label>İşlem Türü</label><select id="kdv-mode"><option value="add">KDV Ekle (Hariçten Dahile)</option><option value="remove">KDV Çıkar (Dahilden Harice)</option><option value="discount">İndirim Uygula (% Düş)</option></select></div>
-        </div>
-        <div><button type="button" class="action-btn" id="btn-calc-kdv">Hesapla</button></div>
-        <div id="kdv-res"></div>
-        <div class="tool-seo-desc"><h3>Hızlı KDV Dahil - Hariç ve Yüzde İndirim Hesaplama</h3><p>KDV oranlarına göre faturanızdaki vergi tutarını veya mağaza indirimlerindeki net fiyatı anında görebilirsiniz.</p></div>
-      </section>
-
-      <section class="view-section" id="tool-qr">
-        <div class="panel-header"><h1>📱 QR Kod Oluşturucu</h1><p>Web sitesi linki veya herhangi bir metin için anında QR kod üretin.</p></div>
-        <div class="form-group"><label>QR Koda Dönüştürülecek Metin veya Link</label><input type="text" id="qr-text" placeholder="https://kolayaraclar.vercel.app" /></div>
-        <div><button type="button" class="action-btn" id="btn-gen-qr">QR Kod Oluştur</button></div>
-        <div id="qr-res"></div>
-        <div class="tool-seo-desc"><h3>Ücretsiz ve Sınırsız Online QR Kod Oluşturucu</h3><p>Herhangi bir internet bağlantısını veya kısa notu saniyeler içinde taranabilir karekoda (QR Code) dönüştürün.</p></div>
-      </section>
-
-      <section class="view-section" id="tool-reflex">
-        <div class="panel-header"><h1>⚡ Refleks (Tepki Süresi) Testi</h1><p>Ekran yeşile döndüğü an tıklayın ve milisaniye cinsinden refleks hızınızı ölçün!</p></div>
-        <div class="reflex-pad" id="reflex-box">Başlamak için buraya tıklayın!<span style="font-size:0.9rem;font-weight:400;color:#94a3b8;margin-top:6px;">Ekran YEŞİL olduğunda olabildiğince hızlı tıklayın.</span></div>
-        <div class="tool-seo-desc"><h3>Online Refleks ve Tepki Süresi Testi (Milisaniye Ölçer)</h3><p>Kırmızı ekran yeşile döndüğü anda tıklayarak milisaniye (ms) cinsinden reaksiyon hızınızı test edin ve arkadaşlarınızla yarışın.</p></div>
-      </section>
-
-      <section class="view-section" id="tool-cps">
-        <div class="panel-header"><h1>🖱️ CPS (Tıklama Hızı) Testi</h1><p>5 saniye içinde saniyede kaç kez tıklayabildiğinizi test edin.</p></div>
-        <div class="reflex-pad" id="cps-box">CPS Testini Başlatmak İçin Tıkla (5 Saniye)</div>
-        <div class="cps-timer-bar">
-          <span id="cps-countdown" style="color:var(--accent);">Kalan Süre: 5.0 sn</span>
-          <span id="cps-status" style="color:var(--muted);font-size:0.9rem;">Hazır</span>
-        </div>
-        <div class="tool-seo-desc"><h3>CPS Testi - Saniyede Tıklama Hızı Ölçme Oyunu</h3><p>5 saniyelik süre içinde farenize veya telefon ekranınıza saniyede ortalama kaç kez tıkladığınızı ölçün.</p></div>
-      </section>
-
-      <section class="view-section" id="tool-wheel">
-        <div class="panel-header"><h1>🎡 Karar Çarkı &amp; Kura Çekici</h1><p>Kararsız kaldığınızda seçenekleri yazın, çark sizin yerinize rastgele seçsin!</p></div>
-        <div class="form-group"><label>Seçenekleri Her Satıra Bir Tane Yazın</label><textarea id="wheel-items" rows="5">Pizza
-Burger
-Tavuk Döner
-Makarna
-Ev Yemeği</textarea></div>
-        <div><button type="button" class="action-btn" id="btn-spin-wheel">🎲 Çarkı Çevir / Seç</button></div>
-        <div id="wheel-res"></div>
-        <div class="tool-seo-desc"><h3>Online Karar Çarkı ve İsim Kura Çekme Aracı</h3><p>Seçenekleri alt alta yazın, rastgele karar çarkı adil bir şekilde sizin yerinize seçim yapsın.</p></div>
-      </section>
-
-      <section class="view-section" id="tool-pomodoro">
-        <div class="panel-header"><h1>🍅 Pomodoro Odaklanma Sayacı</h1><p>25 dakika ders/iş odaklanması ve 5 dakika mola tekniği ile verimliliğinizi artırın.</p></div>
-        <div style="text-align:center; padding:20px; background:var(--bg); border-radius:12px; border:1px solid var(--border);">
-          <div id="pomo-mode" style="color:var(--accent); font-weight:700; margin-bottom:6px;">ODAKLANMA MODU</div>
-          <div id="pomo-display" style="font-size:3.2rem; font-weight:800; letter-spacing:2px;">25:00</div>
-          <div style="margin-top:16px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
-            <button type="button" class="action-btn" id="btn-pomo-start">Başlat</button>
-            <button type="button" class="secondary-btn" id="btn-pomo-pause">Duraklat</button>
-            <button type="button" class="secondary-btn" id="btn-pomo-25">25 Dk Odak</button>
-            <button type="button" class="secondary-btn" id="btn-pomo-5">5 Dk Mola</button>
+        <div class="stats-row">
+          <div class="stat-card">
+            <strong>22 Tam Araç</strong>
+            <span>Hepsi aktif ve ayrı başlıkta</span>
+          </div>
+          <div class="stat-card">
+            <strong>Akıllı Vexi AI</strong>
+            <span>22 aracın tamamını yönlendirir</span>
+          </div>
+          <div class="stat-card">
+            <strong>%100 Tarayıcı İçi</strong>
+            <span>Verilerin sunucuya gönderilmez</span>
           </div>
         </div>
-        <div class="tool-seo-desc"><h3>Online Pomodoro Zamanlayıcı ve Ders Çalışma Sayacı</h3><p>Pomodoro tekniği, 25 dakikalık kesintisiz odaklanma ve ardından gelen 5 dakikalık kısa molalarla zihinsel yorgunluğu önler.</p></div>
       </section>
 
-      <section class="view-section" id="tool-color">
-        <div class="panel-header"><h1>🎨 Renk Seçici (HEX / RGB)</h1><p>Tasarım projeleriniz için renklerin HEX ve RGB kodlarını anında öğrenin.</p></div>
-        <div class="grid-2">
-          <div class="form-group"><label>Renk Seçin</label><input type="color" id="color-picker" value="#38bdf8" style="height:55px; width:100%; cursor:pointer;" /></div>
-          <div class="result-box" id="color-res">HEX: <strong>#38BDF8</strong><br>RGB: <strong>rgb(56, 189, 248)</strong></div>
-        </div>
-        <div class="tool-seo-desc"><h3>Online Renk Kodu Bulucu (HEX ve RGB Dönüştürücü)</h3><p>Renk paletinden dilediğiniz tonu seçin; HEX ve RGB renk kodlarını anında öğrenin.</p></div>
-      </section>
-
-      <section class="view-section" id="tool-unit">
-        <div class="panel-header"><h1>📏 Birim Dönüştürücü</h1><p>Uzunluk, ağırlık ve sıcaklık birimlerini saniyeler içinde çevirin.</p></div>
-        <div class="grid-2">
-          <div class="form-group"><label>Değer</label><input type="number" id="unit-val" value="10" /></div>
-          <div class="form-group"><label>Dönüşüm Türü</label><select id="unit-type"><option value="km_mi">Kilometre → Mil</option><option value="mi_km">Mil → Kilometre</option><option value="kg_lb">Kilogram → Pound (lb)</option><option value="lb_kg">Pound (lb) → Kilogram</option><option value="c_f">Santigrat (°C) → Fahrenhayt (°F)</option><option value="f_c">Fahrenhayt (°F) → Santigrat (°C)</option></select></div>
-        </div>
-        <div class="result-box" id="unit-res">10 Kilometre = 6.21 Mil</div>
-        <div class="tool-seo-desc"><h3>Online Uzunluk, Ağırlık ve Sıcaklık Birim Dönüştürücü</h3><p>Kilometre, mil, kilogram, pound, santigrat ve fahrenhayt ölçü birimlerini birbirine hatasız dönüştürün.</p></div>
-      </section>
-
-      <section class="view-section" id="tool-stopwatch">
-        <div class="panel-header"><h1>⏱️ Kronometre &amp; Tur Kaydedici</h1><p>Spor, yarış veya hız testleri için milisaniye hassasiyetinde kronometre.</p></div>
-        <div style="text-align:center; padding:18px; background:var(--bg); border-radius:12px; border:1px solid var(--border);">
-          <div id="sw-display" style="font-size:2.8rem; font-weight:800;">00:00.0</div>
-          <div style="margin-top:14px; display:flex; gap:10px; justify-content:center;">
-            <button type="button" class="action-btn" id="btn-sw-start">Başlat / Durdur</button>
-            <button type="button" class="secondary-btn" id="btn-sw-lap">Tur Kaydet</button>
-            <button type="button" class="secondary-btn" id="btn-sw-reset">Sıfırla</button>
+      <aside class="panel" aria-label="Vexi Yapay Zeka Asistanı">
+        <div class="vexi-header">
+          <div class="vexi-identity">
+            <div class="vexi-avatar">V</div>
+            <div>
+              <strong>Vexi AI Asistan</strong>
+              <div class="vexi-status">Çevrimiçi • 22 Araç Entegreli</div>
+            </div>
           </div>
-          <div id="sw-laps" style="margin-top:12px; color:var(--muted); font-size:0.9rem;"></div>
+          <button class="btn-secondary" id="resetVexiBtn" type="button">Sıfırla</button>
         </div>
-        <div class="tool-seo-desc"><h3>Online Kronometre ve Tur Süresi Kaydedici</h3><p>Antrenmanlarınızda veya deneme sınavlarında süre tutmak için başla, durdur ve tur kaydet özelliklerine sahip online kronometre.</p></div>
-      </section>
 
-      <section class="view-section" id="tool-split">
-        <div class="panel-header"><h1>🧾 Hesap &amp; Bahşiş Bölüştürücü</h1><p>Arkadaşlarınızla yediğiniz yemekte kişi başı düşen tutarı ve bahşişi adilce bölün.</p></div>
-        <div class="grid-2">
-          <div class="form-group"><label>Toplam Hesap (₺)</label><input type="number" id="sp-total" placeholder="850" /></div>
-          <div class="form-group"><label>Kişi Sayısı</label><input type="number" id="sp-people" value="4" min="1" /></div>
-          <div class="form-group"><label>Bahşiş Oranı (%)</label><input type="number" id="sp-tip" value="10" min="0" /></div>
+        <div class="vexi-messages" id="vexiMessages"></div>
+
+        <div class="quick-prompts" id="quickPrompts">
+          <button type="button" class="mini-chip" data-q="Yaş hesaplama aç">Yaş Hesapla</button>
+          <button type="button" class="mini-chip" data-q="Su ihtiyacı hesapla">Su İhtiyacı</button>
+          <button type="button" class="mini-chip" data-q="Kredi taksit hesaplama aç">Kredi Taksit</button>
+          <button type="button" class="mini-chip" data-q="18 karakter güçlü şifre üret">Güçlü Şifre</button>
+          <button type="button" class="mini-chip" data-q="Bana bir bilmece sor">Bilmece Sor</button>
         </div>
-        <div><button type="button" class="action-btn" id="btn-calc-split">Kişi Başı Tutarı Bul</button></div>
-        <div id="sp-res"></div>
-        <div class="tool-seo-desc"><h3>Restoran Hesap ve Bahşiş Bölüştürme Hesaplayıcı</h3><p>Toplam adisyon tutarını, bahşiş yüzdesini ve kişi sayısını girerek herkesin ödeyeceği net miktarı saniyeler içinde hesaplayın.</p></div>
-      </section>
 
-      <section class="view-section" id="tool-morse">
-        <div class="panel-header"><h1>📡 Mors Alfabesi Çevirici</h1><p>Yazdığınız mesajları nokta ve çizgilerden oluşan Mors koduna dönüştürün.</p></div>
-        <div class="form-group"><label>Mors Koduna Çevrilecek Metin</label><input type="text" id="morse-in" placeholder="Merhaba Kolay Araclar" /></div>
-        <div class="result-box" id="morse-res">.... . -.-- / -.- --- .-.. .- -.--</div>
-        <div class="tool-seo-desc"><h3>Türkçe ve İngilizce Mors Alfabesi Çevirici</h3><p>Mors alfabesi ile metinlerinizi nokta (.) ve çizgi (-) sinyallerine çevirerek eğlenceli gizli mesajlar hazırlayın.</p></div>
-      </section>
+        <form class="vexi-form" id="vexiForm">
+          <input id="vexiInput" type="text" placeholder="Vexi'ye sor: örn. kredi taksit aç, 2500'ün %18'i kaç, bilmece sor..." autocomplete="off" />
+          <button class="btn-primary" type="submit">Gönder</button>
+        </form>
+      </aside>
+    </div>
 
-      <section class="view-section" id="tool-cipher">
-        <div class="panel-header"><h1>🕵️ Gizli Mesaj Şifreleyici</h1><p>Metinlerinizi Base64 şifreleme ile gizli koda dönüştürün ve çözün.</p></div>
-        <div class="form-group"><label>Metin veya Şifreli Kod</label><textarea id="cip-in" rows="3" placeholder="Gizli mesajınızı yazın..."></textarea></div>
-        <div style="display:flex; gap:10px;"><button type="button" class="action-btn" id="btn-cip-enc">Şifrele</button><button type="button" class="secondary-btn" id="btn-cip-dec">Şifreyi Çöz</button></div>
-        <div id="cip-res"></div>
-        <div class="tool-seo-desc"><h3>Online Metin Şifreleyici ve Şifre Çözücü (Base64)</h3><p>Arkadaşlarınıza şifreli notlar göndermek için metinlerinizi kodlayın ve tekrar orijinal haline geri döndürün.</p></div>
-      </section>
-
-      <section class="view-section" id="tool-dice">
-        <div class="panel-header"><h1>🎲 Zar At &amp; Yazı Tura Simülatörü</h1><p>Kutu oyunları için çift zar atın veya hızlıca yazı tura çekin.</p></div>
-        <div style="display:flex; gap:12px; flex-wrap:wrap;"><button type="button" class="action-btn" id="btn-dice-1">🎲 Tek Zar At</button><button type="button" class="action-btn" id="btn-dice-2">🎲🎲 Çift Zar At</button><button type="button" class="secondary-btn" id="btn-coin">🪙 Yazı Tura At</button></div>
-        <div id="dice-res"></div>
-        <div class="tool-seo-desc"><h3>Online Çift Zar Atma ve Yazı Tura Simülatörü</h3><p>Yanınızda zar veya bozuk para olmadığında oyunlarınızın yarım kalmaması için rastgele sayı algoritmasıyla çalışan online zar ve yazı tura aracı.</p></div>
-      </section>
-
-      <section class="view-section" id="tool-water">
-        <div class="panel-header"><h1>💧 Günlük Su İhtiyacı Hesaplayıcı</h1><p>Kilonuza ve günlük hareket seviyenize göre içmeniz gereken ideal su miktarını öğrenin.</p></div>
-        <div class="grid-2">
-          <div class="form-group"><label>Kilonuz (kg)</label><input type="number" id="wat-kg" placeholder="70" /></div>
-          <div class="form-group"><label>Günlük Hareket / Spor</label><select id="wat-act"><option value="0">Az Hareketli (Masa Başı)</option><option value="0.4">Orta (Günde 30-45 dk yürüyüş)</option><option value="0.8">Yüksek (Yoğun spor / sıcak hava)</option></select></div>
+    <section class="workspace" id="toolWorkspace" aria-live="polite">
+      <div class="workspace-top">
+        <div>
+          <span class="tool-cat" id="wsCategory">HESAPLAMA</span>
+          <h2 id="wsTitle">Yaş Hesaplama</h2>
         </div>
-        <div><button type="button" class="action-btn" id="btn-calc-water">Su İhtiyacımı Hesapla</button></div>
-        <div id="wat-res"></div>
-        <div class="tool-seo-desc"><h3>Kilo Başına Günlük Su İhtiyacı Hesaplama Aracı</h3><p>Vücut ağırlığınıza ve günlük egzersiz sürenize göre günde kaç litre ve kaç bardak su tüketmeniz gerektiğini hesaplayın.</p></div>
-      </section>
-
-      <section class="view-section" id="tool-sleep">
-        <div class="panel-header"><h1>😴 Uyku Saati Planlayıcı</h1><p>90 dakikalık uyku döngülerine göre sabah dinç uyanacağınız en ideal uyuma saatini bulun.</p></div>
-        <div class="form-group"><label>Sabah Saat Kaçta Uyanmak İstiyorsunuz?</label><input type="time" id="sleep-wake" value="07:30" /></div>
-        <div><button type="button" class="action-btn" id="btn-calc-sleep">İdeal Yatma Saatlerini Göster</button></div>
-        <div id="sleep-res"></div>
-        <div class="tool-seo-desc"><h3>Biyolojik Uyku Döngüsü ve Uyku Saati Hesaplama</h3><p>Sabah alarm çaldığında yorgun uyanmamak için 90 dakikalık REM uyku döngülerinin tam bittiği saatlerde uyanmanızı sağlayan akıllı uyku saati hesaplayıcı.</p></div>
-      </section>
-
-      <section class="view-section" id="tool-percent">
-        <div class="panel-header"><h1>📊 Yüzde ve Oran Hesaplayıcı</h1><p>Bir sayının yüzdesini veya oranını saniyeler içinde kolayca bulun.</p></div>
-        <div class="grid-2">
-          <div class="form-group"><label>Ana Sayı</label><input type="number" id="pct-num" placeholder="250" /></div>
-          <div class="form-group"><label>Yüzde (%)</label><input type="number" id="pct-val" placeholder="18" /></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn-secondary" id="copyToolLinkBtn" type="button">Araç Linkini Kopyala</button>
+          <button class="btn-secondary" id="randomToolBtn" type="button">Rastgele Araç</button>
         </div>
-        <div><button type="button" class="action-btn" id="btn-calc-pct">Yüzdeyi Hesapla</button></div>
-        <div id="pct-res"></div>
-        <div class="tool-seo-desc"><h3>Pratik Yüzde Hesaplama ve Oran Bulma Aracı</h3><p>Sınav netlerinden zam oranlarına kadar herhangi bir sayının yüzdesini kolayca hesaplayın.</p></div>
-      </section>
+      </div>
 
-      <section class="view-section" id="tool-rng">
-        <div class="panel-header"><h1>🔢 Rastgele Sayı Üretici</h1><p>Belirlediğiniz iki sayı arasında çekiliş veya oyunlar için rastgele sayı üretin.</p></div>
-        <div class="grid-2">
-          <div class="form-group"><label>En Küçük Sayı</label><input type="number" id="rng-min" value="1" /></div>
-          <div class="form-group"><label>En Büyük Sayı</label><input type="number" id="rng-max" value="100" /></div>
+      <div class="seo-preview-bar" title="Bu araç seçildiğinde sayfa başlığı ve URL bu araca göre güncellenir">
+        <div class="site-line">Kolay Araçlar • <span id="seoPreviewUrl">https://kolayaraclar.vercel.app/?arac=yas-hesaplama</span></div>
+        <div class="blue-link" id="seoPreviewTitle">Yaş Hesaplama — Kolay Araçlar</div>
+      </div>
+
+      <div id="wsBody"></div>
+      <div class="tool-guide-box" id="wsGuide"></div>
+    </section>
+
+    <div class="section-head" id="tumAraclar">
+      <h2>Tüm Araçlar (22)</h2>
+      <span id="toolCountLabel">22 araç gösteriliyor</span>
+    </div>
+
+    <div class="cat-bar" id="categoryFilterBar">
+      <button type="button" class="pill-btn active" data-cat="Tümü">Tümü (22)</button>
+      <button type="button" class="pill-btn" data-cat="Hesaplama">Hesaplama (7)</button>
+      <button type="button" class="pill-btn" data-cat="Test & Oyun">Test & Oyun (5)</button>
+      <button type="button" class="pill-btn" data-cat="Dönüştürücü">Dönüştürücü (5)</button>
+      <button type="button" class="pill-btn" data-cat="Metin & Güvenlik">Metin & Güvenlik (5)</button>
+    </div>
+
+    <section class="tools-grid" id="toolsGrid"></section>
+
+    <div class="section-head" id="kesifAlani">
+      <h2>Günlük Meydan Okuma, Bilmece & Araç Önerisi</h2>
+      <span>Sadece hesaplama değil, her gün uğrayabileceğin mini etkinlikler</span>
+    </div>
+
+    <section class="extras-grid">
+      <article class="extra-card">
+        <h3>🏆 Günlük Hız & Refleks Hedefleri</h3>
+        <p>Bugünün hedeflerini geçmeye çalış ve skorunu arkadaşlarınla kıyasla:</p>
+        <div class="result-box" id="dailyChallengeBox">
+          • CPS Testi Hedefi: 5 saniyede en az 35 tıklama (7.00 CPS)
+          • Refleks Testi Hedefi: 230 ms altı tepki süresi
+          • Senin En İyi Skorun: Henüz kayıt yok
         </div>
-        <div><button type="button" class="action-btn" id="btn-gen-rng">Rastgele Sayı Çek</button></div>
-        <div id="rng-res"></div>
-        <div class="tool-seo-desc"><h3>Online Rastgele Sayı Üretici (Çekiliş Sayı Seçici)</h3><p>Minimum ve maksimum sınırları belirleyerek tamamen tarafsız ve rastgele tam sayılar üretin.</p></div>
-      </section>
-
-      <section class="view-section" id="tool-dpi">
-        <div class="panel-header"><h1>🖥️ Ekran PPI &amp; Çözünürlük Ölçer</h1><p>Monitör veya telefonunuzun inç başına piksel yoğunluğunu (PPI) öğrenin.</p></div>
-        <div class="grid-2">
-          <div class="form-group"><label>Genişlik (px)</label><input type="number" id="dpi-w" value="1920" /></div>
-          <div class="form-group"><label>Yükseklik (px)</label><input type="number" id="dpi-h" value="1080" /></div>
-          <div class="form-group"><label>Ekran Boyutu (İnç)</label><input type="number" id="dpi-in" value="15.6" step="0.1" /></div>
+        <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
+          <button type="button" class="btn-secondary" data-jump="cps">CPS Testine Git</button>
+          <button type="button" class="btn-secondary" data-jump="reflex">Refleks Testine Git</button>
         </div>
-        <div><button type="button" class="action-btn" id="btn-calc-dpi">PPI Değerini Hesapla</button></div>
-        <div id="dpi-res"></div>
-        <div class="tool-seo-desc"><h3>Ekran PPI (Piksel Yoğunluğu) ve Çözünürlük Hesaplayıcı</h3><p>Telefon, tablet veya bilgisayar monitörünüzün piksel çözünürlüğü ile ekran boyutunu girerek PPI değerini hesaplayın.</p></div>
-      </section>
+      </article>
 
-      <section class="view-section" id="view-ai">
-        <div class="panel-header"><h1>🤖 Vexi — Kolay Araçlar Asistanı</h1><p>Sitedeki araçlar hakkında yardım alın, hızlı hesaplama yaptırın veya gündelik sorularınızı sorun.</p></div>
-        <div class="chat-box" id="chat-box">
-          <div class="msg bot">Selam! Ben <strong>Vexi</strong>. 🤖 Hangi aracın nerede olduğunu söyleyebilir, matematik işlemleri yapabilir veya gündelik sorularını yanıtlayabilirim. Ne sormak istersin?</div>
+      <article class="extra-card">
+        <h3>🧩 Günün Zeka Sorusu</h3>
+        <p id="dailyRiddleQuestion">Hem başı hem sonu vardır ama ortası hiç yoktur. Bu nedir?</p>
+        <div class="form-row">
+          <input type="text" id="riddleUserGuess" placeholder="Tahminini yaz..." />
+          <button type="button" class="btn-primary" id="checkRiddleBtn">Kontrol Et</button>
         </div>
-        <div class="chat-input-row">
-          <input type="text" id="chat-input" placeholder="Örn: Refleks testi nerede? veya 145 * 18 kaç eder?" />
-          <button type="button" class="action-btn" style="margin-top:0;" id="btn-chat-send">Gönder</button>
+        <div class="result-box" id="dailyRiddleFeedback">Cevabını yazıp Kontrol Et butonuna basabilirsin.</div>
+      </article>
+
+      <article class="extra-card">
+        <h3>💡 Yeni Araç İsteği Gönder</h3>
+        <p>Sitede olmasını istediğin bir hesaplayıcı veya oyun fikri varsa aşağıya yaz:</p>
+        <div class="form-row">
+          <input type="text" id="suggestToolInput" placeholder="Örn: Takdir Teşekkür Hesaplama..." />
+          <button type="button" class="btn-primary" id="saveSuggestBtn">Gönder</button>
         </div>
-        <div class="tool-seo-desc"><h3>Vexi Asistan Hakkında</h3><p>Vexi, Kolay Araçlar kullanıcılarının aradıkları araca hızlıca ulaşmasını sağlayan ve gündelik soruları yanıtlayan özgün site asistanıdır.</p></div>
-      </section>
+        <div class="result-box" id="suggestFeedback">Önerilerin bu cihazda kaydedilir ve geliştirme listesine eklenir.</div>
+      </article>
+    </section>
 
-      <section class="view-section" id="view-about">
-        <div class="panel-header"><h1>ℹ️ Kolay Araçlar Hakkında</h1><p>Herkes için hızlı, ücretsiz, güvenli ve reklamsız online araç platformu.</p></div>
-        <div class="result-box" style="border-left-color:var(--success);"><strong>Misyonumuz:</strong> İnternette basit bir yaş hesaplama, şifre oluşturma veya refleks testi yapmak için onlarca reklam dolu site arasında kaybolmanıza son vermek. Kolay Araçlar, günlük hayatta en çok ihtiyaç duyulan 22 farklı aracı tek çatı altında toplar.</div>
-        <div class="result-box"><strong>%100 Gizlilik Güvencesi:</strong> Sitemizdeki hiçbir araç girdiğiniz doğum tarihini, ürettiğiniz şifreleri veya metinleri dış sunuculara göndermez. Tüm işlemler doğrudan kendi cihazınızın tarayıcısında gerçekleşir.</div>
-        <div class="result-box"><strong>Platformda Yer Alan 22 Araç:</strong> Yaş ve Burç Hesaplama • Güçlü Şifre Oluşturucu • VKİ Hesaplama • Kelime Sayacı • KDV &amp; İndirim Hesaplama • QR Kod Oluşturucu • Refleks Testi • CPS Tıklama Testi • Karar Çarkı • Pomodoro Sayacı • Renk Seçici • Birim Dönüştürücü • Kronometre • Hesap Bölüştürücü • Mors Alfabesi • Gizli Mesaj Şifreleyici • Zar &amp; Yazı Tura • Günlük Su İhtiyacı • Uyku Saati Planlayıcı • Yüzde Hesaplayıcı • Rastgele Sayı Üretici • Ekran PPI Ölçer</div>
-      </section>
+    <div class="section-head" id="rehberler">
+      <h2>Kısa Rehberler ve Pratik Bilgiler</h2>
+      <span>Araçları en verimli şekilde kullanman için hazırlanan ipuçları</span>
+    </div>
 
-    </main>
+    <section class="guide-list">
+      <article class="guide-item">
+        <h4>Kırılması Zor Güçlü Şifre Nasıl Oluşturulur?</h4>
+        <p>
+          Hesap güvenliği için en az 14–16 karakter uzunluğunda; büyük harf, küçük harf, rakam ve özel sembol içeren
+          rastgele kombinasyonlar tercih edilmelidir. Kişisel doğum tarihleri veya ardışık sayılar kolay tahmin edilir.
+        </p>
+      </article>
+      <article class="guide-item">
+        <h4>Günlük Su İhtiyacı Nasıl Hesaplanır?</h4>
+        <p>
+          Genel sağlık yaklaşımında vücut ağırlığının her kilogramı için ortalama 30–35 ml su tüketimi önerilir.
+          Sıcak havalarda veya yoğun egzersiz yapılan günlerde bu miktar artırılabilir.
+        </p>
+      </article>
+      <article class="guide-item">
+        <h4>Refleks ve CPS Skorunu Geliştirme Yöntemleri</h4>
+        <p>
+          Refleks testinde ekranın merkezine odaklanmak ve fare tuşunu gergin sıkmamak tepki süresini iyileştirebilir.
+          CPS testinde ise bilek ve parmak ritmini sabit tutmak daha istikrarlı sonuç verir.
+        </p>
+      </article>
+    </section>
+
+    <section class="legal-section" id="kurumsalAlan">
+      <div class="section-head" style="margin-top:0;">
+        <h2>Kolay Araçlar Hakkında & Yasal Bilgilendirme</h2>
+        <span>Şeffaflık, gizlilik ve kullanım koşulları</span>
+      </div>
+
+      <div class="legal-tabs" id="legalTabs">
+        <button type="button" class="pill-btn active" data-legal="about">Hakkımızda</button>
+        <button type="button" class="pill-btn" data-legal="privacy">Gizlilik Politikası</button>
+        <button type="button" class="pill-btn" data-legal="cookies">Çerez Politikası</button>
+        <button type="button" class="pill-btn" data-legal="terms">Kullanım Şartları</button>
+        <button type="button" class="pill-btn" data-legal="contact">İletişim</button>
+      </div>
+
+      <div class="legal-content" id="legalContent"></div>
+    </section>
+
+    <footer>
+      <span>© 2026 Kolay Araçlar — Tüm Hakları Saklıdır.</span>
+      <span>22 Hızlı Web Aracı • Vexi AI Asistan • Mobil & Masaüstü Uyumlu</span>
+    </footer>
   </div>
 
-  <footer>
-    © 2026 Kolay Araçlar (kolayaraclar.vercel.app) — Tüm araçlar tarayıcınızda çalışır, verileriniz sunuculara kaydedilmez.
-  </footer>
-
   <script>
-    function openTool(id) {
-      document.querySelectorAll('.menu-btn').forEach(function(b) { b.classList.remove('active'); });
-      document.querySelectorAll('.tool-item-btn').forEach(function(b) { b.classList.remove('active'); });
-      document.querySelectorAll('.view-section').forEach(function(s) { s.classList.remove('active'); });
-      document.getElementById('btn-menu-tools').classList.add('active');
-      var navBtn = document.querySelector('.tool-item-btn[data-tool="' + id + '"]');
-      if (navBtn) navBtn.classList.add('active');
-      var target = document.getElementById('tool-' + id);
-      if (target) target.classList.add('active');
-    }
+    (function () {
+      "use strict";
 
-    function openPage(sectionId, btnId) {
-      document.querySelectorAll('.menu-btn').forEach(function(b) { b.classList.remove('active'); });
-      document.querySelectorAll('.tool-item-btn').forEach(function(b) { b.classList.remove('active'); });
-      document.querySelectorAll('.view-section').forEach(function(s) { s.classList.remove('active'); });
-      document.getElementById(btnId).classList.add('active');
-      document.getElementById(sectionId).classList.add('active');
-    }
+      const SITE_BASE = "https://kolayaraclar.vercel.app/";
 
-    document.getElementById('btn-menu-tools').addEventListener('click', function() {
-      document.getElementById('tools-dropdown').classList.toggle('hidden');
-      document.getElementById('tools-arrow').classList.toggle('closed');
-    });
-
-    document.getElementById('brand-home').addEventListener('click', function() { openTool('age'); });
-    document.getElementById('btn-menu-ai').addEventListener('click', function() { openPage('view-ai', 'btn-menu-ai'); });
-    document.getElementById('btn-menu-about').addEventListener('click', function() { openPage('view-about', 'btn-menu-about'); });
-
-    document.querySelectorAll('.tool-item-btn').forEach(function(btn) {
-      btn.addEventListener('click', function() {
-        openTool(this.getAttribute('data-tool'));
-      });
-    });
-
-    function escapeHtml(str) {
-      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-    }
-
-    function sendChat() {
-      var inp = document.getElementById('chat-input');
-      var text = inp.value.trim();
-      if (!text) return;
-      var box = document.getElementById('chat-box');
-      box.innerHTML += '<div class="msg user">' + escapeHtml(text) + '</div>';
-      inp.value = '';
-      var reply = generateVexiReply(text);
-      setTimeout(function() {
-        box.innerHTML += '<div class="msg bot">' + reply + '</div>';
-        box.scrollTop = box.scrollHeight;
-      }, 200);
-    }
-
-    function generateVexiReply(raw) {
-      var q = raw.toLowerCase();
-      if (q.indexOf('merhaba') === 0 || q.indexOf('selam') === 0 || q.indexOf('hey') === 0 || q.indexOf('günaydın') === 0) {
-        return 'Selam! 👋 Ben <strong>Vexi</strong>. Bugün sana nasıl yardımcı olabilirim?';
-      }
-      if (q.indexOf('adın') !== -1 || q.indexOf('kimsin') !== -1 || q.indexOf('sen nesin') !== -1) {
-        return 'Ben <strong>Vexi</strong>! Kolay Araçlar için özel yapılmış asistanım. Sitedeki 22 aracı kullanmana yardım eder ve gündelik sorularını yanıtlarım.';
-      }
-      var cleanMath = q.split(' ').join('');
-      if (cleanMath.length > 2 && /^[0-9+\-*/().]+$/.test(cleanMath)) {
-        try {
-          var val = Function('return (' + cleanMath + ')')();
-          if (isFinite(val)) return '🧮 Sonuç: <strong>' + val + '</strong>';
-        } catch (e) {}
-      }
-      var toolMap = [
-        {id:'age', keys:['yaş','burç']},
-        {id:'pass', keys:['şifre','parola']},
-        {id:'bmi', keys:['vki','kilo','boy']},
-        {id:'word', keys:['kelime','karakter']},
-        {id:'kdv', keys:['kdv','indirim']},
-        {id:'qr', keys:['qr','karekod']},
-        {id:'reflex', keys:['refleks','tepki']},
-        {id:'cps', keys:['cps','tıklama']},
-        {id:'wheel', keys:['çark','kura','karar']},
-        {id:'pomodoro', keys:['pomodoro','ders','odak']},
-        {id:'color', keys:['renk','hex','rgb']},
-        {id:'unit', keys:['birim','kilometre','mil']},
-        {id:'stopwatch', keys:['kronometre','süre']},
-        {id:'split', keys:['hesap','bahşiş']},
-        {id:'morse', keys:['mors']},
-        {id:'cipher', keys:['gizli','şifrele']},
-        {id:'dice', keys:['zar','yazı tura']},
-        {id:'water', keys:['su']},
-        {id:'sleep', keys:['uyku']},
-        {id:'percent', keys:['yüzde','oran']},
-        {id:'rng', keys:['rastgele','sayı']},
-        {id:'dpi', keys:['ppi','ekran','çözünürlük']}
+      // 22 Araç — Tam Liste (Her biri özel başlık, slug, kategori, işlev ve rehber metnine sahip)
+      const TOOLS = [
+        {
+          id: "age",
+          slug: "yas-hesaplama",
+          name: "Yaş Hesaplama",
+          seoTitle: "Yaş Hesaplama — Doğum Tarihine Göre Tam Yaş Bulma | Kolay Araçlar",
+          cat: "Hesaplama",
+          desc: "Doğum tarihine göre tam yaşını yıl, ay, gün ve toplam yaşanan gün olarak anında hesaplar.",
+          guide: "Yaş Hesaplama aracı doğum tarihini bugünün tarihiyle karşılaştırarak tam yaşı yıl, ay ve gün olarak hesaplar."
+        },
+        {
+          id: "water",
+          slug: "su-ihtiyaci",
+          name: "Su İhtiyacı Hesaplama",
+          seoTitle: "Su İhtiyacı Hesaplama — Günlük Kaç Litre Su İçmeliyim? | Kolay Araçlar",
+          cat: "Hesaplama",
+          desc: "Kilon ve günlük hareket düzeyine göre günde kaç litre su içmen gerektiğini hesaplar.",
+          guide: "Su İhtiyacı Hesaplama aracı kilon ve aktivite düzeyine göre günlük litre ve bardak cinsinden su tüketimi önerir."
+        },
+        {
+          id: "percent",
+          slug: "yuzde-hesaplama",
+          name: "Yüzde Hesaplama",
+          seoTitle: "Yüzde Hesaplama — İndirim, Zam ve Oran Bulma | Kolay Araçlar",
+          cat: "Hesaplama",
+          desc: "Bir sayının yüzdesini, indirimli tutarını ve zamlı halini tek tıkla hesaplar.",
+          guide: "Yüzde Hesaplama aracı ile girdiğin sayının yüzdesini, artmış halini ve azalmış halini anında görebilirsin."
+        },
+        {
+          id: "bmi",
+          slug: "vucut-kitle-indeksi",
+          name: "Vücut Kitle İndeksi (VKİ)",
+          seoTitle: "Vücut Kitle İndeksi (VKİ) Hesaplama — Boy Kilo Oranı | Kolay Araçlar",
+          cat: "Hesaplama",
+          desc: "Boy (cm) ve kilo (kg) değerlerine göre VKİ puanını ve sağlıklı kilo aralığını gösterir.",
+          guide: "VKİ aracı boy ve kilo değerinden vücut kitle indeksini, durumu ve sağlıklı kilo aralığını hesaplar."
+        },
+        {
+          id: "loan",
+          slug: "kredi-taksit-hesaplama",
+          name: "Kredi / Taksit Hesaplama",
+          seoTitle: "Kredi ve Aylık Taksit Hesaplama Aracı | Kolay Araçlar",
+          cat: "Hesaplama",
+          desc: "Kredi tutarı, aylık faiz oranı ve vade sayısına göre aylık taksit ve toplam ödemeyi hesaplar.",
+          guide: "Kredi Hesaplama aracı anapara, faiz ve vade bilgisine göre aylık taksit, toplam ödeme ve toplam faizi çıkarır."
+        },
+        {
+          id: "tip",
+          slug: "hesap-bolusturme",
+          name: "Bahşiş & Hesap Bölüştürme",
+          seoTitle: "Hesap Bölüştürme ve Bahşiş Hesaplama Aracı | Kolay Araçlar",
+          cat: "Hesaplama",
+          desc: "Restoran veya grup harcamalarında bahşiş dahil kişi başı düşen tutarı hesaplar.",
+          guide: "Hesap Bölüştürme aracı toplam tutar, bahşiş yüzdesi ve kişi sayısına göre kişi başı ödenecek miktarı hesaplar."
+        },
+        {
+          id: "days",
+          slug: "iki-tarih-arasi-gun",
+          name: "İki Tarih Arası Gün Hesaplama",
+          seoTitle: "İki Tarih Arası Gün, Hafta ve Saat Hesaplama | Kolay Araçlar",
+          cat: "Hesaplama",
+          desc: "Seçilen iki tarih arasındaki toplam gün, hafta ve saat farkını hesaplar.",
+          guide: "İki Tarih Arası Gün aracı başlangıç ve bitiş tarihleri arasındaki gün, hafta ve saat farkını gösterir."
+        },
+        {
+          id: "cps",
+          slug: "cps-testi",
+          name: "CPS Testi (5 Saniye)",
+          seoTitle: "CPS Testi — Saniyede Tıklama Hızı Ölçme (5 Saniye) | Kolay Araçlar",
+          cat: "Test & Oyun",
+          desc: "5 saniyelik tıklama hızı testi; yanlışlıkla çift başlamayı önleyen 1.5s soğuma süresi içerir.",
+          guide: "CPS Testi 5 saniyede saniye başına tıklama hızını ölçer ve bitişte 1.5 saniye soğuma uygular."
+        },
+        {
+          id: "reflex",
+          slug: "refleks-testi",
+          name: "Refleks Testi",
+          seoTitle: "Refleks Testi — Milisaniye (ms) Tepki Süresi Ölçer | Kolay Araçlar",
+          cat: "Test & Oyun",
+          desc: "Kırmızı ekran yeşile döndüğü anda tıklama hızını milisaniye (ms) cinsinden ölçer.",
+          guide: "Refleks Testi ekran rengi yeşile döndüğünde tıklama süreni milisaniye cinsinden ölçer."
+        },
+        {
+          id: "dice",
+          slug: "zar-atma",
+          name: "Online Zar Atma",
+          seoTitle: "Online Zar Atma — 1'den 10'a Kadar Sanal Zar | Kolay Araçlar",
+          cat: "Test & Oyun",
+          desc: "Kutu oyunları ve karar anları için aynı anda 1 ila 10 adet adil zar atar.",
+          guide: "Online Zar Atma aracı seçtiğin adette zar atarak her zarı ve toplamı gösterir."
+        },
+        {
+          id: "coin",
+          slug: "yazi-tura",
+          name: "Online Yazı Tura",
+          seoTitle: "Online Yazı Tura Atma — Hızlı Karar Aracı | Kolay Araçlar",
+          cat: "Test & Oyun",
+          desc: "İki seçenek arasında hızlı ve tarafsız karar vermek için yazı tura atar.",
+          guide: "Online Yazı Tura aracı rastgele Yazı veya Tura sonucu üretir ve atış sayısını tutar."
+        },
+        {
+          id: "lottery",
+          slug: "rastgele-sayi-uretici",
+          name: "Rastgele Sayı & Çekiliş Üretici",
+          seoTitle: "Rastgele Sayı ve Çekiliş Üretici Aracı | Kolay Araçlar",
+          cat: "Test & Oyun",
+          desc: "Belirlediğin minimum ve maksimum aralıkta tekrarsız rastgele sayılar üretir.",
+          guide: "Rastgele Sayı Üretici belirlenen aralıkta istenen adette tekrarsız sayılar seçer."
+        },
+        {
+          id: "length",
+          slug: "uzunluk-donusturucu",
+          name: "Uzunluk Dönüştürücü",
+          seoTitle: "Uzunluk Dönüştürücü — cm, m, km, inç, fit Çevirici | Kolay Araçlar",
+          cat: "Dönüştürücü",
+          desc: "Milimetre, santimetre, metre, kilometre, inç ve fit birimleri arasında dönüşüm yapar.",
+          guide: "Uzunluk Dönüştürücü mm, cm, m, km, inç ve fit birimlerini birbirine çevirir."
+        },
+        {
+          id: "weight",
+          slug: "agirlik-donusturucu",
+          name: "Ağırlık Dönüştürücü",
+          seoTitle: "Ağırlık Dönüştürücü — Gram, Kilogram, Ton, Libre (lb) | Kolay Araçlar",
+          cat: "Dönüştürücü",
+          desc: "Miligram, gram, kilogram, ton ve libre (lb) arasında hassas çeviri yapar.",
+          guide: "Ağırlık Dönüştürücü mg, g, kg, ton ve lb birimlerini birbirine dönüştürür."
+        },
+        {
+          id: "temp",
+          slug: "sicaklik-donusturucu",
+          name: "Sıcaklık Dönüştürücü",
+          seoTitle: "Sıcaklık Dönüştürücü — Celsius, Fahrenheit, Kelvin | Kolay Araçlar",
+          cat: "Dönüştürücü",
+          desc: "Celsius (°C), Fahrenheit (°F) ve Kelvin (K) sıcaklık değerlerini aynı anda gösterir.",
+          guide: "Sıcaklık Dönüştürücü girilen değeri °C, °F ve K olarak aynı anda listeler."
+        },
+        {
+          id: "data",
+          slug: "veri-boyutu-donusturucu",
+          name: "Veri Boyutu Dönüştürücü",
+          seoTitle: "Veri Boyutu Dönüştürücü — KB, MB, GB, TB Çevirici | Kolay Araçlar",
+          cat: "Dönüştürücü",
+          desc: "KB, MB, GB ve TB dijital depolama birimleri arasında dönüşüm yapar.",
+          guide: "Veri Boyutu Dönüştürücü KB, MB, GB ve TB arasında çeviri yapar."
+        },
+        {
+          id: "speed",
+          slug: "hiz-donusturucu",
+          name: "Hız Dönüştürücü",
+          seoTitle: "Hız Dönüştürücü — km/s, m/s ve mph Çevirici | Kolay Araçlar",
+          cat: "Dönüştürücü",
+          desc: "Kilometre/saat (km/s), metre/saniye (m/s) ve mil/saat (mph) arasında dönüşüm yapar.",
+          guide: "Hız Dönüştürücü km/saat, m/saniye ve mph hız birimlerini çevirir."
+        },
+        {
+          id: "password",
+          slug: "guclu-sifre-uretici",
+          name: "Güçlü Şifre Üretici",
+          seoTitle: "Güçlü Şifre Üretici — Güvenli Rastgele Parola Oluştur | Kolay Araçlar",
+          cat: "Metin & Güvenlik",
+          desc: "Kriptografik rastgelelikle 6 ila 64 karakter arası kırılması zor şifreler üretir.",
+          guide: "Güçlü Şifre Üretici seçilen uzunluk ve karakter türlerine göre yerel olarak parola oluşturur."
+        },
+        {
+          id: "wordcount",
+          slug: "kelime-karakter-sayaci",
+          name: "Kelime & Karakter Sayacı",
+          seoTitle: "Kelime ve Karakter Sayacı — Canlı Metin Analizi | Kolay Araçlar",
+          cat: "Metin & Güvenlik",
+          desc: "Yazdığın veya yapıştırdığın metindeki kelime, karakter, boşluksuz karakter ve satır sayısını sayar.",
+          guide: "Kelime & Karakter Sayacı metindeki kelime, toplam karakter, boşluksuz karakter ve satır sayısını sayar."
+        },
+        {
+          id: "case",
+          slug: "buyuk-kucuk-harf-cevirici",
+          name: "Büyük / Küçük Harf Çevirici",
+          seoTitle: "Büyük Küçük Harf Çevirici — Türkçe Uyumlu Metin Dönüştürücü | Kolay Araçlar",
+          cat: "Metin & Güvenlik",
+          desc: "Metni Türkçe karakterlere tam uyumlu şekilde büyük, küçük, baş harf büyük veya ters çevirir.",
+          guide: "Büyük / Küçük Harf Çevirici metni Türkçe harf kurallarına göre dönüştürür."
+        },
+        {
+          id: "slug",
+          slug: "url-slug-olusturucu",
+          name: "URL / Slug Oluşturucu",
+          seoTitle: "URL ve SEO Slug Oluşturucu — Türkçe Karakter Temizleyici | Kolay Araçlar",
+          cat: "Metin & Güvenlik",
+          desc: "Başlıkları Türkçe karakterlerden arındırıp temiz URL slug yapısına çevirir.",
+          guide: "URL / Slug Oluşturucu metni tireli ve küçük harfli URL formatına çevirir."
+        },
+        {
+          id: "base64",
+          slug: "base64-kodla-coz",
+          name: "Base64 Kodla / Çöz",
+          seoTitle: "Base64 Kodla ve Çöz (Encode / Decode) Aracı | Kolay Araçlar",
+          cat: "Metin & Güvenlik",
+          desc: "UTF-8 destekli metinleri Base64 formatına kodlar veya Base64 verisini metne çözer.",
+          guide: "Base64 Kodla / Çöz aracı Türkçe metinleri Base64'e çevirir veya çözer."
+        }
       ];
-      for (var i = 0; i < toolMap.length; i++) {
-        for (var j = 0; j < toolMap[i].keys.length; j++) {
-          if (q.indexOf(toolMap[i].keys[j]) !== -1) {
-            return 'Aradığın aracı açmak için tıkla: <button type="button" class="action-btn" style="padding:6px 12px;font-size:0.85rem;" onclick="openTool(\'' + toolMap[i].id + '\')">Aracı Aç →</button>';
-          }
+
+      const LEGAL_TEXTS = {
+        about:
+          "Kolay Araçlar, günlük dijital ihtiyaçları tek bir hızlı, sade ve ücretsiz platformda toplamak amacıyla geliştirilmiş modern bir web araçları merkezidir. Platformumuzda 22 farklı hesaplama, test, dönüştürücü ve metin aracı yer alır. Tüm işlemler tarayıcınız üzerinde yerel olarak çalışır.",
+        privacy:
+          "Gizlilik Politikası: Kolay Araçlar olarak ziyaretçi gizliliğine önem veriyoruz. Araçlara girdiğiniz veriler veya üretilen şifreler hiçbir uzak sunucuya gönderilmez. Reklam ve analitik hizmetleri için standart tarayıcı çerezleri kullanılabilir.",
+        cookies:
+          "Çerez (Cookie) Politikası: Sitemiz, oyun skorları veya öneri kayıtları gibi tercihleri saklamak ve üçüncü taraf reklam sağlayıcılarının (örneğin Google AdSense) hizmet sunabilmesi için çerezlerden yararlanabilir.",
+        terms:
+          "Kullanım Şartları: Kolay Araçlar üzerinde sunulan tüm araçlar bilgilendirme ve pratik kullanım amaçlıdır. Sağlık (VKİ, su ihtiyacı) ve finans (kredi/taksit) hesaplamaları tahmini değerler sunar.",
+        contact:
+          "İletişim & Geri Bildirim: Yeni araç önerileri, hata bildirimleri ve iş birlikleri için 'Yeni Araç İsteği Gönder' kutusunu kullanabilir veya iletisim@kolayaraclar.vercel.app adresinden ulaşabilirsin."
+      };
+
+      let activeToolId = "age";
+      let activeCategory = "Tümü";
+      let searchQuery = "";
+      let bestCpsRecord = null;
+      let bestReflexRecord = null;
+
+      const toolsGrid = document.getElementById("toolsGrid");
+      const toolCountLabel = document.getElementById("toolCountLabel");
+      const toolSearch = document.getElementById("toolSearch");
+      const wsTitle = document.getElementById("wsTitle");
+      const wsCategory = document.getElementById("wsCategory");
+      const wsBody = document.getElementById("wsBody");
+      const wsGuide = document.getElementById("wsGuide");
+      const seoPreviewUrl = document.getElementById("seoPreviewUrl");
+      const seoPreviewTitle = document.getElementById("seoPreviewTitle");
+
+      function updatePageMetadata(tool, pushUrl = true) {
+        const fullUrl = `${SITE_BASE}?arac=${encodeURIComponent(tool.slug)}`;
+        document.title = tool.seoTitle;
+
+        const descMeta = document.querySelector('meta[name="description"]');
+        if (descMeta) descMeta.setAttribute("content", `${tool.name}: ${tool.desc} Kolay Araçlar üzerinde ücretsiz kullanın.`);
+
+        const canon = document.getElementById("canonicalLink");
+        if (canon) canon.setAttribute("href", fullUrl);
+
+        const ogTitle = document.getElementById("ogTitle");
+        const ogDesc = document.getElementById("ogDesc");
+        const ogUrl = document.getElementById("ogUrl");
+        if (ogTitle) ogTitle.setAttribute("content", tool.seoTitle);
+        if (ogDesc) ogDesc.setAttribute("content", tool.desc);
+        if (ogUrl) ogUrl.setAttribute("content", fullUrl);
+
+        const schemaEl = document.getElementById("schemaJson");
+        if (schemaEl) {
+          schemaEl.textContent = JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "WebApplication",
+            "name": `${tool.name} — Kolay Araçlar`,
+            "applicationCategory": tool.cat,
+            "operatingSystem": "Web",
+            "url": fullUrl,
+            "description": tool.desc
+          });
+        }
+
+        seoPreviewUrl.textContent = fullUrl;
+        seoPreviewTitle.textContent = `${tool.name} — Kolay Araçlar`;
+
+        if (pushUrl && window.history && window.history.replaceState) {
+          try {
+            window.history.replaceState({ toolId: tool.id }, "", `?arac=${encodeURIComponent(tool.slug)}`);
+          } catch {}
         }
       }
-      if (q.indexOf('saat') !== -1 || q.indexOf('tarih') !== -1) {
-        var now = new Date();
-        return '🕒 Tarih ve saat: <strong>' + now.toLocaleDateString('tr-TR') + ' - ' + now.toLocaleTimeString('tr-TR', {hour:'2-digit', minute:'2-digit'}) + '</strong>';
-      }
-      if (q.indexOf('sıkıldım') !== -1 || q.indexOf('oyun') !== -1) {
-        return 'Canın sıkıldıysa <strong>⚡ Refleks Testi</strong> veya <strong>🖱️ CPS Testi</strong> ile rekor deneyebilirsin!';
-      }
-      return 'Bunu anladım! Sol menüdeki <strong>Araçlar (22)</strong> listesinden istediğin aracı açabilir veya aradığın aracın adını (örneğin: refleks, şifre, kdv, yaş) yazabilirsin.';
-    }
 
-    document.getElementById('btn-chat-send').addEventListener('click', sendChat);
-    document.getElementById('chat-input').addEventListener('keydown', function(e) { if (e.key === 'Enter') sendChat(); });
-
-    document.getElementById('btn-calc-age').addEventListener('click', function() {
-      var val = document.getElementById('age-date').value;
-      if (!val) { alert('Lütfen doğum tarihinizi seçin.'); return; }
-      var dob = new Date(val);
-      var now = new Date();
-      var years = now.getFullYear() - dob.getFullYear();
-      var months = now.getMonth() - dob.getMonth();
-      var days = now.getDate() - dob.getDate();
-      if (days < 0) { months--; days += 30; }
-      if (months < 0) { years--; months += 12; }
-      var totalDays = Math.floor((now - dob) / 86400000);
-      var nextBday = new Date(now.getFullYear(), dob.getMonth(), dob.getDate());
-      if (nextBday < now) nextBday.setFullYear(now.getFullYear() + 1);
-      var daysLeft = Math.ceil((nextBday - now) / 86400000);
-      var m = dob.getMonth() + 1, d = dob.getDate();
-      var zodiac = (m==1&&d>=20)||(m==2&&d<=18)?'Kova':(m==2||m==3&&d<=20)?'Balık':(m==3||m==4&&d<=19)?'Koç':(m==4||m==5&&d<=20)?'Boğa':(m==5||m==6&&d<=20)?'İkizler':(m==6||m==7&&d<=22)?'Yengeç':(m==7||m==8&&d<=22)?'Aslan':(m==8||m==9&&d<=22)?'Başak':(m==9||m==10&&d<=22)?'Terazi':(m==10||m==11&&d<=21)?'Akrep':(m==11||m==12&&d<=21)?'Yay':'Oğlak';
-      document.getElementById('age-res').innerHTML = '<div class="result-box"><strong>Tam Yaşınız:</strong> ' + years + ' Yıl, ' + months + ' Ay, ' + days + ' Gün<br><strong>Toplam Yaşanan Gün:</strong> ' + totalDays.toLocaleString('tr-TR') + ' gün<br><strong>Burcunuz:</strong> ' + zodiac + ' | <strong>Sonraki Doğum Gününe:</strong> ' + daysLeft + ' gün kaldı</div>';
-    });
-
-    document.getElementById('pass-len').addEventListener('input', function() {
-      document.getElementById('pass-len-val').innerText = this.value;
-    });
-    document.getElementById('btn-gen-pass').addEventListener('click', function() {
-      var len = +document.getElementById('pass-len').value;
-      var type = document.getElementById('pass-type').value;
-      var sets = { all: 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%^&*_-+=', alnum: 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789', pin: '0123456789' };
-      var chars = sets[type];
-      var out = '';
-      for (var i = 0; i < len; i++) out += chars[Math.floor(Math.random() * chars.length)];
-      document.getElementById('pass-res').innerHTML = '<div class="result-box" style="font-family:monospace;font-size:1.15rem;word-break:break-all;">' + out + '</div>';
-    });
-
-    document.getElementById('btn-calc-bmi').addEventListener('click', function() {
-      var h = +document.getElementById('bmi-h').value / 100;
-      var w = +document.getElementById('bmi-w').value;
-      if (!h || !w) return;
-      var bmi = (w / (h * h)).toFixed(1);
-      var status = bmi < 18.5 ? 'Zayıf' : bmi < 25 ? 'Normal (İdeal)' : bmi < 30 ? 'Fazla Kilolu' : 'Obezite';
-      var minW = (18.5 * h * h).toFixed(1), maxW = (24.9 * h * h).toFixed(1);
-      document.getElementById('bmi-res').innerHTML = '<div class="result-box"><strong>VKİ Değeriniz:</strong> ' + bmi + ' (' + status + ')<br><strong>Boyunuza Göre İdeal Kilo Aralığı:</strong> ' + minW + ' kg - ' + maxW + ' kg</div>';
-    });
-
-    document.getElementById('word-input').addEventListener('input', function() {
-      var txt = this.value;
-      var words = txt.trim() ? txt.trim().split(' ').filter(Boolean).length : 0;
-      var chars = txt.length;
-      var noSpace = txt.split(' ').join('').length;
-      var sec = Math.ceil(words * 0.35);
-      document.getElementById('word-res').innerText = 'Kelime: ' + words + ' | Karakter: ' + chars + ' | Boşluksuz: ' + noSpace + ' | Tahmini Okuma: ' + sec + ' sn';
-    });
-
-    document.getElementById('btn-calc-kdv').addEventListener('click', function() {
-      var amt = +document.getElementById('kdv-amount').value;
-      var rate = +document.getElementById('kdv-rate').value / 100;
-      var mode = document.getElementById('kdv-mode').value;
-      if (!amt) return;
-      var html = '';
-      if (mode === 'add') {
-        var kdv = amt * rate;
-        html = 'KDV Tutarı: <strong>' + kdv.toFixed(2) + ' ₺</strong> | KDV Dahil Toplam: <strong>' + (amt + kdv).toFixed(2) + ' ₺</strong>';
-      } else if (mode === 'remove') {
-        var base = amt / (1 + rate);
-        html = 'KDV Hariç Tutar: <strong>' + base.toFixed(2) + ' ₺</strong> | İçindeki KDV: <strong>' + (amt - base).toFixed(2) + ' ₺</strong>';
-      } else {
-        var disc = amt * rate;
-        html = 'İndirim Tutarı: <strong>-' + disc.toFixed(2) + ' ₺</strong> | Ödenecek Net Fiyat: <strong>' + (amt - disc).toFixed(2) + ' ₺</strong>';
-      }
-      document.getElementById('kdv-res').innerHTML = '<div class="result-box">' + html + '</div>';
-    });
-
-    document.getElementById('btn-gen-qr').addEventListener('click', function() {
-      var txt = encodeURIComponent(document.getElementById('qr-text').value.trim() || 'https://kolayaraclar.vercel.app');
-      document.getElementById('qr-res').innerHTML = '<div class="result-box" style="text-align:center;"><img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=' + txt + '" alt="QR Kod" style="border-radius:10px;background:#fff;padding:8px;"/><div style="margin-top:8px;font-size:0.85rem;color:var(--muted);">Görsele sağ tıklayıp kaydedebilirsiniz.</div></div>';
-    });
-
-    var reflexState = 'idle', reflexStart = 0, reflexTimer = null;
-    document.getElementById('reflex-box').addEventListener('click', function() {
-      var box = this;
-      if (reflexState === 'idle' || reflexState === 'done') {
-        reflexState = 'waiting';
-        box.style.background = '#7f1d1d';
-        box.style.borderColor = '#ef4444';
-        box.innerText = 'YEŞİL OLMASINI BEKLE...';
-        reflexTimer = setTimeout(function() {
-          reflexState = 'ready';
-          reflexStart = performance.now();
-          box.style.background = '#14532d';
-          box.style.borderColor = '#22c55e';
-          box.innerText = 'ŞİMDİ TIKLA!';
-        }, 1200 + Math.random() * 2800);
-      } else if (reflexState === 'waiting') {
-        clearTimeout(reflexTimer);
-        reflexState = 'done';
-        box.style.background = 'var(--surface-2)';
-        box.innerText = 'Çok erken tıkladın! Tekrar denemek için dokun.';
-      } else if (reflexState === 'ready') {
-        var diff = Math.round(performance.now() - reflexStart);
-        reflexState = 'done';
-        box.style.background = 'var(--surface-2)';
-        box.style.borderColor = 'var(--accent)';
-        box.innerHTML = '⚡ Tepki Süren: <span style="color:var(--accent);">' + diff + ' ms</span><span style="font-size:0.9rem;font-weight:400;margin-top:6px;">Tekrar denemek için tıkla</span>';
-      }
-    });
-
-    /* CPS Testi: 5 saniye geri sayım + süre bitince 1.5 saniye duraksama */
-    var cpsClicks = 0, cpsPhase = 'idle', cpsCountdownInt = null;
-    document.getElementById('cps-box').addEventListener('click', function() {
-      var box = this;
-      var cdEl = document.getElementById('cps-countdown');
-      var stEl = document.getElementById('cps-status');
-
-      if (cpsPhase === 'cooldown') {
-        return;
-      }
-
-      if (cpsPhase === 'idle') {
-        cpsPhase = 'running';
-        cpsClicks = 1;
-        var remaining = 5.0;
-        box.style.borderColor = 'var(--accent)';
-        box.innerText = 'HIZLI TIKLA! Tıklama: 1';
-        cdEl.innerText = 'Kalan Süre: 5.0 sn';
-        cdEl.style.color = 'var(--accent)';
-        stEl.innerText = 'Süre işliyor...';
-        stEl.style.color = '#22c55e';
-
-        clearInterval(cpsCountdownInt);
-        cpsCountdownInt = setInterval(function() {
-          remaining = Math.max(0, +(remaining - 0.1).toFixed(1));
-          cdEl.innerText = 'Kalan Süre: ' + remaining.toFixed(1) + ' sn';
-
-          if (remaining <= 0) {
-            clearInterval(cpsCountdownInt);
-            cpsCountdownInt = null;
-            cpsPhase = 'cooldown';
-            var cps = (cpsClicks / 5).toFixed(2);
-            box.style.borderColor = 'var(--border)';
-            box.innerHTML = '🏆 Süre Doldu! Toplam: ' + cpsClicks + ' Tıklama<span style="color:var(--accent);margin-top:6px;">Hızın: ' + cps + ' CPS</span>';
-            stEl.innerText = '1.5 sn bekleniyor...';
-            stEl.style.color = '#f59e0b';
-
-            setTimeout(function() {
-              cpsPhase = 'idle';
-              cpsClicks = 0;
-              cdEl.innerText = 'Kalan Süre: 5.0 sn';
-              cdEl.style.color = 'var(--accent)';
-              stEl.innerText = 'Yeni tur için tıklayabilirsin';
-              stEl.style.color = 'var(--muted)';
-            }, 1500);
+      function safeEvalMath(expr) {
+        const cleaned = expr
+          .replace(/,/g, ".")
+          .replace(/×/g, "*")
+          .replace(/÷/g, "/")
+          .replace(/\^/g, "**");
+        if (!/^[0-9+\-*/().%\s*]+$/.test(cleaned)) return null;
+        try {
+          const fn = new Function(`"use strict"; return (${cleaned});`);
+          const val = fn();
+          if (typeof val === "number" && Number.isFinite(val)) {
+            return Math.round(val * 1e6) / 1e6;
           }
-        }, 100);
-      } else if (cpsPhase === 'running') {
-        cpsClicks++;
-        box.innerText = 'HIZLI TIKLA! Tıklama: ' + cpsClicks;
+          return null;
+        } catch {
+          return null;
+        }
       }
-    });
 
-    document.getElementById('btn-spin-wheel').addEventListener('click', function() {
-      var lines = document.getElementById('wheel-items').value.split('\n').map(function(s) { return s.trim(); }).filter(Boolean);
-      if (!lines.length) return;
-      var pick = lines[Math.floor(Math.random() * lines.length)];
-      document.getElementById('wheel-res').innerHTML = '<div class="result-box" style="font-size:1.2rem;">🎉 Çarkın Seçimi: <strong style="color:var(--accent);">' + escapeHtml(pick) + '</strong></div>';
-    });
+      function generatePassword(len = 16, opts = { upper: true, lower: true, num: true, sym: true }) {
+        let pool = "";
+        if (opts.upper) pool += "ABCDEFGHJKLMNPQRSTUVWXYZ";
+        if (opts.lower) pool += "abcdefghijkmnopqrstuvwxyz";
+        if (opts.num) pool += "23456789";
+        if (opts.sym) pool += "!@#$%&*+-=?";
+        if (!pool) pool = "abcdefghijkmnopqrstuvwxyz23456789";
+        const safeLen = Math.max(4, Math.min(64, Number(len) || 16));
+        let out = "";
+        const arr = new Uint32Array(safeLen);
+        crypto.getRandomValues(arr);
+        for (let i = 0; i < safeLen; i++) {
+          out += pool[arr[i] % pool.length];
+        }
+        return out;
+      }
 
-    var pomoSec = 25 * 60, pomoInt = null;
-    function renderPomo() {
-      var m = String(Math.floor(pomoSec / 60)).padStart(2, '0');
-      var s = String(pomoSec % 60).padStart(2, '0');
-      document.getElementById('pomo-display').innerText = m + ':' + s;
-    }
-    document.getElementById('btn-pomo-start').addEventListener('click', function() {
-      if (pomoInt) return;
-      pomoInt = setInterval(function() {
-        if (pomoSec > 0) { pomoSec--; renderPomo(); }
-        else { clearInterval(pomoInt); pomoInt = null; alert('Pomodoro süresi tamamlandı!'); }
-      }, 1000);
-    });
-    document.getElementById('btn-pomo-pause').addEventListener('click', function() { clearInterval(pomoInt); pomoInt = null; });
-    document.getElementById('btn-pomo-25').addEventListener('click', function() { clearInterval(pomoInt); pomoInt = null; pomoSec = 1500; document.getElementById('pomo-mode').innerText = 'ODAKLANMA MODU'; renderPomo(); });
-    document.getElementById('btn-pomo-5').addEventListener('click', function() { clearInterval(pomoInt); pomoInt = null; pomoSec = 300; document.getElementById('pomo-mode').innerText = 'KISA MOLA'; renderPomo(); });
+      function renderToolCards() {
+        const q = searchQuery.trim().toLocaleLowerCase("tr-TR");
+        const filtered = TOOLS.filter((t) => {
+          const catOk = activeCategory === "Tümü" || t.cat === activeCategory;
+          const qOk =
+            !q ||
+            t.name.toLocaleLowerCase("tr-TR").includes(q) ||
+            t.desc.toLocaleLowerCase("tr-TR").includes(q) ||
+            t.cat.toLocaleLowerCase("tr-TR").includes(q);
+          return catOk && qOk;
+        });
 
-    document.getElementById('color-picker').addEventListener('input', function() {
-      var hex = this.value;
-      var r = parseInt(hex.slice(1,3),16), g = parseInt(hex.slice(3,5),16), b = parseInt(hex.slice(5,7),16);
-      document.getElementById('color-res').innerHTML = 'HEX: <strong>' + hex.toUpperCase() + '</strong><br>RGB: <strong>rgb(' + r + ', ' + g + ', ' + b + ')</strong>';
-    });
+        toolCountLabel.textContent = `${filtered.length} araç gösteriliyor`;
+        toolsGrid.innerHTML = filtered
+          .map(
+            (t) => `
+          <article class="tool-card">
+            <div>
+              <span class="tool-cat">${t.cat}</span>
+              <h3>${t.name}</h3>
+              <p>${t.desc}</p>
+            </div>
+            <button type="button" class="btn-secondary" data-open-tool="${t.id}">Aracı Aç</button>
+          </article>
+        `
+          )
+          .join("");
+      }
 
-    function convertUnit() {
-      var v = +document.getElementById('unit-val').value;
-      var t = document.getElementById('unit-type').value;
-      var map = {
-        km_mi: v + ' Kilometre = ' + (v * 0.621371).toFixed(2) + ' Mil',
-        mi_km: v + ' Mil = ' + (v * 1.60934).toFixed(2) + ' Kilometre',
-        kg_lb: v + ' Kilogram = ' + (v * 2.20462).toFixed(2) + ' Pound (lb)',
-        lb_kg: v + ' Pound (lb) = ' + (v * 0.453592).toFixed(2) + ' Kilogram',
-        c_f: v + ' °C = ' + ((v * 9/5) + 32).toFixed(1) + ' °F',
-        f_c: v + ' °F = ' + ((v - 32) * 5/9).toFixed(1) + ' °C'
+      let cpsInterval = null;
+      let cpsCooldownTimeout = null;
+      let reflexTimeout = null;
+
+      function clearToolTimers() {
+        if (cpsInterval) { clearInterval(cpsInterval); cpsInterval = null; }
+        if (cpsCooldownTimeout) { clearTimeout(cpsCooldownTimeout); cpsCooldownTimeout = null; }
+        if (reflexTimeout) { clearTimeout(reflexTimeout); reflexTimeout = null; }
+      }
+
+      function openTool(id, scrollIntoView = false, pushUrl = true) {
+        clearToolTimers();
+        const tool = TOOLS.find((x) => x.id === id) || TOOLS[0];
+        activeToolId = tool.id;
+        wsTitle.textContent = tool.name;
+        wsCategory.textContent = tool.cat.toUpperCase();
+        wsBody.innerHTML = buildToolUI(tool.id);
+        wsGuide.textContent = `ℹ️ Nasıl Çalışır? ${tool.guide}`;
+        updatePageMetadata(tool, pushUrl);
+        bindToolEvents(tool.id);
+
+        if (scrollIntoView) {
+          document.getElementById("toolWorkspace").scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      }
+
+      function buildToolUI(id) {
+        switch (id) {
+          case "age":
+            return `<div class="form-row"><input type="date" id="ageBirth" value="2005-05-15" /><button type="button" class="btn-primary" id="ageCalcBtn">Yaşı Hesapla</button></div><div class="result-box" id="ageRes"></div>`;
+          case "water":
+            return `<div class="form-row"><input type="number" id="waterWeight" placeholder="Kilonuz (kg)" value="72" min="20" max="250" /><select id="waterActivity"><option value="33">Normal Günlük Aktivite (33 ml/kg)</option><option value="38">Orta Düzey Spor (38 ml/kg)</option><option value="43">Yoğun Antrenman / Sıcak (43 ml/kg)</option></select><button type="button" class="btn-primary" id="waterCalcBtn">Su İhtiyacını Bul</button></div><div class="result-box" id="waterRes"></div>`;
+          case "percent":
+            return `<div class="form-row"><input type="number" id="pctBase" value="2500" /><input type="number" id="pctRate" value="18" /><button type="button" class="btn-primary" id="pctCalcBtn">Yüzdeyi Bul</button></div><div class="result-box" id="pctRes"></div>`;
+          case "bmi":
+            return `<div class="form-row"><input type="number" id="bmiHeight" value="175" placeholder="Boy (cm)" /><input type="number" id="bmiWeight" value="70" placeholder="Kilo (kg)" /><button type="button" class="btn-primary" id="bmiCalcBtn">VKİ Hesapla</button></div><div class="result-box" id="bmiRes"></div>`;
+          case "loan":
+            return `<div class="form-row"><input type="number" id="loanAmt" value="50000" placeholder="Tutar" /><input type="number" step="0.1" id="loanRate" value="3.5" placeholder="Aylık Faiz %" /><input type="number" id="loanMonths" value="12" placeholder="Vade (Ay)" /><button type="button" class="btn-primary" id="loanCalcBtn">Hesapla</button></div><div class="result-box" id="loanRes"></div>`;
+          case "tip":
+            return `<div class="form-row"><input type="number" id="tipBill" value="1200" placeholder="Hesap" /><input type="number" id="tipPct" value="10" placeholder="Bahşiş %" /><input type="number" id="tipPeople" value="2" min="1" placeholder="Kişi" /><button type="button" class="btn-primary" id="tipCalcBtn">Bölüştür</button></div><div class="result-box" id="tipRes"></div>`;
+          case "days":
+            return `<div class="form-row"><input type="date" id="d1" value="2026-01-01" /><input type="date" id="d2" value="2026-12-31" /><button type="button" class="btn-primary" id="daysCalcBtn">Farkı Bul</button></div><div class="result-box" id="daysRes"></div>`;
+          case "cps":
+            return `<p style="color:var(--muted);font-size:0.88rem;">5 saniyelik test bittikten sonra <strong>1.5 saniyelik soğuma</strong> uygulanır.</p><div class="game-arena" id="cpsArena" style="background:var(--surface-2);"><div id="cpsStatus" style="font-size:1.18rem;font-weight:750;">Başlamak için Tıkla (5.0s)</div><div id="cpsStats" style="margin-top:8px;color:var(--muted);">Tıklama: 0 | CPS: 0.00 | En İyi: ${bestCpsRecord ? bestCpsRecord.toFixed(2) : "-"}</div></div>`;
+          case "reflex":
+            return `<p style="color:var(--muted);font-size:0.88rem;">Kırmızı alanda bekle, <strong>YEŞİL</strong> olunca tıkla.</p><div class="game-arena" id="reflexArena" style="background:#3f1d24;"><div id="reflexText" style="font-size:1.18rem;font-weight:750;">Başlamak için tıkla</div><div id="reflexBest" style="margin-top:8px;color:var(--muted);">En iyi süre: ${bestReflexRecord ? bestReflexRecord + " ms" : "-"}</div></div>`;
+          case "dice":
+            return `<div class="form-row"><input type="number" id="diceCount" min="1" max="10" value="2" /><button type="button" class="btn-primary" id="diceBtn">Zar At</button></div><div class="result-box" id="diceRes"></div>`;
+          case "coin":
+            return `<div class="form-row"><button type="button" class="btn-primary" id="coinBtn">Para At (Yazı / Tura)</button></div><div class="result-box" id="coinRes">Butona basarak yazı veya tura at.</div>`;
+          case "lottery":
+            return `<div class="form-row"><input type="number" id="lotMin" value="1" /><input type="number" id="lotMax" value="49" /><input type="number" id="lotPick" value="6" /><button type="button" class="btn-primary" id="lotBtn">Sayıları Üret</button></div><div class="result-box" id="lotRes"></div>`;
+          case "password":
+            return `<div class="form-row"><input type="number" id="pwLen" min="6" max="64" value="16" /><label class="pill-btn"><input type="checkbox" id="pwUpper" checked /> A-Z</label><label class="pill-btn"><input type="checkbox" id="pwLower" checked /> a-z</label><label class="pill-btn"><input type="checkbox" id="pwNum" checked /> 0-9</label><label class="pill-btn"><input type="checkbox" id="pwSym" checked /> Sembol</label><button type="button" class="btn-primary" id="pwGenBtn">Şifre Üret</button></div><div class="result-box" id="pwRes"></div>`;
+          case "wordcount":
+            return `<div class="form-row"><textarea id="wcText" rows="4" placeholder="Metnini buraya yaz veya yapıştır..."></textarea></div><div class="result-box" id="wcRes"></div>`;
+          case "case":
+            return `<div class="form-row"><input type="text" id="caseInput" value="Kolay Araçlar ile Hızlı Dönüşüm" /></div><div class="form-row"><button type="button" class="btn-secondary" data-case="upper">BÜYÜK HARF</button><button type="button" class="btn-secondary" data-case="lower">küçük harf</button><button type="button" class="btn-secondary" data-case="title">Baş Harf Büyük</button><button type="button" class="btn-secondary" data-case="toggle">tErS ÇeViR</button></div><div class="result-box" id="caseRes">Dönüştürülen metin burada çıkar.</div>`;
+          case "slug":
+            return `<div class="form-row"><input type="text" id="slugInput" value="Yaş Hesaplama ve Su İhtiyacı Rehberi" /><button type="button" class="btn-primary" id="slugBtn">Slug Oluştur</button></div><div class="result-box" id="slugRes"></div>`;
+          case "base64":
+            return `<div class="form-row"><input type="text" id="b64Input" value="Merhaba Kolay Araçlar" /><button type="button" class="btn-primary" id="b64EncBtn">Kodla</button><button type="button" class="btn-secondary" id="b64DecBtn">Çöz</button></div><div class="result-box" id="b64Res">Sonuç burada görünür.</div>`;
+          default:
+            return buildConverterUI(id);
+        }
+      }
+
+      const CONVERTERS = {
+        length: {
+          units: { mm: 0.001, cm: 0.01, m: 1, km: 1000, in: 0.0254, ft: 0.3048 },
+          labels: { mm: "Milimetre (mm)", cm: "Santimetre (cm)", m: "Metre (m)", km: "Kilometre (km)", in: "İnç (in)", ft: "Fit (ft)" },
+          defVal: 100, defFrom: "cm", defTo: "m"
+        },
+        weight: {
+          units: { mg: 0.000001, g: 0.001, kg: 1, t: 1000, lb: 0.45359237 },
+          labels: { mg: "Miligram (mg)", g: "Gram (g)", kg: "Kilogram (kg)", t: "Ton (t)", lb: "Libre (lb)" },
+          defVal: 2500, defFrom: "g", defTo: "kg"
+        },
+        data: {
+          units: { kb: 1, mb: 1024, gb: 1048576, tb: 1073741824 },
+          labels: { kb: "KB", mb: "MB", gb: "GB", tb: "TB" },
+          defVal: 2, defFrom: "gb", defTo: "mb"
+        },
+        speed: {
+          units: { ms: 1, kmh: 1 / 3.6, mph: 0.44704 },
+          labels: { kmh: "km/saat", ms: "m/saniye", mph: "mph" },
+          defVal: 120, defFrom: "kmh", defTo: "ms"
+        }
       };
-      document.getElementById('unit-res').innerText = map[t];
-    }
-    document.getElementById('unit-val').addEventListener('input', convertUnit);
-    document.getElementById('unit-type').addEventListener('change', convertUnit);
 
-    var swTenths = 0, swInt = null, swLaps = [];
-    document.getElementById('btn-sw-start').addEventListener('click', function() {
-      if (swInt) { clearInterval(swInt); swInt = null; return; }
-      swInt = setInterval(function() {
-        swTenths++;
-        var m = String(Math.floor(swTenths / 600)).padStart(2, '0');
-        var s = String(Math.floor((swTenths % 600) / 10)).padStart(2, '0');
-        var t = swTenths % 10;
-        document.getElementById('sw-display').innerText = m + ':' + s + '.' + t;
-      }, 100);
-    });
-    document.getElementById('btn-sw-lap').addEventListener('click', function() {
-      var cur = document.getElementById('sw-display').innerText;
-      swLaps.push('Tur ' + (swLaps.length + 1) + ': ' + cur);
-      document.getElementById('sw-laps').innerText = swLaps.join(' | ');
-    });
-    document.getElementById('btn-sw-reset').addEventListener('click', function() {
-      clearInterval(swInt); swInt = null; swTenths = 0; swLaps = [];
-      document.getElementById('sw-display').innerText = '00:00.0';
-      document.getElementById('sw-laps').innerText = '';
-    });
-
-    document.getElementById('btn-calc-split').addEventListener('click', function() {
-      var tot = +document.getElementById('sp-total').value;
-      var ppl = +document.getElementById('sp-people').value || 1;
-      var tip = +document.getElementById('sp-tip').value || 0;
-      if (!tot) return;
-      var grand = tot + (tot * tip / 100);
-      document.getElementById('sp-res').innerHTML = '<div class="result-box">Bahşiş Dahil Toplam: <strong>' + grand.toFixed(2) + ' ₺</strong><br>Kişi Başı Ödenecek Tutar: <strong style="color:var(--accent);">' + (grand / ppl).toFixed(2) + ' ₺</strong></div>';
-    });
-
-    document.getElementById('morse-in').addEventListener('input', function() {
-      var dict = {A:'.-',B:'-...',C:'-.-.',D:'-..',E:'.',F:'..-.',G:'--.',H:'....',I:'..',J:'.---',K:'-.-',L:'.-..',M:'--',N:'-.',O:'---',P:'.--.',Q:'--.-',R:'.-.',S:'...',T:'-',U:'..-',V:'...-',W:'.--',X:'-..-',Y:'-.--',Z:'--..',0:'-----',1:'.----',2:'..---',3:'...--',4:'....-',5:'.....',6:'-....',7:'--...',8:'---..',9:'----.',' ':'/'};
-      var val = this.value.toUpperCase().split('İ').join('I').split('Ş').join('S').split('Ğ').join('G').split('Ü').join('U').split('Ö').join('O').split('Ç').join('C');
-      document.getElementById('morse-res').innerText = val.split('').map(function(c) { return dict[c] || c; }).join(' ') || '...';
-    });
-
-    function runCipher(encode) {
-      var val = document.getElementById('cip-in').value;
-      if (!val) return;
-      try {
-        var res = encode ? btoa(unescape(encodeURIComponent(val))) : decodeURIComponent(escape(atob(val)));
-        document.getElementById('cip-res').innerHTML = '<div class="result-box" style="word-break:break-all;">' + escapeHtml(res) + '</div>';
-      } catch (e) {
-        document.getElementById('cip-res').innerHTML = '<div class="result-box">Geçersiz şifreli metin formatı!</div>';
+      function buildConverterUI(id) {
+        if (id === "temp") {
+          return `<div class="form-row"><input type="number" id="tempVal" value="25" /><select id="tempFrom"><option value="C" selected>Celsius (°C)</option><option value="F">Fahrenheit (°F)</option><option value="K">Kelvin (K)</option></select><button type="button" class="btn-primary" id="tempBtn">Dönüştür</button></div><div class="result-box" id="tempRes"></div>`;
+        }
+        const cfg = CONVERTERS[id];
+        const opts = Object.entries(cfg.labels).map(([k, v]) => `<option value="${k}">${v}</option>`).join("");
+        return `<div class="form-row"><input type="number" id="convVal" value="${cfg.defVal}" /><select id="convFrom">${opts}</select><select id="convTo">${opts}</select><button type="button" class="btn-primary" id="convBtn">Dönüştür</button></div><div class="result-box" id="convRes"></div>`;
       }
-    }
-    document.getElementById('btn-cip-enc').addEventListener('click', function() { runCipher(true); });
-    document.getElementById('btn-cip-dec').addEventListener('click', function() { runCipher(false); });
 
-    document.getElementById('btn-dice-1').addEventListener('click', function() {
-      var d1 = Math.floor(Math.random() * 6) + 1;
-      document.getElementById('dice-res').innerHTML = '<div class="result-box">🎲 Tek Zar Sonucu: <strong>' + d1 + '</strong></div>';
-    });
-    document.getElementById('btn-dice-2').addEventListener('click', function() {
-      var d1 = Math.floor(Math.random() * 6) + 1, d2 = Math.floor(Math.random() * 6) + 1;
-      document.getElementById('dice-res').innerHTML = '<div class="result-box">🎲🎲 Çift Zar Sonucu: <strong>' + d1 + ' ve ' + d2 + ' (Toplam: ' + (d1+d2) + ')</strong></div>';
-    });
-    document.getElementById('btn-coin').addEventListener('click', function() {
-      var res = Math.random() < 0.5 ? 'YAZI' : 'TURA';
-      document.getElementById('dice-res').innerHTML = '<div class="result-box">🪙 Para Havaya Atıldı: <strong>' + res + '</strong></div>';
-    });
+      function updateDailyScoreBoard() {
+        const box = document.getElementById("dailyChallengeBox");
+        if (!box) return;
+        const cpsTxt = bestCpsRecord ? `${bestCpsRecord.toFixed(2)} CPS` : "Henüz yok";
+        const refTxt = bestReflexRecord ? `${bestReflexRecord} ms` : "Henüz yok";
+        box.textContent =
+          `• CPS Testi Hedefi: 5 saniyede en az 35 tıklama (7.00 CPS)\n` +
+          `• Refleks Testi Hedefi: 230 ms altı tepki süresi\n` +
+          `• Senin En İyi Skorun: CPS: ${cpsTxt} | Refleks: ${refTxt}`;
+      }
 
-    document.getElementById('btn-calc-water').addEventListener('click', function() {
-      var kg = +document.getElementById('wat-kg').value;
-      var extra = +document.getElementById('wat-act').value;
-      if (!kg) return;
-      var liters = (kg * 0.033 + extra).toFixed(2);
-      var glasses = Math.ceil(liters / 0.2);
-      document.getElementById('wat-res').innerHTML = '<div class="result-box">Günlük İdeal Su Tüketiminiz: <strong>' + liters + ' Litre</strong> (Yaklaşık <strong>' + glasses + ' su bardağı</strong>)</div>';
-    });
+      function bindToolEvents(id) {
+        if (id === "age") {
+          const run = () => {
+            const v = document.getElementById("ageBirth").value;
+            if (!v) return;
+            const birth = new Date(v + "T00:00:00");
+            const now = new Date();
+            if (birth > now) {
+              document.getElementById("ageRes").textContent = "Doğum tarihi bugünden ileri bir tarih olamaz.";
+              return;
+            }
+            let years = now.getFullYear() - birth.getFullYear();
+            let months = now.getMonth() - birth.getMonth();
+            let days = now.getDate() - birth.getDate();
+            if (days < 0) {
+              months -= 1;
+              days += new Date(now.getFullYear(), now.getMonth(), 0).getDate();
+            }
+            if (months < 0) {
+              years -= 1;
+              months += 12;
+            }
+            const totalDays = Math.floor((now - birth) / 86400000);
+            document.getElementById("ageRes").textContent =
+              `Yaşın: ${years} yıl, ${months} ay, ${days} gün\nToplam geçen gün: ${totalDays.toLocaleString("tr-TR")} gün`;
+          };
+          document.getElementById("ageCalcBtn").addEventListener("click", run);
+          run();
+        } else if (id === "water") {
+          const run = () => {
+            const w = parseFloat(document.getElementById("waterWeight").value);
+            const mult = parseFloat(document.getElementById("waterActivity").value) || 33;
+            if (!w || w <= 0) return;
+            const ml = Math.round(w * mult);
+            document.getElementById("waterRes").textContent =
+              `Önerilen Günlük Su İhtiyacın: ${(ml / 1000).toFixed(2)} Litre (${ml} ml)\nYaklaşık Su Bardağı (200 ml): ${Math.ceil(ml / 200)} bardak`;
+          };
+          document.getElementById("waterCalcBtn").addEventListener("click", run);
+          run();
+        } else if (id === "percent") {
+          const run = () => {
+            const base = parseFloat(document.getElementById("pctBase").value);
+            const rate = parseFloat(document.getElementById("pctRate").value);
+            if (Number.isNaN(base) || Number.isNaN(rate)) return;
+            const part = (base * rate) / 100;
+            document.getElementById("pctRes").textContent =
+              `${base} sayısının %${rate}'si: ${part}\nArtmış hali (+%${rate}): ${base + part}\nAzalmış hali (-%${rate}): ${base - part}`;
+          };
+          document.getElementById("pctCalcBtn").addEventListener("click", run);
+          run();
+        } else if (id === "bmi") {
+          const run = () => {
+            const h = parseFloat(document.getElementById("bmiHeight").value) / 100;
+            const w = parseFloat(document.getElementById("bmiWeight").value);
+            if (!h || !w || h <= 0) return;
+            const bmi = w / (h * h);
+            let status = "Normal kilolu";
+            if (bmi < 18.5) status = "Zayıf";
+            else if (bmi >= 25 && bmi < 30) status = "Fazla kilolu";
+            else if (bmi >= 30) status = "Obez";
+            document.getElementById("bmiRes").textContent =
+              `VKİ Puanın: ${bmi.toFixed(1)} — Durum: ${status}\nSağlıklı Kilo Aralığı: ${(18.5 * h * h).toFixed(1)} kg - ${(24.9 * h * h).toFixed(1)} kg`;
+          };
+          document.getElementById("bmiCalcBtn").addEventListener("click", run);
+          run();
+        } else if (id === "loan") {
+          const run = () => {
+            const p = parseFloat(document.getElementById("loanAmt").value);
+            const r = parseFloat(document.getElementById("loanRate").value) / 100;
+            const n = parseInt(document.getElementById("loanMonths").value, 10);
+            if (!p || !n || n <= 0) return;
+            const monthly = r === 0 ? p / n : (p * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+            const total = monthly * n;
+            document.getElementById("loanRes").textContent =
+              `Aylık Taksit: ${monthly.toFixed(2)} TL\nToplam Geri Ödeme: ${total.toFixed(2)} TL\nToplam Faiz: ${(total - p).toFixed(2)} TL`;
+          };
+          document.getElementById("loanCalcBtn").addEventListener("click", run);
+          run();
+        } else if (id === "tip") {
+          const run = () => {
+            const bill = parseFloat(document.getElementById("tipBill").value) || 0;
+            const tipP = parseFloat(document.getElementById("tipPct").value) || 0;
+            const people = Math.max(1, parseInt(document.getElementById("tipPeople").value, 10) || 1);
+            const tipAmt = (bill * tipP) / 100;
+            const grand = bill + tipAmt;
+            document.getElementById("tipRes").textContent =
+              `Bahşiş: ${tipAmt.toFixed(2)} TL | Genel Toplam: ${grand.toFixed(2)} TL | Kişi Başı: ${(grand / people).toFixed(2)} TL`;
+          };
+          document.getElementById("tipCalcBtn").addEventListener("click", run);
+          run();
+        } else if (id === "days") {
+          const run = () => {
+            const a = new Date(document.getElementById("d1").value + "T00:00:00");
+            const b = new Date(document.getElementById("d2").value + "T00:00:00");
+            if (Number.isNaN(a.getTime()) || Number.isNaN(b.getTime())) return;
+            const diffDays = Math.abs(Math.round((b - a) / 86400000));
+            document.getElementById("daysRes").textContent =
+              `Fark: ${diffDays} gün (${(diffDays / 7).toFixed(1)} hafta / ${diffDays * 24} saat)`;
+          };
+          document.getElementById("daysCalcBtn").addEventListener("click", run);
+          run();
+        } else if (id === "cps") {
+          let state = "idle";
+          let clicks = 0;
+          const arena = document.getElementById("cpsArena");
+          const statusEl = document.getElementById("cpsStatus");
+          const statsEl = document.getElementById("cpsStats");
 
-    document.getElementById('btn-calc-sleep').addEventListener('click', function() {
-      var val = document.getElementById('sleep-wake').value;
-      if (!val) return;
-      var parts = val.split(':').map(Number);
-      var wakeMins = parts[0] * 60 + parts[1];
-      var cycles = [6, 5, 4].map(function(c) {
-        var t = wakeMins - (c * 90 + 15);
-        if (t < 0) t += 1440;
-        return String(Math.floor(t/60)).padStart(2,'0') + ':' + String(t%60).padStart(2,'0') + ' (' + c + ' döngü)';
+          arena.addEventListener("click", () => {
+            if (state === "cooldown") return;
+            if (state === "idle") {
+              state = "running";
+              clicks = 1;
+              const startTime = performance.now();
+              statusEl.textContent = "Tıkla! Süre: 5.0s";
+              statsEl.textContent = `Tıklama: 1 | CPS: 0.20 | En İyi: ${bestCpsRecord ? bestCpsRecord.toFixed(2) : "-"}`;
+
+              cpsInterval = setInterval(() => {
+                const elapsed = (performance.now() - startTime) / 1000;
+                const rem = Math.max(0, 5 - elapsed);
+                const curCps = clicks / Math.max(0.1, Math.min(5, elapsed));
+                statusEl.textContent = `Tıkla! Kalan Süre: ${rem.toFixed(1)}s`;
+                statsEl.textContent = `Tıklama: ${clicks} | Anlık CPS: ${curCps.toFixed(2)} | En İyi: ${bestCpsRecord ? bestCpsRecord.toFixed(2) : "-"}`;
+
+                if (elapsed >= 5) {
+                  clearInterval(cpsInterval);
+                  cpsInterval = null;
+                  const finalCps = clicks / 5;
+                  if (!bestCpsRecord || finalCps > bestCpsRecord) {
+                    bestCpsRecord = finalCps;
+                    updateDailyScoreBoard();
+                  }
+                  state = "cooldown";
+                  statusEl.textContent = `Bitti! ${finalCps.toFixed(2)} CPS — 1.5s soğuma...`;
+                  statsEl.textContent = `Toplam Tıklama: ${clicks} | CPS: ${finalCps.toFixed(2)} | En İyi: ${bestCpsRecord.toFixed(2)}`;
+
+                  cpsCooldownTimeout = setTimeout(() => {
+                    state = "idle";
+                    clicks = 0;
+                    statusEl.textContent = "Yeniden Başlamak İçin Tıkla (5.0s)";
+                  }, 1500);
+                }
+              }, 50);
+            } else if (state === "running") {
+              clicks += 1;
+            }
+          });
+        } else if (id === "reflex") {
+          let phase = "idle";
+          let goTime = 0;
+          const arena = document.getElementById("reflexArena");
+          const textEl = document.getElementById("reflexText");
+          const bestEl = document.getElementById("reflexBest");
+
+          const startRound = () => {
+            phase = "waiting";
+            arena.style.background = "#3f1d24";
+            textEl.textContent = "Yeşil rengi bekle...";
+            const delay = 1200 + Math.random() * 2600;
+            reflexTimeout = setTimeout(() => {
+              phase = "ready";
+              arena.style.background = "#14532d";
+              textEl.textContent = "ŞİMDİ TIKLA!";
+              goTime = performance.now();
+            }, delay);
+          };
+
+          arena.addEventListener("click", () => {
+            if (phase === "idle") {
+              startRound();
+            } else if (phase === "waiting") {
+              clearTimeout(reflexTimeout);
+              phase = "idle";
+              arena.style.background = "#3f1d24";
+              textEl.textContent = "Çok erken tıkladın! Tekrar denemek için tıkla.";
+            } else if (phase === "ready") {
+              const ms = Math.round(performance.now() - goTime);
+              if (bestReflexRecord === null || ms < bestReflexRecord) {
+                bestReflexRecord = ms;
+                updateDailyScoreBoard();
+              }
+              phase = "idle";
+              arena.style.background = "var(--surface-2)";
+              textEl.textContent = `Tepki Süren: ${ms} ms — Tekrar için tıkla`;
+              bestEl.textContent = `En iyi süre: ${bestReflexRecord} ms`;
+            }
+          });
+        } else if (id === "dice") {
+          const run = () => {
+            const cnt = Math.max(1, Math.min(10, parseInt(document.getElementById("diceCount").value, 10) || 1));
+            const rolls = [];
+            for (let i = 0; i < cnt; i++) rolls.push(1 + Math.floor(Math.random() * 6));
+            document.getElementById("diceRes").textContent = `Zarlar: [ ${rolls.join(", ")} ] — Toplam: ${rolls.reduce((a, b) => a + b, 0)}`;
+          };
+          document.getElementById("diceBtn").addEventListener("click", run);
+          run();
+        } else if (id === "coin") {
+          let heads = 0;
+          let tails = 0;
+          document.getElementById("coinBtn").addEventListener("click", () => {
+            const isHeads = Math.random() < 0.5;
+            if (isHeads) heads += 1;
+            else tails += 1;
+            document.getElementById("coinRes").textContent = `Sonuç: ${isHeads ? "YAZI" : "TURA"} (Yazı: ${heads}, Tura: ${tails})`;
+          });
+        } else if (id === "lottery") {
+          const run = () => {
+            const min = parseInt(document.getElementById("lotMin").value, 10) || 1;
+            const max = parseInt(document.getElementById("lotMax").value, 10) || 49;
+            const pick = Math.max(1, parseInt(document.getElementById("lotPick").value, 10) || 6);
+            if (min > max) {
+              document.getElementById("lotRes").textContent = "Minimum değer maksimumdan büyük olamaz.";
+              return;
+            }
+            const pool = [];
+            for (let i = min; i <= max; i++) pool.push(i);
+            const chosen = [];
+            const count = Math.min(pick, pool.length);
+            for (let i = 0; i < count; i++) {
+              chosen.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
+            }
+            chosen.sort((a, b) => a - b);
+            document.getElementById("lotRes").textContent = `Seçilen Sayılar: ${chosen.join(" - ")}`;
+          };
+          document.getElementById("lotBtn").addEventListener("click", run);
+          run();
+        } else if (id === "password") {
+          const run = () => {
+            document.getElementById("pwRes").textContent = generatePassword(document.getElementById("pwLen").value, {
+              upper: document.getElementById("pwUpper").checked,
+              lower: document.getElementById("pwLower").checked,
+              num: document.getElementById("pwNum").checked,
+              sym: document.getElementById("pwSym").checked
+            });
+          };
+          document.getElementById("pwGenBtn").addEventListener("click", run);
+          run();
+        } else if (id === "wordcount") {
+          const run = () => {
+            const txt = document.getElementById("wcText").value;
+            const words = txt.trim() ? txt.trim().split(/\s+/).length : 0;
+            const noSpace = txt.replace(/\s+/g, "").length;
+            const lines = txt ? txt.split(/\r\n|\r|\n/).length : 0;
+            document.getElementById("wcRes").textContent =
+              `Kelime: ${words} | Karakter: ${txt.length} | Boşluksuz: ${noSpace} | Satır: ${lines}`;
+          };
+          document.getElementById("wcText").addEventListener("input", run);
+          run();
+        } else if (id === "case") {
+          const el = document.getElementById("caseInput");
+          const out = document.getElementById("caseRes");
+          document.querySelectorAll("[data-case]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const mode = btn.getAttribute("data-case");
+              const v = el.value;
+              if (mode === "upper") out.textContent = v.toLocaleUpperCase("tr-TR");
+              else if (mode === "lower") out.textContent = v.toLocaleLowerCase("tr-TR");
+              else if (mode === "title") out.textContent = v.toLocaleLowerCase("tr-TR").replace(/(^|\s)\S/g, (m) => m.toLocaleUpperCase("tr-TR"));
+              else if (mode === "toggle") out.textContent = [...v].map((ch) => (ch === ch.toLocaleUpperCase("tr-TR") ? ch.toLocaleLowerCase("tr-TR") : ch.toLocaleUpperCase("tr-TR"))).join("");
+            });
+          });
+        } else if (id === "slug") {
+          const run = () => {
+            const map = { ç: "c", ğ: "g", ı: "i", İ: "i", ö: "o", ş: "s", ü: "u" };
+            const slug = document.getElementById("slugInput").value.toLowerCase()
+              .replace(/[çğıİöşü]/g, (ch) => map[ch] || ch)
+              .replace(/[^a-z0-9]+/g, "-")
+              .replace(/^-+|-+$/g, "");
+            document.getElementById("slugRes").textContent = slug || "bos-slug";
+          };
+          document.getElementById("slugBtn").addEventListener("click", run);
+          run();
+        } else if (id === "base64") {
+          document.getElementById("b64EncBtn").addEventListener("click", () => {
+            try {
+              const bytes = new TextEncoder().encode(document.getElementById("b64Input").value);
+              let bin = "";
+              bytes.forEach((b) => (bin += String.fromCharCode(b)));
+              document.getElementById("b64Res").textContent = btoa(bin);
+            } catch {
+              document.getElementById("b64Res").textContent = "Kodlama sırasında hata oluştu.";
+            }
+          });
+          document.getElementById("b64DecBtn").addEventListener("click", () => {
+            try {
+              const bin = atob(document.getElementById("b64Input").value.trim());
+              const bytes = new Uint8Array(bin.length);
+              for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+              document.getElementById("b64Res").textContent = new TextDecoder().decode(bytes);
+            } catch {
+              document.getElementById("b64Res").textContent = "Geçerli bir Base64 metni girin.";
+            }
+          });
+        } else if (id === "temp") {
+          const run = () => {
+            const val = parseFloat(document.getElementById("tempVal").value);
+            const from = document.getElementById("tempFrom").value;
+            if (Number.isNaN(val)) return;
+            let c = from === "C" ? val : from === "F" ? ((val - 32) * 5) / 9 : val - 273.15;
+            document.getElementById("tempRes").textContent =
+              `Celsius: ${c.toFixed(2)} °C | Fahrenheit: ${((c * 9) / 5 + 32).toFixed(2)} °F | Kelvin: ${(c + 273.15).toFixed(2)} K`;
+          };
+          document.getElementById("tempBtn").addEventListener("click", run);
+          run();
+        } else if (CONVERTERS[id]) {
+          const cfg = CONVERTERS[id];
+          const fromSel = document.getElementById("convFrom");
+          const toSel = document.getElementById("convTo");
+          fromSel.value = cfg.defFrom;
+          toSel.value = cfg.defTo;
+          const run = () => {
+            const val = parseFloat(document.getElementById("convVal").value);
+            if (Number.isNaN(val)) return;
+            const outVal = (val * cfg.units[fromSel.value]) / cfg.units[toSel.value];
+            document.getElementById("convRes").textContent =
+              `${val} ${cfg.labels[fromSel.value]} = ${Number(outVal.toPrecision(6))} ${cfg.labels[toSel.value]}`;
+          };
+          document.getElementById("convBtn").addEventListener("click", run);
+          run();
+        }
+      }
+
+      const vexiMessages = document.getElementById("vexiMessages");
+      const vexiForm = document.getElementById("vexiForm");
+      const vexiInput = document.getElementById("vexiInput");
+
+      const vexiMemory = { userName: null, lastTopic: null, riddleIdx: 0 };
+      const RIDDLES = [
+        { q: "Ben giderim o gider, arkamda iz bırakmaz. Nedir?", a: "Gölge" },
+        { q: "İçi dolu olunca hafifler, boşalınca ağırlaşır. Nedir?", a: "Balon" },
+        { q: "Dişleri vardır ama ısırmaz. Nedir?", a: "Tarak" },
+        { q: "Kuyruğu var at değil, kanadı var kuş değil. Nedir?", a: "Balık" }
+      ];
+
+      function appendMessage(sender, text, suggestedTools = []) {
+        const div = document.createElement("div");
+        div.className = `msg ${sender}`;
+        const textNode = document.createElement("div");
+        textNode.textContent = text;
+        div.appendChild(textNode);
+
+        if (sender === "bot" && suggestedTools.length > 0) {
+          const bar = document.createElement("div");
+          bar.className = "msg-actions";
+          suggestedTools.forEach((tid) => {
+            const t = TOOLS.find((x) => x.id === tid);
+            if (!t) return;
+            const chip = document.createElement("button");
+            chip.type = "button";
+            chip.className = "mini-chip";
+            chip.textContent = `Aç: ${t.name}`;
+            chip.addEventListener("click", () => openTool(t.id, true));
+            bar.appendChild(chip);
+          });
+          div.appendChild(bar);
+        }
+
+        vexiMessages.appendChild(div);
+        vexiMessages.scrollTop = vexiMessages.scrollHeight;
+      }
+
+      function generateVexiReply(rawText) {
+        const text = rawText.trim();
+        const lower = text.toLocaleLowerCase("tr-TR");
+
+        const nameMatch = lower.match(/(?:adım|ismim|benim adım)\s+([a-zçğıöşü]{2,20})/i);
+        if (nameMatch) {
+          vexiMemory.userName = nameMatch[1].charAt(0).toLocaleUpperCase("tr-TR") + nameMatch[1].slice(1);
+          return {
+            reply: `Memnun oldum ${vexiMemory.userName}! 22 aracın tamamında sana yardımcı olabilirim.`,
+            tools: ["age", "water", "password"]
+          };
+        }
+
+        if (/^(selam|merhaba|slm|hey|günaydın|iyi akşamlar|nasılsın)/i.test(lower)) {
+          const hi = vexiMemory.userName ? `Selam ${vexiMemory.userName}!` : "Selam! Ben Vexi.";
+          return {
+            reply: `${hi} 22 aracın tamamını açabilir, hesaplama yapabilir, şifre üretebilir veya bilmece sorabilirim.`,
+            tools: ["age", "water", "cps"]
+          };
+        }
+
+        if (lower.includes("bilmece")) {
+          const item = RIDDLES[vexiMemory.riddleIdx % RIDDLES.length];
+          vexiMemory.riddleIdx += 1;
+          vexiMemory.lastTopic = "riddle_answer";
+          return { reply: `Bilmece: ${item.q}\n\n(Cevap için "cevap" yazabilirsin.)`, tools: [] };
+        }
+
+        if (lower.includes("cevap") && vexiMemory.lastTopic === "riddle_answer") {
+          const prev = RIDDLES[(vexiMemory.riddleIdx - 1 + RIDDLES.length) % RIDDLES.length];
+          vexiMemory.lastTopic = null;
+          return { reply: `Cevap: ${prev.a}.`, tools: [] };
+        }
+
+        const weightMatch = lower.match(/(\d{2,3})\s*(?:kg|kilo)/);
+        if ((lower.includes("su") || lower.includes("litre")) && weightMatch) {
+          const kg = parseFloat(weightMatch[1]);
+          openTool("water");
+          return {
+            reply: `${kg} kg için günlük önerilen su tüketimi ortalama ${((kg * 33) / 1000).toFixed(2)} litredir.`,
+            tools: ["water"]
+          };
+        }
+
+        const pwMatch = lower.match(/(\d{1,2})\s*karakter.*şifre|şifre.*(\d{1,2})/);
+        if (lower.includes("şifre") || lower.includes("parola")) {
+          const len = pwMatch ? Number(pwMatch[1] || pwMatch[2]) : 16;
+          const pw = generatePassword(len);
+          openTool("password");
+          return { reply: `${Math.max(4, Math.min(64, len))} karakterli şifre:\n${pw}`, tools: ["password"] };
+        }
+
+        const pctMatch = lower.match(/(\d+(?:[.,]\d+)?)\s*(?:sayısının|sayisinin)?\s*%?\s*(\d+(?:[.,]\d+)?)\s*%?/);
+        if (lower.includes("%") || lower.includes("yüzde")) {
+          if (pctMatch) {
+            const n1 = parseFloat(pctMatch[1].replace(",", "."));
+            const n2 = parseFloat(pctMatch[2].replace(",", "."));
+            return { reply: `${n1} sayısının %${n2}'si = ${(n1 * n2) / 100}`, tools: ["percent"] };
+          }
+          openTool("percent");
+          return { reply: "Yüzde Hesaplama aracını açtım.", tools: ["percent"] };
+        }
+
+        if (/^[\d\s+\-*/().,%×÷^]+$/.test(lower) && /\d/.test(lower)) {
+          const val = safeEvalMath(lower);
+          if (val !== null) return { reply: `${text} = ${val}`, tools: ["percent"] };
+        }
+
+        const intentMap = [
+          { keys: ["yaş", "doğum"], id: "age", msg: "Yaş Hesaplama aracını açtım." },
+          { keys: ["su ihtiyac", "kaç litre su"], id: "water", msg: "Su İhtiyacı Hesaplama aracını açtım." },
+          { keys: ["cps", "tıklama"], id: "cps", msg: "CPS Testi aracını açtım." },
+          { keys: ["refleks", "tepki", "ms"], id: "reflex", msg: "Refleks Testi aracını açtım." },
+          { keys: ["vki", "kilo", "boy"], id: "bmi", msg: "VKİ Hesaplama aracını açtım." },
+          { keys: ["kredi", "taksit", "faiz"], id: "loan", msg: "Kredi / Taksit Hesaplama aracını açtım." },
+          { keys: ["bahşiş", "hesap böl"], id: "tip", msg: "Bahşiş & Hesap Bölüştürme aracını açtım." },
+          { keys: ["tarih", "kaç gün"], id: "days", msg: "İki Tarih Arası Gün aracını açtım." },
+          { keys: ["zar"], id: "dice", msg: "Online Zar Atma aracını açtım." },
+          { keys: ["yazı tura", "para at"], id: "coin", msg: "Online Yazı Tura aracını açtım." },
+          { keys: ["şanslı", "çekiliş", "rastgele sayı"], id: "lottery", msg: "Rastgele Sayı Üretici aracını açtım." },
+          { keys: ["cm", "metre", "km", "uzunluk", "inç", "fit"], id: "length", msg: "Uzunluk Dönüştürücü aracını açtım." },
+          { keys: ["gram", "kg", "kilogram", "ton", "ağırlık"], id: "weight", msg: "Ağırlık Dönüştürücü aracını açtım." },
+          { keys: ["derece", "celsius", "fahrenheit", "kelvin", "sıcaklık"], id: "temp", msg: "Sıcaklık Dönüştürücü aracını açtım." },
+          { keys: ["mb", "gb", "tb", "kb", "veri"], id: "data", msg: "Veri Boyutu Dönüştürücü aracını açtım." },
+          { keys: ["hız", "mph", "km/s"], id: "speed", msg: "Hız Dönüştürücü aracını açtım." },
+          { keys: ["kelime", "karakter say"], id: "wordcount", msg: "Kelime & Karakter Sayacı aracını açtım." },
+          { keys: ["büyük harf", "küçük harf", "harf çevir"], id: "case", msg: "Büyük / Küçük Harf Çevirici aracını açtım." },
+          { keys: ["slug", "url"], id: "slug", msg: "URL / Slug Oluşturucu aracını açtım." },
+          { keys: ["base64"], id: "base64", msg: "Base64 Kodla / Çöz aracını açtım." }
+        ];
+
+        for (const item of intentMap) {
+          if (item.keys.some((k) => lower.includes(k))) {
+            openTool(item.id);
+            return { reply: item.msg, tools: [item.id] };
+          }
+        }
+
+        return {
+          reply: "22 araçtan istediğini yazabilir, matematik hesabı yaptırabilir veya bilmece sorabilirsin.",
+          tools: ["age", "water", "loan", "password"]
+        };
+      }
+
+      function sendToVexi(text) {
+        const clean = text.trim();
+        if (!clean) return;
+        appendMessage("user", clean);
+        vexiInput.value = "";
+
+        const thinkingDiv = document.createElement("div");
+        thinkingDiv.className = "msg bot";
+        thinkingDiv.textContent = "Vexi düşünüyor...";
+        vexiMessages.appendChild(thinkingDiv);
+        vexiMessages.scrollTop = vexiMessages.scrollHeight;
+
+        setTimeout(() => {
+          thinkingDiv.remove();
+          const { reply, tools } = generateVexiReply(clean);
+          appendMessage("bot", reply, tools);
+        }, 180);
+      }
+
+      document.getElementById("brandHomeBtn").addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+      document.getElementById("categoryFilterBar").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-cat]");
+        if (!btn) return;
+        activeCategory = btn.getAttribute("data-cat");
+        document.querySelectorAll("#categoryFilterBar .pill-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderToolCards();
       });
-      document.getElementById('sleep-res').innerHTML = '<div class="result-box">Dinç uyanmak için şu saatlerden birinde uykuya dalmalısınız:<br><strong>' + cycles.join(' • ') + '</strong></div>';
-    });
 
-    document.getElementById('btn-calc-pct').addEventListener('click', function() {
-      var n = +document.getElementById('pct-num').value;
-      var p = +document.getElementById('pct-val').value;
-      document.getElementById('pct-res').innerHTML = '<div class="result-box"><strong>' + n + '</strong> sayısının <strong>%' + p + '</strong> değeri = <strong>' + (n * p / 100).toFixed(2) + '</strong></div>';
-    });
+      toolSearch.addEventListener("input", (e) => {
+        searchQuery = e.target.value;
+        renderToolCards();
+      });
 
-    document.getElementById('btn-gen-rng').addEventListener('click', function() {
-      var min = Math.ceil(+document.getElementById('rng-min').value);
-      var max = Math.floor(+document.getElementById('rng-max').value);
-      var r = Math.floor(Math.random() * (max - min + 1)) + min;
-      document.getElementById('rng-res').innerHTML = '<div class="result-box" style="font-size:1.3rem;">🎯 Seçilen Sayı: <strong style="color:var(--accent);">' + r + '</strong></div>';
-    });
+      document.getElementById("clearSearchBtn").addEventListener("click", () => {
+        toolSearch.value = "";
+        searchQuery = "";
+        renderToolCards();
+      });
 
-    document.getElementById('btn-calc-dpi').addEventListener('click', function() {
-      var w = +document.getElementById('dpi-w').value;
-      var h = +document.getElementById('dpi-h').value;
-      var inch = +document.getElementById('dpi-in').value;
-      if (!w || !h || !inch) return;
-      var ppi = (Math.sqrt(w*w + h*h) / inch).toFixed(1);
-      document.getElementById('dpi-res').innerHTML = '<div class="result-box">Ekran Piksel Yoğunluğu: <strong>' + ppi + ' PPI</strong></div>';
-    });
+      toolsGrid.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-open-tool]");
+        if (!btn) return;
+        openTool(btn.getAttribute("data-open-tool"), true);
+      });
+
+      document.querySelectorAll("[data-jump]").forEach((btn) => {
+        btn.addEventListener("click", () => openTool(btn.getAttribute("data-jump"), true));
+      });
+
+      document.getElementById("randomToolBtn").addEventListener("click", () => {
+        openTool(TOOLS[Math.floor(Math.random() * TOOLS.length)].id, false);
+      });
+
+      document.getElementById("copyToolLinkBtn").addEventListener("click", async () => {
+        const tool = TOOLS.find((t) => t.id === activeToolId) || TOOLS[0];
+        const shareUrl = `${SITE_BASE}?arac=${encodeURIComponent(tool.slug)}`;
+        try {
+          await navigator.clipboard.writeText(shareUrl);
+          document.getElementById("copyToolLinkBtn").textContent = "Link Kopyalandı!";
+          setTimeout(() => {
+            document.getElementById("copyToolLinkBtn").textContent = "Araç Linkini Kopyala";
+          }, 1800);
+        } catch {
+          seoPreviewUrl.textContent = shareUrl;
+        }
+      });
+
+      document.getElementById("checkRiddleBtn").addEventListener("click", () => {
+        const guess = document.getElementById("riddleUserGuess").value.trim().toLocaleLowerCase("tr-TR");
+        const fb = document.getElementById("dailyRiddleFeedback");
+        if (!guess) {
+          fb.textContent = "Önce tahminini kutuya yazmalısın.";
+          return;
+        }
+        fb.textContent =
+          guess.includes("yıl") || guess.includes("yil") || guess.includes("ay") || guess.includes("hafta")
+            ? "Tebrikler! Doğru cevap: Yıl (veya Ay/Hafta)."
+            : "Yaklaştın ama tam değil! İpucu: Takvimle ilgili bir zaman dilimi.";
+      });
+
+      document.getElementById("saveSuggestBtn").addEventListener("click", () => {
+        const val = document.getElementById("suggestToolInput").value.trim();
+        const fb = document.getElementById("suggestFeedback");
+        if (!val) {
+          fb.textContent = "Lütfen önermek istediğin aracın adını yaz.";
+          return;
+        }
+        try {
+          const list = JSON.parse(localStorage.getItem("ka_suggestions") || "[]");
+          list.push({ text: val, date: new Date().toLocaleDateString("tr-TR") });
+          localStorage.setItem("ka_suggestions", JSON.stringify(list));
+        } catch {}
+        document.getElementById("suggestToolInput").value = "";
+        fb.textContent = `Teşekkürler! "${val}" önerin kaydedildi.`;
+      });
+
+      const legalContent = document.getElementById("legalContent");
+      function showLegalTab(key) {
+        legalContent.textContent = LEGAL_TEXTS[key] || LEGAL_TEXTS.about;
+      }
+      document.getElementById("legalTabs").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-legal]");
+        if (!btn) return;
+        document.querySelectorAll("#legalTabs .pill-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        showLegalTab(btn.getAttribute("data-legal"));
+      });
+
+      vexiForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        sendToVexi(vexiInput.value);
+      });
+
+      document.getElementById("quickPrompts").addEventListener("click", (e) => {
+        const chip = e.target.closest("[data-q]");
+        if (!chip) return;
+        sendToVexi(chip.getAttribute("data-q"));
+      });
+
+      document.getElementById("resetVexiBtn").addEventListener("click", () => {
+        vexiMessages.innerHTML = "";
+        vexiMemory.lastTopic = null;
+        appendMessage("bot", "Sohbet sıfırlandı. 22 araçtan istediğini seçebilirsin.", ["age", "water", "cps"]);
+      });
+
+      function initFromUrl() {
+        let initialId = "age";
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const slugParam = params.get("arac");
+          if (slugParam) {
+            const found = TOOLS.find((t) => t.slug === slugParam || t.id === slugParam);
+            if (found) initialId = found.id;
+          }
+        } catch {}
+        renderToolCards();
+        openTool(initialId, false, false);
+        showLegalTab("about");
+        updateDailyScoreBoard();
+        appendMessage(
+          "bot",
+          "Selam! Ben Vexi. 22 aracın tamamını açabilir, hesaplama yapabilir, şifre üretebilir veya bilmece sorabilirim.",
+          ["age", "water", "loan", "password"]
+        );
+      }
+
+      initFromUrl();
+    })();
   </script>
 </body>
 </html>
